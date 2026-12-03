@@ -12,7 +12,7 @@ This page contains the release notes for Charmed Kubeflow (CKF) 1.11-ubuntu3.
 The new release delivers targeted improvements and updates across Charmed Kubeflow solutions, focusing on container image updates, bug fixes, and enhanced testing infrastructure. This release continues to build upon the solid foundation established in 1.11-ubuntu2 with stability improvements and component maintenance.
 
 Key changes
-===========
+-----------
 
 - **Enhanced KServe Serving Stack:** Upgraded KServe controller with comprehensive container image updates for all serving models (`tritonserver`, `xgboost`, `torchserve`, `paddle`, `scikit-learn`, `lightgbm`) and new experimental support for LLM serving capabilities with ``kserve-llmisvc``, ``lws-controller``, and ``llm-integrator`` charms. These charms are not yet deployed as part of the Charmed Kubeflow solution, but they can be deployed manually. The `kserve-controller` charm now experimentally supports integrations with them. You can find more information about how to deploy LLMs using KServe `here <https://canonical-charmed-llm-d.readthedocs-hosted.com/latest/>`_.
 
@@ -23,7 +23,7 @@ Key changes
 - **Workflow and Argo Updates:** Integrated latest versions of Argo Workflow Controller and improved integration test reliability with updated client images.
 
 Upgrade instructions
-====================
+--------------------
 
 Refreshing charms (from 1.11-ubuntu2)
 -------------------------------------
@@ -72,7 +72,7 @@ To upgrade your charms to the ``1.11-ubuntu3`` revisions from the previous 1.11-
    juju refresh training-operator --channel="1.9/stable"
 
 Validation
-==========
+----------
 
 This release has been validated on:
 
@@ -209,197 +209,184 @@ The following table lists the charm channels and revisions included in this rele
      - 1.9/stable
      - 742
 
-Detailed Changes by Component
-=============================
+.. dropdown:: Detailed Changes by Component
 
-KServe Component (kserve-controller 1366 => 1655)
--------------------------------------------------
+   **KServe Component (kserve-controller 1366 => 1655)**
 
-**New Features:**
+   **New Features:**
 
-- Added KServe LLM serving stack with new charms: ``kserve-llmisvc``, ``lws-controller``, and ``llm-integrator``
-- Added S3 credentials relation to Terraform module for easier S3 integration
-- Added S3 credentials relation support for KServe controller
+   - Added KServe LLM serving stack with new charms: ``kserve-llmisvc``, ``lws-controller``, and ``llm-integrator``
+   - Added S3 credentials relation to Terraform module for easier S3 integration
+   - Added S3 credentials relation support for KServe controller
 
-**Bug Fixes:**
+   **Bug Fixes:**
 
-- Fixed S3 credentials relation in Terraform module (#512)
-- Fixed `huggingface` rock integration (#524)
+   - Fixed S3 credentials relation in Terraform module (#512)
+   - Fixed `huggingface` rock integration (#524)
 
-**Container Image Updates:**
+   **Container Image Updates:**
 
-- `tritonserver` updated to 23.05
-- `xgbserver` updated to 0.17.0
-- `torchserve-kfs` updated to 0.9.0
-- `paddle-server` updated to 0.17.0
-- `scikit-learn` server updated to 0.17.0
-- `lightgbm` server updated to 0.17.0
-- `storage-initializer` updated to 0.17.0
-- `kserve-controller` updated to 0.17.0
-- `artexplainer` updated to 0.17.0
+   - `tritonserver` updated to 23.05
+   - `xgbserver` updated to 0.17.0
+   - `torchserve-kfs` updated to 0.9.0
+   - `paddle-server` updated to 0.17.0
+   - `scikit-learn` server updated to 0.17.0
+   - `lightgbm` server updated to 0.17.0
+   - `storage-initializer` updated to 0.17.0
+   - `kserve-controller` updated to 0.17.0
+   - `artexplainer` updated to 0.17.0
 
-**Documentation:**
+   **Documentation:**
 
-- Added comprehensive Sphinx documentation and refreshed READMEs (#713)
+   - Added comprehensive Sphinx documentation and refreshed READMEs (#713)
 
-Kubeflow Dashboard Component (kubeflow-dashboard 1006 => 1031)
---------------------------------------------------------------
+   **Kubeflow Dashboard Component (kubeflow-dashboard 1006 => 1031)**
 
-**Container Image Updates:**
+   **Container Image Updates:**
 
-- Central Dashboard updated to `2.0.0-rc.0`
+   - Central Dashboard updated to `2.0.0-rc.0`
 
-**CI/Infrastructure:**
+   **CI/Infrastructure:**
 
-- Updated data-platform-workflows to v53.0.0 and v51.0.0
+   - Updated data-platform-workflows to v53.0.0 and v51.0.0
 
-Kubeflow Profiles Component (kubeflow-profiles 880 => 921)
------------------------------------------------------------
+   **Kubeflow Profiles Component (kubeflow-profiles 880 => 921)**
 
-**Container Image Updates:**
+   **Container Image Updates:**
 
-- Profile Controller updated to `2.0.0-rc.0-ambient1`
-- KFAM (Kubeflow Access Management) updated to `2.0.0-rc.0`
+   - Profile Controller updated to `2.0.0-rc.0-ambient1`
+   - KFAM (Kubeflow Access Management) updated to `2.0.0-rc.0`
 
-**CI/Infrastructure:**
+   **CI/Infrastructure:**
 
-- Updated data-platform-workflows to v53.0.0 and v51.0.0
+   - Updated data-platform-workflows to v53.0.0 and v51.0.0
 
-Kubeflow Notebooks Component (jupyter-controller 1540 => 1576, jupyter-ui 1465 => 1500)
----------------------------------------------------------------------------------------
+   **Kubeflow Notebooks Component (jupyter-controller 1540 => 1576, jupyter-ui 1465 => 1500)**
 
-**Container Image Updates:**
+   **Container Image Updates:**
 
-- Notebook Controller updated to `1.11.0-rc.1-ambient`
-- CodeServer Python updated to `1.11.0-rc.0`
-- Jupyter Scipy updated to `1.10.0`
-- Jupyter TensorFlow Full updated to `1.10.0`
-- Jupyter Web App updated to `1.11.0-rc.1`
+   - Notebook Controller updated to `1.11.0-rc.1-ambient`
+   - CodeServer Python updated to `1.11.0-rc.0`
+   - Jupyter Scipy updated to `1.10.0`
+   - Jupyter TensorFlow Full updated to `1.10.0`
+   - Jupyter Web App updated to `1.11.0-rc.1`
 
-Admission Webhook Component (admission-webhook 629 => 667)
------------------------------------------------------------
+   **Admission Webhook Component (admission-webhook 629 => 667)**
 
-**Container Image Updates:**
+   **Container Image Updates:**
 
-- Admission Webhook updated to `2.0.0-rc.0`
+   - Admission Webhook updated to `2.0.0-rc.0`
 
-**CI/Infrastructure:**
+   **CI/Infrastructure:**
 
-- Updated data-platform-workflows to v53.0.0 and v51.0.0
+   - Updated data-platform-workflows to v53.0.0 and v51.0.0
 
-Argo Workflow Component (argo-controller 939 => 1018)
------------------------------------------------------
+   **Argo Workflow Component (argo-controller 939 => 1018)**
 
-**Bug Fixes:**
+   **Bug Fixes:**
 
-- Fixed minio client image in integration tests (#371)
-- Fixed outdated minio client image in integration tests (#358)
+   - Fixed minio client image in integration tests (#371)
+   - Fixed outdated minio client image in integration tests (#358)
 
-**Container Image Updates:**
+   **Container Image Updates:**
 
-- Workflow Controller updated to 3.7.3
-- `ArgoExec` updated to 3.7.3
+   - Workflow Controller updated to 3.7.3
+   - `ArgoExec` updated to 3.7.3
 
-Kubeflow Volumes Component (kubeflow-volumes 652 => 679)
----------------------------------------------------------
+   **Kubeflow Volumes Component (kubeflow-volumes 652 => 679)**
 
-**Bug Fixes:**
+   **Bug Fixes:**
 
-- Fixed ingress relation event observation (#275)
-- Fixed CI wait for active status in ambient tests (#273)
+   - Fixed ingress relation event observation (#275)
+   - Fixed CI wait for active status in ambient tests (#273)
 
-**CI/Infrastructure:**
+   **CI/Infrastructure:**
 
-- Updated data-platform-workflows to v53.0.0 and v51.0.0
+   - Updated data-platform-workflows to v53.0.0 and v51.0.0
 
-MLflow Server Component (mlflow-server 1395 => 1643)
------------------------------------------------------
+   **MLflow Server Component (mlflow-server 1395 => 1643)**
 
-**Bug Fixes:**
+   **Bug Fixes:**
 
-- Fixed UI access to artifacts in non-proxy mode
-- Fixed unit tests
+   - Fixed UI access to artifacts in non-proxy mode
+   - Fixed unit tests
 
-**Container Image Updates:**
+   **Container Image Updates:**
 
-- MLflow updated to 2.22.0
+   - MLflow updated to 2.22.0
 
-**CI/Infrastructure:**
+   **CI/Infrastructure:**
 
-- Updated data-platform-workflows to v53.0.0 and v51.0.0
-- Added coverage for artifact store access in non-proxy mode
+   - Updated data-platform-workflows to v53.0.0 and v51.0.0
+   - Added coverage for artifact store access in non-proxy mode
 
-Resource Dispatcher Component (resource-dispatcher 611 => 631)
---------------------------------------------------------------
+   **Resource Dispatcher Component (resource-dispatcher 611 => 631)**
 
-**New Features:**
+   **New Features:**
 
-- Added `ConfigMaps` interface and charm (#169)
-- Added manifest conflict resolution by ``(metadata.namespace, metadata.name)`` (#171)
+   - Added `ConfigMaps` interface and charm (#169)
+   - Added manifest conflict resolution by ``(metadata.namespace, metadata.name)`` (#171)
 
-**Bug Fixes:**
+   **Bug Fixes:**
 
-- Fixed secret passing (#155)
-- Aligned secret name with other repositories (#152)
+   - Fixed secret passing (#155)
+   - Aligned secret name with other repositories (#152)
 
-Dex Auth Component (dex-auth 815 => 832)
------------------------------------------
+   **Dex Auth Component (dex-auth 815 => 832)**
 
-**Container Image Updates:**
+   **Container Image Updates:**
 
-- Dex updated to 2.41.1
+   - Dex updated to 2.41.1
 
-**CI/Infrastructure:**
+   **CI/Infrastructure:**
 
-- Updated CI to use `charmcraftcache` (#301)
-- Updated data-platform-workflows to v51.0.0
+   - Updated CI to use `charmcraftcache` (#301)
+   - Updated data-platform-workflows to v51.0.0
 
-Envoy Component (envoy 576 => 583)
------------------------------------
+   **Envoy Component (envoy 576 => 583)**
 
-**CI/Infrastructure:**
+   **CI/Infrastructure:**
 
-- Updated data-platform-workflows to v53.0.0 and v51.0.0
+   - Updated data-platform-workflows to v53.0.0 and v51.0.0
 
-Additional Components
----------------------
+   **Additional Components**
 
-**Kubeflow Roles** (kubeflow-roles 423 => 430):
+   **Kubeflow Roles** (kubeflow-roles 423 => 430):
 
-- Updated data-platform-workflows to v53.0.0 and v51.0.0
+   - Updated data-platform-workflows to v53.0.0 and v51.0.0
 
-**Metacontroller Operator** (metacontroller-operator 595 => 602):
+   **Metacontroller Operator** (metacontroller-operator 595 => 602):
 
-- Updated data-platform-workflows to v53.0.0 and v51.0.0
+   - Updated data-platform-workflows to v53.0.0 and v51.0.0
 
-**MinIO** (minio 700 => 709):
+   **MinIO** (minio 700 => 709):
 
-- Fixed outdated minio client image in tests (#309)
-- Updated data-platform-workflows to v53.0.0 and v51.0.0
+   - Fixed outdated minio client image in tests (#309)
+   - Updated data-platform-workflows to v53.0.0 and v51.0.0
 
-**MLMD** (mlmd 441 => 448):
+   **MLMD** (mlmd 441 => 448):
 
-- Updated data-platform-workflows to v53.0.0 and v51.0.0
+   - Updated data-platform-workflows to v53.0.0 and v51.0.0
 
-**PVCViewer Operator** (pvcviewer-operator 485 => 498):
+   **PVCViewer Operator** (pvcviewer-operator 485 => 498):
 
-- Updated data-platform-workflows to v53.0.0 and v51.0.0
+   - Updated data-platform-workflows to v53.0.0 and v51.0.0
 
-**Training Operator** (training-operator 732 => 742):
+   **Training Operator** (training-operator 732 => 742):
 
-- Integrated training-operator rock image 1.9.3
-- Updated data-platform-workflows to v53.0.0 and v51.0.0
+   - Integrated training-operator rock image 1.9.3
+   - Updated data-platform-workflows to v53.0.0 and v51.0.0
 
-**KFP Components** (No revision changes):
+   **KFP Components** (No revision changes):
 
-- All KFP components (kfp-api, kfp-metadata-writer, kfp-persistence, kfp-profile-controller, kfp-schedwf, kfp-ui, kfp-viewer, kfp-viz) remain at version 2.16/stable with no changes in this release.
+   - All KFP components (kfp-api, kfp-metadata-writer, kfp-persistence, kfp-profile-controller, kfp-schedwf, kfp-ui, kfp-viewer, kfp-viz) remain at version 2.16/stable with no changes in this release.
 
-**OIDC Gatekeeper** (oidc-gatekeeper 642 => 642):
+   **OIDC Gatekeeper** (oidc-gatekeeper 642 => 642):
 
-- No changes in this release.
+   - No changes in this release.
 
 Important notes
-===============
+---------------
 
 Component Stability
 -------------------
@@ -417,7 +404,7 @@ LLM Serving Support
 The enhanced KServe component now includes full support for Large Language Model (LLM) serving through new charms that enable seamless LLM model deployment and inference capabilities.
 
 Related Documentation
-=====================
+---------------------
 
 For more information about upgrading and deploying Charmed Kubeflow, refer to the following resources:
 
@@ -426,12 +413,12 @@ For more information about upgrading and deploying Charmed Kubeflow, refer to th
 - `System Architecture <https://documentation.ubuntu.com/charmed-kubeflow/latest/explanation/system-architecture/>`_
 
 Known issues
-============
+------------
 
 None reported for this release.
 
 Community
-=========
+---------
 
 We would like to thank the upstream Kubeflow community for the continued support and contributions, providing relevant updates to the core components which this new release features.
 
