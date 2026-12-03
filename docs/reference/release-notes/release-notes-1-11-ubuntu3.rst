@@ -15,7 +15,7 @@ The new release delivers targeted improvements and updates across Charmed Kubefl
 Key changes
 ===========
 
-- **Enhanced KServe Serving Stack:** Upgraded KServe controller with comprehensive container image updates for all serving models (TritonServer, XGBoost, TorchServe, Paddle, Scikit-learn, LightGBM) and new experimental support for LLM serving capabilities with ``kserve-llmisvc``, ``lws-controller``, and ``llm-integrator`` charms. These charms are not deployed as part of the Charmed Kubeflow solution but they can be deployed separately for testing. The KServe controller now experimentallysupports integrations with them.
+- **Enhanced KServe Serving Stack:** Upgraded KServe controller with comprehensive container image updates for all serving models (TritonServer, XGBoost, TorchServe, Paddle, Scikit-learn, LightGBM) and new experimental support for LLM serving capabilities with ``kserve-llmisvc``, ``lws-controller``, and ``llm-integrator`` charms. These charms are not yet deployed as part of the Charmed Kubeflow solution, but they can be deployed manually. The `kserve-controller` charm now experimentally supports integrations with them. You can find more information about how to deploy LLMs using KServe [here](https://canonical-charmed-llm-d.readthedocs-hosted.com/latest/).
 
 - **Updated Kubeflow Components:** Refreshed container images for core Kubeflow components including Kubeflow Dashboard, Kubeflow Profiles, and Kubeflow Notebooks to include latest 1.11 release candidates. Fixed UI access to artifacts in non-proxy mode for MLflow.
 
@@ -94,159 +94,120 @@ The following table lists the charm channels and revisions included in this rele
 
    * - Charm
      - Channel
-     - Previous Revision
-     - New Revision
+     - Revision
    * - admission-webhook
      - 2.0/stable
-     - 629
      - 667
    * - argo-controller
      - 3.7/stable
-     - 939
      - 1018
    * - dex-auth
      - 2.41/stable
-     - 815
      - 832
    * - envoy
      - 2.4/stable
-     - 576
      - 583
    * - istio-gateway
      - 1.28/stable
-     - 1623
      - 1638
    * - istio-pilot
      - 1.28/stable
-     - 1562
      - 1577
    * - jupyter-controller
      - 1.11/stable
-     - 1540
      - 1576
    * - jupyter-ui
      - 1.11/stable
-     - 1465
      - 1500
    * - katib-controller
      - 0.19/stable
-     - 1360
      - 1408
    * - katib-db-manager
      - 0.19/stable
-     - 1320
      - 1368
    * - katib-ui
      - 0.19/stable
-     - 1322
      - 1370
    * - kfp-api
      - 2.16/stable
      - 2759
-     - 2759
    * - kfp-metadata-writer
      - 2.16/stable
-     - 1825
      - 1825
    * - kfp-persistence
      - 2.16/stable
      - 2768
-     - 2768
    * - kfp-profile-controller
      - 2.16/stable
-     - 2733
      - 2733
    * - kfp-schedwf
      - 2.16/stable
      - 2773
-     - 2773
    * - kfp-ui
      - 2.16/stable
-     - 2770
      - 2770
    * - kfp-viewer
      - 2.16/stable
      - 2794
-     - 2794
    * - kfp-viz
      - 2.16/stable
      - 2716
-     - 2716
    * - knative-eventing
      - 1.16/stable
-     - 978
      - 1021
    * - knative-operator
      - 1.16/stable
-     - 940
      - 983
    * - knative-serving
      - 1.16/stable
-     - 977
      - 1021
    * - kserve-controller
      - 0.17/stable
-     - 1366
      - 1655
    * - kubeflow-dashboard
      - 2.0/stable
-     - 1006
      - 1031
    * - kubeflow-profiles
      - 2.0/stable
-     - 880
      - 921
    * - kubeflow-roles
      - 1.10/stable
-     - 423
      - 430
    * - kubeflow-trainer
      - 2.1/stable
-     - 69
      - 148
    * - kubeflow-volumes
      - 1.11/stable
-     - 652
      - 679
    * - metacontroller-operator
      - 4.11/stable
-     - 595
      - 602
    * - minio
      - 1.10/stable
-     - 700
      - 709
    * - mlflow-server
      - 2.22/stable
-     - 1395
      - 1643
    * - mlmd
      - ckf-1.10/stable
-     - 441
      - 448
    * - oidc-gatekeeper
      - ckf-1.10/stable
      - 642
-     - 642
    * - pvcviewer-operator
      - 1.11/stable
-     - 485
      - 498
    * - resource-dispatcher
      - 2.0/stable
-     - 611
      - 631
    * - tensorboard-controller
      - 1.11/stable
-     - 715
      - 739
    * - tensorboards-web-app
      - 1.11/stable
-     - 700
      - 724
    * - training-operator
      - 1.9/stable
-     - 732
      - 742
 
 Detailed Changes by Component
