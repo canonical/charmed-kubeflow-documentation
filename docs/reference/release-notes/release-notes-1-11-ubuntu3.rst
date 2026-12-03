@@ -83,7 +83,7 @@ This release has been validated on:
 GPU testing was conducted on NVIDIA A100 GPUs.
 
 Charm channels and revisions
-=============================
+----------------------------
 
 The following table lists the charm channels and revisions included in this release:
 
