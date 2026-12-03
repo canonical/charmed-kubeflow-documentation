@@ -15,11 +15,9 @@ The new release delivers targeted improvements and updates across Charmed Kubefl
 Key changes
 ===========
 
-- **Enhanced KServe Serving Stack:** Upgraded KServe controller with comprehensive container image updates for all serving models (TritonServer, XGBoost, TorchServe, Paddle, Scikit-learn, LightGBM) and new support for LLM serving capabilities with ``kserve-llmisvc``, ``lws-controller``, and ``llm-integrator`` charms.
+- **Enhanced KServe Serving Stack:** Upgraded KServe controller with comprehensive container image updates for all serving models (TritonServer, XGBoost, TorchServe, Paddle, Scikit-learn, LightGBM) and new experimental support for LLM serving capabilities with ``kserve-llmisvc``, ``lws-controller``, and ``llm-integrator`` charms. These charms are not deployed as part of the Charmed Kubeflow solution but they can be deployed separately for testing. The KServe controller now experimentallysupports integrations with them.
 
-- **Updated Kubeflow Components:** Refreshed container images for core Kubeflow components including Kubeflow Dashboard, Kubeflow Profiles, and Kubeflow Notebooks to include latest 1.11 release candidates.
-
-- **S3 Integration Improvements:** Added S3 credentials relation support in the Terraform module for easier integration with S3-compatible storage services. Fixed UI access to artifacts in non-proxy mode for MLflow.
+- **Updated Kubeflow Components:** Refreshed container images for core Kubeflow components including Kubeflow Dashboard, Kubeflow Profiles, and Kubeflow Notebooks to include latest 1.11 release candidates. Fixed UI access to artifacts in non-proxy mode for MLflow.
 
 - **CI/Infrastructure Hardening:** Updated data-platform-workflows to v53.0.0 across all charms for improved CI reliability and testing infrastructure. Fixed minio client image in integration tests for consistency.
 
@@ -80,9 +78,8 @@ Validation
 This release has been validated on:
 
 - Canonical K8s
-- Amazon EKS (Elastic Kubernetes Service)
 - Azure AKS (Azure Kubernetes Service)
-- MicroK8s (on track/1.11-rc branches)
+- MicroK8s
 
 GPU testing was conducted on NVIDIA A100 GPUs.
 
