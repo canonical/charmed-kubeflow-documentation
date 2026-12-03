@@ -27,7 +27,7 @@ When `creating a Notebook <https://www.kubeflow.org/docs/components/notebooks/qu
 select the number of GPUs and ``NVIDIA`` as the GPU vendor. 
 The GPUs number depends both on the cluster setup and your code demands.
 
-If your Notebook uses a `Tensorflow <https://www.tensorflow.org/>`\-based image with `CUDA <https://developer.nvidia.com/cuda-toolkit>`, 
+If your Notebook uses a `TensorFlow <https://www.tensorflow.org/>`_-based image with `CUDA <https://developer.nvidia.com/cuda-toolkit>`_, 
 use the following code to confirm the notebooks have access to a GPU:
 
 .. code-block:: python
