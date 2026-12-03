@@ -1,8 +1,7 @@
 .. _release-notes-1-11-ubuntu3:
 
-=====================================
 Release notes for Charmed Kubeflow 1.11-ubuntu3
-=====================================
+===============================================
 
 .. note::
 
@@ -15,7 +14,7 @@ The new release delivers targeted improvements and updates across Charmed Kubefl
 Key changes
 ===========
 
-- **Enhanced KServe Serving Stack:** Upgraded KServe controller with comprehensive container image updates for all serving models (TritonServer, XGBoost, TorchServe, Paddle, Scikit-learn, LightGBM) and new experimental support for LLM serving capabilities with ``kserve-llmisvc``, ``lws-controller``, and ``llm-integrator`` charms. These charms are not yet deployed as part of the Charmed Kubeflow solution, but they can be deployed manually. The `kserve-controller` charm now experimentally supports integrations with them. You can find more information about how to deploy LLMs using KServe [here](https://canonical-charmed-llm-d.readthedocs-hosted.com/latest/).
+- **Enhanced KServe Serving Stack:** Upgraded KServe controller with comprehensive container image updates for all serving models (`tritonserver`, `xgboost`, `torchserve`, `paddle`, `scikit-learn`, `lightgbm`) and new experimental support for LLM serving capabilities with ``kserve-llmisvc``, ``lws-controller``, and ``llm-integrator`` charms. These charms are not yet deployed as part of the Charmed Kubeflow solution, but they can be deployed manually. The `kserve-controller` charm now experimentally supports integrations with them. You can find more information about how to deploy LLMs using KServe `here <https://canonical-charmed-llm-d.readthedocs-hosted.com/latest/>`_.
 
 - **Updated Kubeflow Components:** Refreshed container images for core Kubeflow components including Kubeflow Dashboard, Kubeflow Profiles, and Kubeflow Notebooks to include latest 1.11 release candidates. Fixed UI access to artifacts in non-proxy mode for MLflow.
 
@@ -90,7 +89,7 @@ The following table lists the charm channels and revisions included in this rele
 
 .. list-table::
    :header-rows: 1
-   :widths: 30 25 15 15
+   :widths: 30 25 15
 
    * - Charm
      - Channel
@@ -225,19 +224,19 @@ KServe Component (kserve-controller 1366 => 1655)
 **Bug Fixes:**
 
 - Fixed S3 credentials relation in Terraform module (#512)
-- Fixed huggingface rock integration (#524)
+- Fixed `huggingface` rock integration (#524)
 
 **Container Image Updates:**
 
-- Tritonserver updated to 23.05
-- XGBServer updated to 0.17.0
-- TorchServe-KFS updated to 0.9.0
-- Paddle server updated to 0.17.0
-- Scikit-learn server updated to 0.17.0
-- LightGBM server updated to 0.17.0
-- Storage-initializer updated to 0.17.0
-- KServe-controller updated to 0.17.0
-- ArtExplainer updated to 0.17.0
+- `tritonserver` updated to 23.05
+- `xgbserver` updated to 0.17.0
+- `torchserve-kfs` updated to 0.9.0
+- `paddle-server` updated to 0.17.0
+- `scikit-learn` server updated to 0.17.0
+- `lightgbm` server updated to 0.17.0
+- `storage-initializer` updated to 0.17.0
+- `kserve-controller` updated to 0.17.0
+- `artexplainer` updated to 0.17.0
 
 **Documentation:**
 
@@ -248,7 +247,7 @@ Kubeflow Dashboard Component (kubeflow-dashboard 1006 => 1031)
 
 **Container Image Updates:**
 
-- Central Dashboard updated to 2.0.0-rc.0
+- Central Dashboard updated to `2.0.0-rc.0`
 
 **CI/Infrastructure:**
 
@@ -259,8 +258,8 @@ Kubeflow Profiles Component (kubeflow-profiles 880 => 921)
 
 **Container Image Updates:**
 
-- Profile Controller updated to 2.0.0-rc.0-ambient1
-- KFAM (Kubeflow Access Management) updated to 2.0.0-rc.0
+- Profile Controller updated to `2.0.0-rc.0-ambient1`
+- KFAM (Kubeflow Access Management) updated to `2.0.0-rc.0`
 
 **CI/Infrastructure:**
 
@@ -271,18 +270,18 @@ Kubeflow Notebooks Component (jupyter-controller 1540 => 1576, jupyter-ui 1465 =
 
 **Container Image Updates:**
 
-- Notebook Controller updated to 1.11.0-rc.1-ambient
-- CodeServer Python updated to 1.11.0-rc.0
-- Jupyter Scipy updated to 1.10.0
-- Jupyter TensorFlow Full updated to 1.10.0
-- Jupyter Web App updated to 1.11.0-rc.1
+- Notebook Controller updated to `1.11.0-rc.1-ambient`
+- CodeServer Python updated to `1.11.0-rc.0`
+- Jupyter Scipy updated to `1.10.0`
+- Jupyter TensorFlow Full updated to `1.10.0`
+- Jupyter Web App updated to `1.11.0-rc.1`
 
 Admission Webhook Component (admission-webhook 629 => 667)
 -----------------------------------------------------------
 
 **Container Image Updates:**
 
-- Admission Webhook updated to 2.0.0-rc.0
+- Admission Webhook updated to `2.0.0-rc.0`
 
 **CI/Infrastructure:**
 
@@ -293,13 +292,13 @@ Argo Workflow Component (argo-controller 939 => 1018)
 
 **Bug Fixes:**
 
-- Fixed minio client image in integration tests - upgraded to Chainguard minio client image (#371)
+- Fixed minio client image in integration tests (#371)
 - Fixed outdated minio client image in integration tests (#358)
 
 **Container Image Updates:**
 
 - Workflow Controller updated to 3.7.3
-- ArgoExec updated to 3.7.3
+- `ArgoExec` updated to 3.7.3
 
 Kubeflow Volumes Component (kubeflow-volumes 652 => 679)
 ---------------------------------------------------------
@@ -335,7 +334,7 @@ Resource Dispatcher Component (resource-dispatcher 611 => 631)
 
 **New Features:**
 
-- Added ConfigMaps interface and charm (#169)
+- Added `ConfigMaps` interface and charm (#169)
 - Added manifest conflict resolution by ``(metadata.namespace, metadata.name)`` (#171)
 
 **Bug Fixes:**
@@ -352,7 +351,7 @@ Dex Auth Component (dex-auth 815 => 832)
 
 **CI/Infrastructure:**
 
-- Updated CI to use charmcraftcache (#301)
+- Updated CI to use `charmcraftcache` (#301)
 - Updated data-platform-workflows to v51.0.0
 
 Envoy Component (envoy 576 => 583)
