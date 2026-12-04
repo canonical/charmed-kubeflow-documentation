@@ -3,7 +3,7 @@ import os
 import textwrap
 import yaml
 
-import sphinx.util.requests
+import requests
 
 # Configuration for the Sphinx documentation builder.
 # All configuration specific to your project should be done in this file.
@@ -310,13 +310,13 @@ intersphinx_mapping = {
 
 # Sphinx downloads remote images for the PDF build without a timeout, so a stalled
 # connection can exceed the Read the Docs build time limit. Apply a default
-# (connect, read) timeout; callers that pass their own timeout are unaffected.
-_sphinx_session_request = sphinx.util.requests._Session.request
+# (connect, read) timeout to Requests calls without an explicit timeout.
+_requests_session_request = requests.Session.request
 
 
 def _request_with_timeout(self, method, url, **kwargs):
-    kwargs.setdefault("timeout", (10, 60))
-    return _sphinx_session_request(self, method, url, **kwargs)
+    kwargs.setdefault("timeout", (10, 20))
+    return _requests_session_request(self, method, url, **kwargs)
 
 
-sphinx.util.requests._Session.request = _request_with_timeout
+requests.Session.request = _request_with_timeout
