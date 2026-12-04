@@ -401,3 +401,6 @@ Kratos
 CoreDNS
 hostnames
 authorize
+Velero
+UIDs
+PVs
