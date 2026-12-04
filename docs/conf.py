@@ -1,7 +1,7 @@
 import datetime
 import os
-import yaml
 import textwrap
+import yaml
 
 # Configuration for the Sphinx documentation builder.
 # All configuration specific to your project should be done in this file.
@@ -21,10 +21,10 @@ import textwrap
 
 # Project name
 # TODO: Update with the official name of your project (e.g., "LXD documentation")
-project = 'Charmed Kubeflow'
+project = "Charmed Kubeflow documentation"
 
 # Author name; used in the default copyright statement in the page footer
-author = 'Canonical Ltd.'
+author = "Canonical Ltd."
 
 # The year in the copyright statement
 copyright = f"{datetime.date.today().year}"
@@ -33,15 +33,18 @@ copyright = f"{datetime.date.today().year}"
 html_title = project
 
 # Documentation website URL
-ogp_site_url = os.environ.get("READTHEDOCS_CANONICAL_URL", "https://documentation.ubuntu.com/charmed-kubeflow/")
+ogp_site_url = os.environ.get(
+    "READTHEDOCS_CANONICAL_URL",
+    "https://documentation.ubuntu.com/charmed-kubeflow/",
+)
 
 # Preview name of the documentation website
 # TODO: To use a different name for the project in previews, update the next line.
-ogp_site_name = project
+ogp_site_name = "Charmed Kubeflow"
 
 # Preview image URL
 # TODO: To customise the preview image, update the next line.
-ogp_image = 'https://assets.ubuntu.com/v1/253da317-image-document-ubuntudocs.svg'
+ogp_image = "https://assets.ubuntu.com/v1/cc828679-docs_illustration.svg"
 
 # Product favicon; shown in bookmarks, browser tabs, etc.
 # TODO: To customise the favicon, uncomment and update the next line.
@@ -51,24 +54,47 @@ ogp_image = 'https://assets.ubuntu.com/v1/253da317-image-document-ubuntudocs.svg
 html_theme = "ulwazi"
 
 # Dictionary of values to pass into every page's template.
-html_context = {   'discourse': 'https://discourse.ubuntu.com',
-    'mattermost': 'https://chat.canonical.com/canonical/channels/documentation',
-    'matrix': 'https://matrix.to/#/#charmhub-mlops-kubeflow:ubuntu.com',
-    'github_url': 'https://github.com/canonical/charmed-kubeflow-documentation',
-    'feedback': True,
-    'logo_title': 'Charmed Kubeflow',
-    'logo_link_URL': 'https://canonical.com/mlops/kubeflow',
-    'logo_img_URL': 'https://assets.ubuntu.com/v1/82818827-CoF_white.svg',
-    'author': author,
-    'license': {   'name': 'CC-BY-SA-4.0',
-                   'url': 'https://creativecommons.org/licenses/by-sa/4.0/'}}
+html_context = {
+    # Community links for the 'Resources' dropdown menu.
+    # TODO: Add community links; empty values hide individual links.
+    "discourse": "https://discourse.ubuntu.com",
+    "matrix": "https://matrix.to/#/#charmhub-mlops-kubeflow:ubuntu.com",
+    "github_url": "https://github.com/canonical/charmed-kubeflow-documentation",
+    # Feedback and edit/view links require a valid `github_url`.
+    # TODO: Set to False to hide feedback and page controls.
+    "feedback": True,
+    # Brand configuration for the leftmost entry in the banner
+    # TODO: If your project falls under a different product page, update the title, URL,
+    #       and logo if necessary.
+    "logo_title": "Charmed Kubeflow",
+    "logo_link_URL": "https://canonical.com/mlops/kubeflow",
+    "logo_img_URL": "https://assets.ubuntu.com/v1/82818827-CoF_white.svg",
+    # Leave empty so the project-name link points to the documentation home page.
+    "product_page": "",
+    "repo_folder": "/docs/",
+    "display_contributors": True,
+    "github_issues": "enabled",
+    # License information to be rendered in the footer
+    "author": author,
+    "license": {
+        # TODO: Specify your project's license.
+        # For the name, we recommend using the standard shorthand identifier from
+        # https://spdx.org/licenses
+        "name": "CC-BY-SA-4.0",
+        # TODO: Link directly to your project's license statement.
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    },
+}
 
 #######################
 # Sitemap configuration: https://sphinx-sitemap.readthedocs.io/
 #######################
 
 # Use RTD canonical URL to ensure duplicate pages have a specific canonical URL
-html_baseurl = os.environ.get("READTHEDOCS_CANONICAL_URL", "https://documentation.ubuntu.com/charmed-kubeflow/")
+html_baseurl = os.environ.get(
+    "READTHEDOCS_CANONICAL_URL",
+    "https://documentation.ubuntu.com/charmed-kubeflow/",
+)
 
 # sphinx-sitemap uses html_baseurl to generate the full URL for each page:
 sitemap_url_scheme = "{link}"
@@ -89,8 +115,7 @@ sitemap_excludes = [
 # Template and asset locations #
 ################################
 
-html_static_path = ["_static"]
-templates_path = ["_templates"]
+# html_static_path = ["_static"]
 
 #############
 # Redirects #
@@ -138,41 +163,43 @@ if os.environ.get("READTHEDOCS"):
 
 # A regex list of URLs that are ignored by 'make linkcheck'
 linkcheck_ignore = [
-    'http://127.0.0.1:8000',
-    'https://github.com',
-    'https://matrix\\.to/.*',
-    'https://example.com',
-    'https://.*\\.sourceforge\\.(net|io)/.*',
-    'https://matrix.to/#/#charmhub-mlops-kubeflow:ubuntu.com',
-    'https://ubuntu.com/ai#get-in-touch',
-    'https://www.cloudflare.com/learning/access-management/what-is-mutual-tls/',
-    'https://charmhub.io/*',
-    'https://charmhub.io/grafana-agent-k8s/integrations#*',
-    'https://charmhub.io/topics/canonical-observability-stack/reference/best-practices#juju-compatibility',
-    'https://www.envoyproxy.io/docs/envoy/v1.27.5/*',
-    'https://portal.azure.com/*',
-    'https://portal.support.canonical.com/',
-    'https://support-portal.canonical.com/',
-    'https://github.com/kubeflow/kubeflow/blob/48b8643bee14b8c85c3de9f6d129752bb55b44d3/components/profile-controller/controllers/monitoring.go#L25-L45:',
-    'https://kubernetes.io/docs/*',
-    'https://ubuntu.com/community/ethos/code-of-conduct',
-    'https://kserve.github.io/website/0.13/',
-    'https://kserve.github.io/website/master/get_started/first_isvc/',
-    'https://developer.hashicorp.com/terraform/language/modules',
-    'https://opentelemetry.io/docs/collector/',
-    'https://kserve.github.io/website/latest/get_started/first_isvc/#2-create-an-inferenceservice',
-    'https://github.com/canonical/istio-operators/blob/main/charms/istio-pilot/src/manifests/virtual_service.yaml.j2',
-    'https://dexidp.io/docs/connectors/',
-    'https://lh7-rt.googleusercontent.com/docsz/*',
-    'https://developer.hashicorp.com/terraform/cli',
-    'https://www.terraform.io/',
-    'https://github.com/search?q=org%3Acanonical+topic%3Acharm+topic%3Akubeflow&type=repositories',
-    'https://github.com/search?q=org%3Acanonical+topic%3Arocks+topic%3Akubeflow&type=repositories',
-    'https://www.kubeflow.org/docs/components/katib/user-guides/trial-template/',
-    'https://www.kubeflow.org/docs/components/central-dash/overview/',
-    'https://v1-9-branch.kubeflow.org/docs/components/katib/user-guides/trial-template/',
-    'https://www.kubeflow.org/docs/components/katib/experiment',
-    'https://www.kubeflow.org/docs/components/notebooks/api-reference/notebook-v1/',
+    "http://127.0.0.1:8000",
+    "https://github.com",
+    r"https://matrix\.to/.*",
+    "https://example.com",
+    # SourceForge domains often block linkcheck
+    r"https://.*\.sourceforge\.(net|io)/.*",
+    "https://github.com/canonical/ACME/*",
+    "https://matrix.to/#/#charmhub-mlops-kubeflow:ubuntu.com",
+    "https://ubuntu.com/ai#get-in-touch",
+    "https://www.cloudflare.com/learning/access-management/what-is-mutual-tls/",
+    "https://charmhub.io/*",
+    "https://charmhub.io/grafana-agent-k8s/integrations#*",
+    "https://charmhub.io/topics/canonical-observability-stack/reference/best-practices#juju-compatibility",
+    "https://www.envoyproxy.io/docs/envoy/v1.27.5/*",
+    "https://portal.azure.com/*",
+    "https://portal.support.canonical.com/",
+    "https://support-portal.canonical.com/",
+    "https://github.com/kubeflow/kubeflow/blob/48b8643bee14b8c85c3de9f6d129752bb55b44d3/components/profile-controller/controllers/monitoring.go#L25-L45:",
+    "https://kubernetes.io/docs/*",
+    "https://ubuntu.com/community/ethos/code-of-conduct",
+    "https://kserve.github.io/website/0.13/",
+    "https://kserve.github.io/website/master/get_started/first_isvc/",
+    "https://developer.hashicorp.com/terraform/language/modules",
+    "https://opentelemetry.io/docs/collector/",
+    "https://kserve.github.io/website/latest/get_started/first_isvc/#2-create-an-inferenceservice",
+    "https://github.com/canonical/istio-operators/blob/main/charms/istio-pilot/src/manifests/virtual_service.yaml.j2",
+    "https://dexidp.io/docs/connectors/",
+    "https://lh7-rt.googleusercontent.com/docsz/*",
+    "https://developer.hashicorp.com/terraform/cli",
+    "https://www.terraform.io/",
+    "https://github.com/search?q=org%3Acanonical+topic%3Acharm+topic%3Akubeflow&type=repositories",
+    "https://github.com/search?q=org%3Acanonical+topic%3Arocks+topic%3Akubeflow&type=repositories",
+    "https://www.kubeflow.org/docs/components/katib/user-guides/trial-template/",
+    "https://www.kubeflow.org/docs/components/central-dash/overview/",
+    "https://v1-9-branch.kubeflow.org/docs/components/katib/user-guides/trial-template/",
+    "https://www.kubeflow.org/docs/components/katib/experiment",
+    "https://www.kubeflow.org/docs/components/notebooks/api-reference/notebook-v1/",
 ]
 
 # A regex list of URLs where anchors are ignored by 'make linkcheck'
@@ -236,7 +263,7 @@ rst_epilog = """
 # Project slug
 # TODO: Set to your project slug. If your docs were hosted at
 # https://canonical.com/juju/docs/ops, you'd set this to "juju/docs/ops".
-slug = 'charmed-kubeflow'
+slug = "charmed-kubeflow"
 
 # Apply modern PDF styling and configuration
 set_modern_pdf_config = True
@@ -263,13 +290,18 @@ rst_prolog = """
     :class: vale-ignore
 """
 
-# Configuration for Intersphinx projects
-#
-# intersphinx_mapping = {
-#     "snap": ("https://snapcraft.io/docs/", None),
-# }
+# Workaround for https://github.com/canonical/canonical-sphinx/issues/34
+if "discourse_prefix" not in html_context and "discourse" in html_context:
+    html_context["discourse_prefix"] = html_context["discourse"] + "/t/"
 
 # Workaround for substitutions.yaml
 if os.path.exists("./reuse/substitutions.yaml"):
     with open("./reuse/substitutions.yaml", "r") as fd:
         myst_substitutions = yaml.safe_load(fd.read())
+
+intersphinx_mapping = {
+    "starter-pack": (
+        "https://canonical-example-product-documentation.readthedocs-hosted.com/en/latest",
+        None,
+    )
+}
