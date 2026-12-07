@@ -35,9 +35,9 @@ copyright = f"{datetime.date.today().year}"
 html_title = project
 
 # Documentation website URL
-ogp_site_url = os.environ.get(
-    "READTHEDOCS_CANONICAL_URL",
-    "https://documentation.ubuntu.com/charmed-kubeflow/",
+ogp_site_url = (
+    "https://canonical.com/mlops/kubeflow/docs/"
+    f"{os.environ.get('READTHEDOCS_VERSION', 'local')}/"
 )
 
 # Preview name of the documentation website
@@ -92,14 +92,15 @@ html_context = {
 # Sitemap configuration: https://sphinx-sitemap.readthedocs.io/
 #######################
 
-# Use RTD canonical URL to ensure duplicate pages have a specific canonical URL
-html_baseurl = os.environ.get(
-    "READTHEDOCS_CANONICAL_URL",
-    "https://documentation.ubuntu.com/charmed-kubeflow/",
+# Use the versioned documentation URL for canonical links and the sitemap.
+html_baseurl = (
+    "https://canonical.com/mlops/kubeflow/docs/"
+    f"{os.environ.get('READTHEDOCS_VERSION', 'local')}/"
 )
 
 # sphinx-sitemap uses html_baseurl to generate the full URL for each page:
 sitemap_url_scheme = "{link}"
+sitemap_filename = "doc-sitemap.xml"
 
 # Include `lastmod` dates in the sitemap:
 sitemap_show_lastmod = True
@@ -117,7 +118,7 @@ sitemap_excludes = [
 # Template and asset locations #
 ################################
 
-# html_static_path = ["_static"]
+html_static_path = ["_static"]
 
 #############
 # Redirects #
@@ -141,11 +142,13 @@ rediraffe_dir_only = True
 
 # This description is included in llms.txt to provide some initial context for your
 # product docs.
-# TODO: Add a description in the form "This is the documentation for <product name>,
-# <first sentence of home page>".
 llms_txt_description = textwrap.dedent(
     """\
-    This is the documentation for Charmed Kubeflow.
+    This is the documentation for Charmed Kubeflow, Canonical's open-source MLOps
+    platform built on Kubernetes and deployed using Juju charms. The documentation
+    includes tutorials, guides for deploying, managing and using Charmed Kubeflow,
+    reference material, and explanations of its concepts. Check the documentation
+    version against your Charmed Kubeflow release before following instructions.
     """
 )
 
@@ -254,6 +257,7 @@ html_css_files = [
 # Adds custom JavaScript files, located remotely or in 'html_static_path'.
 html_js_files = [
     "https://assets.ubuntu.com/v1/287a5e8f-bundle.js",
+    "js/overwrite_links.js",
 ]
 
 # Appends extra markup to the end of every document written in reST
@@ -265,7 +269,7 @@ rst_epilog = """
 # Project slug
 # TODO: Set to your project slug. If your docs were hosted at
 # https://canonical.com/juju/docs/ops, you'd set this to "juju/docs/ops".
-slug = "charmed-kubeflow"
+slug = "mlops/kubeflow/docs"
 
 # Apply modern PDF styling and configuration
 set_modern_pdf_config = True
