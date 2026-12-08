@@ -35,8 +35,8 @@ html_title = project
 
 # Documentation website URL
 ogp_site_url = (
-    os.environ.get("READTHEDOCS_CANONICAL_URL")
-    or "https://documentation.ubuntu.com/charmed-kubeflow/"
+    "https://canonical.com/mlops/kubeflow/docs/"
+    f"{os.environ.get('READTHEDOCS_VERSION', 'local')}/"
 )
 
 # Preview name of the documentation website
@@ -48,8 +48,7 @@ ogp_site_name = "Charmed Kubeflow"
 ogp_image = "https://assets.ubuntu.com/v1/253da317-image-document-ubuntudocs.svg"
 
 # Product favicon; shown in bookmarks, browser tabs, etc.
-# TODO: To customise the favicon, uncomment and update the next line.
-# html_favicon = "_static/favicon.png"
+html_favicon = "_static/favicon.png"
 
 # The theme for the HTML output
 html_theme = "ulwazi"
@@ -91,14 +90,15 @@ html_context = {
 # Sitemap configuration: https://sphinx-sitemap.readthedocs.io/
 #######################
 
-# Use RTD canonical URL to ensure duplicate pages have a specific canonical URL
+# Use the versioned documentation URL for canonical links and the sitemap.
 html_baseurl = (
-    os.environ.get("READTHEDOCS_CANONICAL_URL")
-    or "https://documentation.ubuntu.com/charmed-kubeflow/"
+    "https://canonical.com/mlops/kubeflow/docs/"
+    f"{os.environ.get('READTHEDOCS_VERSION', 'local')}/"
 )
 
 # sphinx-sitemap uses html_baseurl to generate the full URL for each page:
 sitemap_url_scheme = "{link}"
+sitemap_filename = "doc-sitemap.xml"
 
 # Include `lastmod` dates in the sitemap:
 sitemap_show_lastmod = True
@@ -245,11 +245,13 @@ exclude_patterns = [
 # Adds custom CSS files, located remotely or in 'html_static_path'.
 html_css_files = [
     "css/cookie-banner.css",
+    "font.css",
 ]
 
 # Adds custom JavaScript files, located remotely or in 'html_static_path'.
 html_js_files = [
     "js/bundle.js",
+    "js/overwrite_links.js",
 ]
 
 # Appends extra markup to the end of every document written in reST
@@ -261,7 +263,7 @@ rst_epilog = """
 # Project slug
 # TODO: Set to your project slug. If your docs were hosted at
 # https://canonical.com/juju/docs/ops, you'd set this to "juju/docs/ops".
-slug = "charmed-kubeflow"
+slug = "mlops/kubeflow/docs"
 
 # Apply modern PDF styling and configuration
 set_modern_pdf_config = True
