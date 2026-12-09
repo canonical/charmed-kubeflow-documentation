@@ -201,7 +201,7 @@ You can check its metrics through the Prometheus or Grafana UI using the followi
 Seldon controller manager
 -----------------------------
 
-See `Seldon controller manager upstream documentation <https://docs.seldon.io/>`_ for more information on provided metrics.
+See the `Seldon Core operator documentation <https://docs.seldon.ai/seldon-core-1/concepts/overview#seldon-core-operator>`_ for more information on the operator.
 
 You can check its metrics through the Prometheus or Grafana UI using the following query:
 

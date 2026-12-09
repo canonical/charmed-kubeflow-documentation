@@ -37,5 +37,5 @@ MLflow
 Seldon Core
 -----------
 
-`Seldon Core <https://docs.seldon.io/projects/seldon-core/en/latest/>`_ is a platform to deploy ML models on Kubernetes at scale as microservices. 
+`Seldon Core <https://docs.seldon.ai/seldon-core-1/>`_ is a platform to deploy ML models on Kubernetes at scale as microservices.
 It supports REST and gRPC protocols, manual and auto-scaling.
