@@ -70,7 +70,6 @@ Create a configuration file named ``concierge.yaml`` with the following content:
 
     juju:
       channel: 3.6/stable
-      agent-version: 3.6.14
       model-defaults:
         logging-config: <root>=INFO; unit=DEBUG
 
@@ -100,7 +99,7 @@ Create a configuration file named ``concierge.yaml`` with the following content:
 
 This configuration sets up:
 
-* Juju 3.6 with specific agent version
+* Juju 3.6
 * Canonical K8s 1.32 with local storage and load balancer features
 * LXD for containerization support
 * Charmcraft for charm development
