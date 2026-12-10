@@ -166,6 +166,7 @@ Monitor the deployment status:
 
 .. code-block:: bash
 
+    juju switch kubeflow
     juju status
 
 CKF is ready when all the applications and units are in ``active`` status.  
