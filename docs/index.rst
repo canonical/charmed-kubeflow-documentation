@@ -8,7 +8,7 @@ It enables automation of workflows, increases quality of models, and simplifies 
 
 CKF meets the need of building ML applications in a structured and consistent manner while contributing to higher productivity and better collaboration within teams.
 
-It is intended for data scientists and ML engineers, providing an advanced toolkit to organise and scale their work.
+It is intended for data scientists and ML engineers, providing an advanced toolkit to organise and scale their work. 
 
 .. toctree::
    :hidden:
