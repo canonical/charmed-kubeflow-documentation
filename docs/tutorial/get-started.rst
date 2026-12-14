@@ -95,7 +95,7 @@ Create a configuration file named ``concierge.yaml`` with the following content:
     host:
       snaps:
         charmcraft:
-          channel: 3.x/stable
+          channel: 4.x/stable
 
 This configuration sets up:
 
