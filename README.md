@@ -10,7 +10,7 @@ See [its documentation](https://canonical-starter-pack.readthedocs-hosted.com/la
 
 ### Build it
 
-Run the following command within the `docs` folder to build the documentation locally: 
+Run the following command within the `docs` folder to build the documentation locally:
 
 ```
    make run
