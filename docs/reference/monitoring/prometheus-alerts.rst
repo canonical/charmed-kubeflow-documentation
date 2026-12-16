@@ -15,9 +15,9 @@ See `Prometheus alerting rules <https://prometheus.io/docs/prometheus/latest/con
    * Description: when the alert is triggered. See `Grafana alerting <https://grafana.com/docs/grafana/latest/alerting/fundamentals/>`_ for more details.
    * Severity: alert severity, where common values are “Warning” or “Critical”.
 
-----------------
-Argo controller
-----------------
+-------------------
+``argo-controller``
+-------------------
 
 +-------------------------------+----------------------------------------------------------------------------------------------------+-----------+
 | Alert                         | Description                                                                                        | Severity  |
@@ -39,9 +39,9 @@ Argo controller
 | KubeflowServiceIsNotStable    | Argo-controller service is not stable.                                                             | Warning   |
 +-------------------------------+----------------------------------------------------------------------------------------------------+-----------+
 
-----------------
-Dex Auth
-----------------
+------------
+``dex-auth``
+------------
 
 +-----------------------------+----------------------------------------------+-----------+
 | Alert                       | Description                                  | Severity  |
@@ -51,9 +51,9 @@ Dex Auth
 | KubeflowServiceIsNotStable  | Dex-auth service is not stable.              | Warning   |
 +-----------------------------+----------------------------------------------+-----------+
 
-----------------
-Envoy
-----------------
+---------
+``envoy``
+---------
 
 +-----------------------------+--------------------------------------------+-----------+
 | Alert                       | Description                                | Severity  |
@@ -63,9 +63,9 @@ Envoy
 | KubeflowServiceIsNotStable  | Envoy service is not stable.               | Warning   |
 +-----------------------------+--------------------------------------------+-----------+
 
-----------------
-Istio gateway
-----------------
+-----------------
+``istio-gateway``
+-----------------
 
 +-----------------------------+------------------------------------------------------------+-----------+
 | Alert                       | Description                                                | Severity  |
@@ -85,9 +85,9 @@ Istio gateway
 | KubeflowServiceIsNotStable  | Istio-gateway service is not stable.                       | Warning   |
 +-----------------------------+------------------------------------------------------------+-----------+
 
-----------------
-Istio pilot
-----------------
+---------------
+``istio-pilot``
+---------------
 
 +-----------------------------+------------------------------------------------------------+-----------+
 | Alert                       | Description                                                | Severity  |
@@ -99,9 +99,9 @@ Istio pilot
 | KubeflowServiceIsNotStable  | Istio-gateway service is not stable.                       | Warning   |
 +-----------------------------+------------------------------------------------------------+-----------+
 
--------------------
-Jupyter controller
--------------------
+----------------------
+``jupyter-controller``
+----------------------
 
 +---------------------------------------------------------+----------------------------------------------------------+-----------+
 | Alert                                                   | Description                                              | Severity  |
@@ -119,9 +119,9 @@ Jupyter controller
 | FileDescriptorsSoonToBeExhausted                        | File descriptors expected to reach maximum in one hour.  | Warning   |
 +---------------------------------------------------------+----------------------------------------------------------+-----------+
 
-----------------
-Katib controller
-----------------
+--------------------
+``katib-controller``
+--------------------
 
 +-----------------------------+----------------------------------------------+-----------+
 | Alert                       | Description                                  | Severity  |
@@ -131,9 +131,9 @@ Katib controller
 | KubeflowServiceIsNotStable  | Katib-controller service is not stable.      | Warning   |
 +-----------------------------+----------------------------------------------+-----------+
 
-----------------
-KFP api
-----------------
+-----------
+``kfp-api``
+-----------
 
 +-----------------------------+--------------------------------------------+-----------+
 | Alert                       | Description                                | Severity  |
@@ -143,9 +143,9 @@ KFP api
 | KubeflowServiceIsNotStable  | Kfp-api service is not stable.             | Warning   |
 +-----------------------------+--------------------------------------------+-----------+
 
-----------------
-Knative operator
-----------------
+--------------------
+``knative-operator``
+--------------------
 
 +-----------------------------+----------------------------------------------+-----------+
 | Alert                       | Description                                  | Severity  |
@@ -155,9 +155,9 @@ Knative operator
 | KubeflowServiceIsNotStable  | Knative-operator service is not stable.      | Warning   |
 +-----------------------------+----------------------------------------------+-----------+
 
------------------
-Kserve controller
------------------
+---------------------
+``kserve-controller``
+---------------------
 
 +-----------------------------+----------------------------------------------+-----------+
 | Alert                       | Description                                  | Severity  |
@@ -167,9 +167,9 @@ Kserve controller
 | KubeflowServiceIsNotStable  | Kserve-controller service is not stable.     | Warning   |
 +-----------------------------+----------------------------------------------+-----------+
 
------------------
-Kubeflow profiles
------------------
+---------------------
+``kubeflow-profiles``
+---------------------
 
 +----------------------------+----------------------------------------------+-----------+
 | Alert                      | Description                                  | Severity  |
@@ -183,9 +183,9 @@ Kubeflow profiles
 | KubeflowServiceIsNotStable | Kubeflow-profiles service is not stable      | Warning   |
 +----------------------------+----------------------------------------------+-----------+
 
------------------------
-Metacontroller operator
------------------------
+---------------------------
+``metacontroller-operator``
+---------------------------
 
 +-----------------------------+------------------------------------------------+-----------+
 | Alert                       | Description                                    | Severity  |
@@ -195,9 +195,9 @@ Metacontroller operator
 | KubeflowServiceIsNotStable  | Metacontroller-operator service is not stable. | Warning   |
 +-----------------------------+------------------------------------------------+-----------+
 
-----------------
-MinIO
-----------------
+---------
+``minio``
+---------
 
 +-----------------------------+--------------------------------------------+-----------+
 | Alert                       | Description                                | Severity  |
@@ -207,9 +207,9 @@ MinIO
 | KubeflowServiceIsNotStable  | MinIO service is not stable.               | Warning   |
 +-----------------------------+--------------------------------------------+-----------+
 
-----------------
-MLflow server
-----------------
+-----------------
+``mlflow-server``
+-----------------
 
 +-----------------------------+----------------------------------------------------+-----------+
 | Alert                       | Description                                        | Severity  |
@@ -221,9 +221,9 @@ MLflow server
 | KubeflowServiceIsNotStable  | MLflow-server service is not stable.               | Warning   |
 +-----------------------------+----------------------------------------------------+-----------+
 
-------------------
-Pvcviewer operator
-------------------
+----------------------
+``pvcviewer-operator``
+----------------------
 
 +-----------------------------+------------------------------------------------------+-----------+
 | Alert                       | Description                                          | Severity  |
@@ -233,9 +233,9 @@ Pvcviewer operator
 | KubeflowServiceIsNotStable  | Pvcviewer-operator service is not stable.            | Warning   |
 +-----------------------------+------------------------------------------------------+-----------+
 
-------------------------
-Tensorboard-controller
-------------------------
+--------------------------
+``tensorboard-controller``
+--------------------------
 
 +-----------------------------+-----------------------------------------------------------+-----------+
 | Alert                       | Description                                               | Severity  |
@@ -245,9 +245,9 @@ Tensorboard-controller
 | KubeflowServiceIsNotStable  | Tensorboard-controller service is not stable.             | Warning   |
 +-----------------------------+-----------------------------------------------------------+-----------+
 
------------------
-Training operator
------------------
+---------------------
+``training-operator``
+---------------------
 
 +-----------------------------+--------------------------------------------------------+-----------+
 | Alert                       | Description                                            | Severity  |
