@@ -1,7 +1,6 @@
 import datetime
 import os
 import textwrap
-import yaml
 
 import requests
 
@@ -296,20 +295,15 @@ rst_prolog = """
     :class: vale-ignore
 """
 
-# Workaround for https://github.com/canonical/canonical-sphinx/issues/34
-if "discourse_prefix" not in html_context and "discourse" in html_context:
-    html_context["discourse_prefix"] = html_context["discourse"] + "/t/"
-
-# Workaround for substitutions.yaml
-if os.path.exists("./reuse/substitutions.yaml"):
-    with open("./reuse/substitutions.yaml", "r") as fd:
-        myst_substitutions = yaml.safe_load(fd.read())
-
 intersphinx_mapping = {
-    "starter-pack": (
-        "https://canonical-example-product-documentation.readthedocs-hosted.com/en/latest",
-        None,
-    )
+    "mlflow-2.22": (
+        "https://canonical.com/mlops/mlflow/docs/2.22/",
+        "https://canonical.com/mlops/mlflow/docs/2.22/objects.inv",
+    ),
+    "mlflow-main": (
+        "https://canonical.com/mlops/mlflow/docs/latest/",
+        "https://canonical.com/mlops/mlflow/docs/latest/objects.inv",
+    ),
 }
 
 # Sphinx downloads remote images for the PDF build without a timeout, so a stalled

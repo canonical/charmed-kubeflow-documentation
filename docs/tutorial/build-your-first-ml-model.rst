@@ -19,8 +19,18 @@ Requirements
 ------------
 
 * Charmed Kubeflow (CKF) has been deployed on your machine. See :ref:`Get started <get_started>` for more details.
-* MLflow has been deployed and connected with Kubeflow. See `this tutorial <https://documentation.ubuntu.com/charmed-mlflow/tutorial/mlflow-kubeflow/>`_ for more details.
+* Charmed MLflow and Resource Dispatcher have been deployed and integrated with CKF in the same Juju model.
 
+.. dropdown:: Set up Charmed MLflow with an existing CKF deployment
+   :open:
+
+   If you have not already set up MLflow, follow these sections in the Charmed MLflow 2.22 documentation:
+
+   #. :external+mlflow-2.22:ref:`Deploy MLflow <mlflow-bundle-deployment>`.
+   #. :external+mlflow-2.22:ref:`Deploy and integrate Resource Dispatcher <integrate-mlflow-resource-dispatcher>`.
+   #. :external+mlflow-2.22:ref:`Integrate MLflow with the Kubeflow dashboard <integrate-mlflow-kubeflow-dashboard>`.
+
+   The MLflow deployment section includes MicroK8s-specific setup, while the CKF get-started tutorial uses Canonical K8s.
 
 .. _kubeflow_notebooks:
 
@@ -35,7 +45,8 @@ From ``Advanced Options``, go to ``Configurations`` and allow access to Kubeflow
 
 .. image:: https://assets.ubuntu.com/v1/44319046-allow-access.png
 
-This ensures the correct credentials are injected into the JupyterLab environment, simplifying the interaction with MLflow and MinIO.
+Selecting the MinIO and MLflow configurations injects the notebook settings needed to access them.
+For details, see :external+mlflow-2.22:ref:`Integrate MLflow with Kubeflow notebooks <integrate-mlflow-kubeflow-notebooks>`.
 
 After you have configured your notebook server, click on ``Launch`` to create it. 
 Wait until the server status is ``Running``, indicated by a green check mark, and then click on ``Connect`` to view the server web interface.
