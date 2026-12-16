@@ -5,7 +5,9 @@ Use
 
 The following guides cover common tasks and use cases for using Charmed Kubeflow (CKF).
 
-.. note:: This content is intended for end users.
+.. note::
+
+   These guides are for data scientists and ML engineers who build, train and serve models with CKF.
 
 Set up scheduling depending on your use case:
 
