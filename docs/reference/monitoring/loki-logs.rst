@@ -170,8 +170,8 @@ You can configure Promtail for a more efficient log collection, avoiding scrapin
 
 To do so, you need to configure the following: 
 
-1. Clients section
-1. Scrape jobs configuration
+#. Clients section
+#. Scrape jobs configuration
 
 ^^^^^^^^^^^^^^^
 Clients section
