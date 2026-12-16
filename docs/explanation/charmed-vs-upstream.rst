@@ -66,4 +66,4 @@ Charmed Kubeflow is an enterprise offering from Canonical including:
 - Consultancy services to assess the best tools and architecture for your specific use cases.
 - A simple per-node subscription model.
 
-For enterprise enquiries, please `get in touch <https://ubuntu.com/ai#get-in-touch>`_.
+For enterprise enquiries, please `get in touch <https://canonical.com/mlops/contact-us>`_.

@@ -4,6 +4,8 @@ Uninstall
 =========
 
 This guide describes how to uninstall Charmed Kubeflow (CKF).
+CKF is deployed in a Juju model named ``kubeflow`` (see :ref:`General installation <general_installation>`).
+On Kubernetes, the model has a namespace of the same name.
 
 ---------------------
 Remove Kubeflow model
@@ -23,7 +25,7 @@ If needed, you can force the deletion of the model as follows:
 
    juju destroy-model kubeflow --no-prompt --destroy-storage --force
 
-Alternatively, you can also simply release storage instead of deleting the model by using the following flag:
+Alternatively, you can destroy the model and release its storage instead of destroying the storage:
 
 .. code-block:: bash
 

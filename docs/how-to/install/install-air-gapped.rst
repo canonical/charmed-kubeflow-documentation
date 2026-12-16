@@ -142,7 +142,7 @@ Additionally you need to import the charms' ubuntu base images to your private r
 Setup Juju
 ---------------------
 
-See `Juju airgapped <hhttps://documentation.ubuntu.com/juju/latest/howto/manage-your-deployment/#set-up-your-deployment-offline>`_ for details.
+See `Set up your Juju deployment offline <https://canonical.com/juju/docs/juju-cli/3.6/howto/manage-your-juju-deployment/set-up-your-juju-deployment-offline/>`_ for details.
 
 ---------------------
 Deploy CKF
@@ -217,7 +217,7 @@ In this example, the air-gapped setup is as follows:
 * MicroK8s runs inside a single node VM.
 * The VM has cut-off internet connection (default Gateway has been removed).
 * The Docker daemon is running on the VM, alongside MicroK8s, and the Docker CLI is available to those logged into the VM.
-* A Docker registry is deployed as a container inside that VM (not inside MicroK8s cluster). See `Deploying a Registry Server <https://docs.docker.com/registry/deploying/>`_ for more details.
+* A Docker registry is deployed as a container inside that VM (not inside MicroK8s cluster). See `Deploy a registry server <https://distribution.github.io/distribution/about/deploying/>`_ for more details.
 * The Docker registry has HTTPS enabled, using a TLS cert that we created, with domain ``air-gapped.registry.com``.
 * The VM has been configured to trust our TLS cert for HTTPS traffic and recognise the domain name for our registry.
 * The MicroK8s cluster can reach the Docker registry container via its domain name ``air-gapped.registry.com``, to fetch images.

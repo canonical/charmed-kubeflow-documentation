@@ -167,47 +167,22 @@ if os.environ.get("READTHEDOCS"):
 
 # A regex list of URLs that are ignored by 'make linkcheck'
 linkcheck_ignore = [
-    "http://127.0.0.1:8000",
-    "https://github.com",
-    r"https://matrix\.to/.*",
-    "https://example.com",
-    # SourceForge domains often block linkcheck
-    r"https://.*\.sourceforge\.(net|io)/.*",
-    "https://github.com/canonical/ACME/*",
-    "https://matrix.to/#/#charmhub-mlops-kubeflow:ubuntu.com",
-    "https://ubuntu.com/ai#get-in-touch",
-    "https://www.cloudflare.com/learning/access-management/what-is-mutual-tls/",
-    "https://charmhub.io/*",
-    "https://charmhub.io/grafana-agent-k8s/integrations#*",
-    "https://charmhub.io/topics/canonical-observability-stack/reference/best-practices#juju-compatibility",
-    "https://www.envoyproxy.io/docs/envoy/v1.27.5/*",
-    "https://portal.azure.com/*",
-    "https://portal.support.canonical.com/",
-    "https://support-portal.canonical.com/",
-    "https://github.com/kubeflow/kubeflow/blob/48b8643bee14b8c85c3de9f6d129752bb55b44d3/components/profile-controller/controllers/monitoring.go#L25-L45:",
-    "https://kubernetes.io/docs/*",
-    "https://ubuntu.com/community/ethos/code-of-conduct",
-    "https://kserve.github.io/website/0.13/",
-    "https://kserve.github.io/website/master/get_started/first_isvc/",
-    "https://developer.hashicorp.com/terraform/language/modules",
-    "https://opentelemetry.io/docs/collector/",
-    "https://kserve.github.io/website/latest/get_started/first_isvc/#2-create-an-inferenceservice",
-    "https://github.com/canonical/istio-operators/blob/main/charms/istio-pilot/src/manifests/virtual_service.yaml.j2",
-    "https://dexidp.io/docs/connectors/",
-    "https://lh7-rt.googleusercontent.com/docsz/*",
-    "https://developer.hashicorp.com/terraform/cli",
-    "https://www.terraform.io/",
-    "https://github.com/search?q=org%3Acanonical+topic%3Acharm+topic%3Akubeflow&type=repositories",
-    "https://github.com/search?q=org%3Acanonical+topic%3Arocks+topic%3Akubeflow&type=repositories",
-    "https://www.kubeflow.org/docs/components/katib/user-guides/trial-template/",
-    "https://www.kubeflow.org/docs/components/central-dash/overview/",
-    "https://v1-9-branch.kubeflow.org/docs/components/katib/user-guides/trial-template/",
-    "https://www.kubeflow.org/docs/components/katib/experiment",
-    "https://www.kubeflow.org/docs/components/notebooks/api-reference/notebook-v1/",
+    # Reader-local dashboard; unavailable to the documentation builder.
+    r"http://127\.0\.0\.1:8000(?:/|$)",
+    # Placeholder host used in configuration examples.
+    r"https://example\.com(?:/|$)",
+    # Azure portal requires the reader's Microsoft account.
+    r"https://portal\.azure\.com(?:/|$)",
+    # Browser loads the page; automated requests get a Cloudflare challenge (2026-12-16).
+    r"https://www\.cloudflare\.com/learning/access-management/what-is-mutual-tls/$",
 ]
 
 # A regex list of URLs where anchors are ignored by 'make linkcheck'
-linkcheck_anchors_ignore_for_url = [r"https://github\.com/.*"]
+linkcheck_anchors_ignore_for_url = [
+    r"https://github\.com/.*",
+    # Matrix room fragments are client-side routes, not HTML anchors.
+    r"https://matrix\.to/",
+]
 
 # How long the link checker will wait for a response for each request
 # TODO: Decrease to improve run time or increase if links frequently time out.
