@@ -8,14 +8,14 @@ Integrate with Azure spot virtual machines
 This guide describes how to use Azure Kubernetes Service (AKS) `Spot Virtual Machines (VMs) <https://learn.microsoft.com/en-us/azure/virtual-machines/spot-vms>`_ with Charmed Kubeflow (CKF). 
 Spot virtual machines are an easy way to access extra computing on demand that can be leveraged for specific Machine Learning (ML) training.
 
+.. note::
+
+   Platform operators set up the nodes. Data scientists and ML engineers configure and run the workloads.
+
 You should use spot VMs for your workflows that are not time-sensitive and short tests and experiments where stability is less important than cost.
 For example, data processing, distributed training and hyperparameter tuning, model training and batch inference.
 
 It is not recommended to use spot VMs for the Kubernetes control plane, notebooks and dashboards, databases or datastores like Minio, and model serving for online inference.
-
-.. note::
-
-   Setting up nodes is intended for system admins. Configuring and running workloads is intended for end users.
 
 ---------------------
 Requirements

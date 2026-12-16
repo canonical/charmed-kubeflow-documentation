@@ -6,7 +6,7 @@ Get started
 ===========
 
 This guide describes how you can get started with Charmed Kubeflow (CKF), from deploying to accessing it. 
-It is intended for system administrators and end users.
+It is intended for platform operators, data scientists and ML engineers.
 
 CKF provides a simple, out-of-the-box way to deploy Kubeflow. 
 It sets default configurations, while still providing flexibility to configure it as you like.

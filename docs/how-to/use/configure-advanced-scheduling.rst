@@ -88,7 +88,7 @@ You can configure Notebooks to be scheduled on specific nodes via the Notebooks 
 
 .. note::
 
-   Configuring the Notebook creation page is intended only for admins. See :ref:`this guide <configure_notebook_page>` for more details.
+   Platform operators choose the options that the Notebook creation page offers. See :ref:`configure_notebook_page`.
 
 To do so, configure the Affinity and Toleration settings during Notebook creation by:
 
