@@ -23,13 +23,12 @@ With the most advanced node-pool scheduling setup
 
 The following guide shows how to schedule workloads to available, preconfigured node pools as selectively as possible.
 
-.. warning::
+.. important::
 
-  While Notebooks created from the Dashboard can rely on PodDefaults to add labels to disable ``namespace-node-affinity-operator``, in order to target a different node pool than the Profile's default one, `the API to create Kubeflow Notebooks programmatically does not allow for that <https://www.kubeflow.org/docs/components/notebooks/api-reference/notebook-v1/#kubeflow.org/v1.NotebookTemplateSpec>`__.
+  This section has two limits:
 
-.. note::
-
-  This guide does not support migrating or rescheduling Profile workloads. A practical workaround may be to delete and recreate workloads using whichever method best suits your needs.
+  * Notebooks created through the API cannot target a node pool other than their Profile's default one. Notebooks created from the dashboard can rely on PodDefaults to add the labels that disable ``namespace-node-affinity-operator``, and `the API to create Kubeflow Notebooks programmatically does not allow for that <https://www.kubeflow.org/docs/components/notebooks/api-reference/notebook-v1/#kubeflow.org/v1.NotebookTemplateSpec>`__.
+  * It does not cover migrating or rescheduling Profile workloads. A practical workaround may be to delete and recreate them.
 
 ~~~~~~~~~~~~
 Requirements

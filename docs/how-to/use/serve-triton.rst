@@ -6,6 +6,11 @@ Serve a model using Triton Inference Server
 This guide describes how to serve a `BERT <https://www.nvidia.com/en-us/glossary/bert/>`_ model using 
 `NVIDIA Triton Inference Server <https://developer.nvidia.com/triton-inference-server>`_.
 
+Requirements
+------------
+
+* Run the inference commands from a terminal inside a Kubeflow notebook. They require in-cluster communication.
+
 --------------------------------------
 Refresh the ``knative-serving`` charm
 --------------------------------------
@@ -29,10 +34,6 @@ Create a notebook
 Create a :ref:`Kubeflow notebook <kubeflow_notebooks>` to be used as your workspace. 
 Leave the default notebook image, since you will only use the Command Line Interface (CLI) for running commands.
 
-.. note::
-
-   Running commands in this guide requires in-cluster communication, meaning instructions only work within the notebook environment.
-
 Connect to the notebook, and start a new terminal from the launcher:
 
 .. image:: https://assets.ubuntu.com/v1/bb2dac9a-notebook-screenshot.png
@@ -43,6 +44,11 @@ Use this terminal session to run the commands in the following sections.
 ----------------------------
 Create the Inference Service
 ----------------------------
+
+.. important::
+
+   In the ISVC ``YAML`` file, make sure to add the annotation ``"sidecar.istio.io/inject": "false"``.
+   Due to issue `GH 216 <https://github.com/canonical/kserve-operators/issues/216>`_, you will not be able to reach the ISVC without disabling istio sidecar injection.
 
 Define a new Inference Service ``YAML`` file for the BERT model as follows:
 
@@ -79,11 +85,6 @@ Define a new Inference Service ``YAML`` file for the BERT model as follows:
                 memory: 8Gi
             storageUri: "gs://kfserving-examples/models/triton/bert"
     EOF
-
-.. note::
-
-   In the ISVC ``YAML`` file, make sure to add the annotation ``"sidecar.istio.io/inject": "false"``.
-   Due to issue `GH 216 <https://github.com/canonical/kserve-operators/issues/216>`_, you will not be able to reach the ISVC without disabling istio sidecar injection.
 
 ---------------------
 Schedule GPUs

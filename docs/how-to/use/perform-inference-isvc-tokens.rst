@@ -10,17 +10,24 @@ To do so, follow these steps:
 1. Create a `ServiceAccount token <https://kubernetes.io/docs/reference/access-authn-authz/service-accounts-admin/#bound-service-account-tokens>`_ 
 from inside a Notebook server with the following parameters:
 
+.. important::
+
+   The ``--audience`` parameter has to be set to ``istio-ingressgateway.kubeflow.svc.cluster.local`` for requests with this token to go through,
+   otherwise they can be rejected.
+
+.. warning::
+
+   The token is bound to the ``default-editor`` ``ServiceAccount`` that is created for every Charmed Kubeflow user:
+
+   * Access given by the token cannot be revoked before the ``duration`` set at creation time has expired, so choose a short duration.
+   * The token stops being valid if the ``default-editor`` ``ServiceAccount`` is deleted.
+
 .. code-block:: bash
 
    TOKEN=$(kubectl create token \
        default-editor \
        --duration=<duration in s> \
        --audience=istio-ingressgateway.kubeflow.svc.cluster.local)
-
-.. note::
-
-   The ``--audience`` parameter has to be set to ``istio-ingressgateway.kubeflow.svc.cluster.local`` for requests with this token to go through, 
-   otherwise they can be rejected.
 
 2. Pass the ``TOKEN`` to the request, for example:
 
@@ -30,10 +37,4 @@ from inside a Notebook server with the following parameters:
        -H "Authorization: Bearer $TOKEN" \
        -H 'Content-Type: <content-type>' \
        -d <data>
-
-.. note::
-
-   The ``ServiceAccount`` token is bound to the ``default-editor ServiceAccount`` that gets created for every Charmed Kubeflow user. That being said:
-   * The token will not be valid if the ``default-editor ServiceAccount`` is deleted.
-   * The access cannot be revoked unless the ``duration`` set at creation time has expired.
 

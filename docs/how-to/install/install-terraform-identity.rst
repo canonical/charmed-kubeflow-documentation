@@ -9,10 +9,6 @@ This guide describes how to install Charmed Kubeflow (CKF) integrated with the
 This solution runs CKF on the `Istio Ambient Mesh`_ and integrates it with the Canonical Identity Platform
 (Hydra, Kratos and the Login UI) so that authentication is handled by the Identity Platform.
 
-.. note::
-
-   This integration is available in Istio ambient mode only.
-
 The deployment spans four `Juju models <https://juju.is/docs/juju/model>`_:
 
 * ``istio-system``: the Istio ambient control plane (``istio-k8s``).
@@ -24,6 +20,7 @@ The deployment spans four `Juju models <https://juju.is/docs/juju/model>`_:
 Requirements
 ---------------------
 
+* Istio ambient mode. This integration is not available in sidecar mode.
 * A Kubernetes (K8s) cluster that:
 
   * uses a version supported by Charmed Kubeflow (see :ref:`Supported versions <supported_kubeflow_versions>`), with a default `storage class <https://kubernetes.io/docs/concepts/storage/storage-classes/>`_ configured.
@@ -109,7 +106,7 @@ The command above:
 
 See `kubeflow-ambient-iam deployment <https://github.com/canonical/charmed-kubeflow-solutions/blob/main/terraform/tests/kubeflow-ambient-iam/README.md>`_ for more details.
 
-6. Verify all charms are in ``active`` status by monitoring the Juju models:
+6. Monitor the models until all charms are ``active``, except ``github-profiles-automator``, which stays ``blocked`` until you add the PMR file in :ref:`Prepare the PMR <prepare_pmr_identity>`. Deployment can take several minutes, depending on the cluster's node specifications.
 
 .. code-block:: bash
 
@@ -117,14 +114,6 @@ See `kubeflow-ambient-iam deployment <https://github.com/canonical/charmed-kubef
    juju status -m iam --watch 1s
    juju status -m iam-core --watch 1s
    juju status -m kubeflow --watch 1s
-
-.. note::
-
-   Deployment may take several minutes to complete, depending on the cluster's node specifications.
-
-.. note::
-
-   The ``github-profiles-automator`` charm remains in a ``blocked`` state until you add the PMR file to the repository, which you do in the :ref:`Prepare the PMR <prepare_pmr_identity>` section.
 
 .. _configure_dns_identity:
 
@@ -221,10 +210,6 @@ Create a Kratos user using the `create-admin-account <https://charmhub.io/kratos
 
 The action output includes a link that the user opens to set their account password.
 
-.. note::
-
-   Take note of the ``username`` (for example, ``user1``). You use it as the profile ``owner.name`` in the next section.
-
 .. _prepare_pmr_identity:
 
 ---------------------
@@ -233,7 +218,13 @@ Prepare the PMR
 
 Define a Kubeflow profile in the PMR, owned by the user you created.
 
+.. important::
+
+   The profile ``owner.name`` must match the Kratos ``username`` you created, for example ``user1``.
+
 1. In the repository you created, add a ``pmr.yaml`` file at its root:
+
+You can choose any ``name`` for the profile (for example, ``ml-engineering``); Kubeflow creates a namespace of the same name. The profile owner maps to the Identity Platform (Kratos) username, not to an email address. See :ref:`Manage profiles <manage_profiles>` for the full ``pmr.yaml`` format, including contributors and resource quotas.
 
 .. code-block:: yaml
 
@@ -242,14 +233,6 @@ Define a Kubeflow profile in the PMR, owned by the user you created.
      owner:
        kind: User
        name: user1
-
-.. note::
-
-   You can choose any ``name`` for the profile (for example, ``ml-engineering``); Kubeflow creates a namespace of the same name.
-   The profile ``owner.name`` must match the Kratos ``username`` you created, so they must be identical (for example, ``user1``).
-   In this solution, the profile owner maps to the Identity Platform (Kratos) username, not to an email address.
-
-   See :ref:`Manage profiles <manage_profiles>` for the full ``pmr.yaml`` format, including contributors and resource quotas.
 
 2. Commit and push the file. The ``github-profiles-automator`` charm syncs the repository and creates the profile.
 

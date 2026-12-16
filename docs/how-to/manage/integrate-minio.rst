@@ -28,7 +28,7 @@ In case they are not set, create a new username and password:
    juju config minio access-key=<username>
    juju config minio secret-key=<password>
 
-.. note::
+.. important::
 
    Both username and password need to be at least eight characters long.
 
@@ -144,18 +144,12 @@ To configure MinIO to run in gateway mode, run:
 
 where ``<your-storage-service-type>`` can be either ``s3`` or ``azure``.
 
-Additionally, you may need to run:
+Additionally, you may need to set the endpoint of your storage service. This is only necessary for some endpoints and is specific to the storage service provider.
+
+.. important::
+
+   With S3 storage by AWS, the endpoint should be in the form ``https://s3.<your-region>.amazonaws.com``, for example ``https://s3.eu-west-1.amazonaws.com``. Avoid prefixing it with the bucket name: use ``https://s3.eu-west-1.amazonaws.com``, not ``https://<your-bucket-name>.s3.eu-west-1.amazonaws.com``. For custom buckets, see :ref:`Configure a custom bucket for Pipelines <configure_custom_bucket_for_pipelines>`.
 
 .. code-block:: bash
 
    juju config minio storage-service-endpoint=<your-storage-service-endpoint>
-
-where ``<your-storage-service-endpoint>`` represents the endpoint of your storage service. This is only necessary for some endpoints and is specific to the storage service provider.
-
-.. note::
-
-   With S3 storage by AWS, this URI should be in the form ``https://s3.<your-region>.amazonaws.com``, e.g.: ``https://s3.eu-west-1.amazonaws.com``.
-
-.. note::
-
-   With S3 storage by AWS, avoid prefixing the service endpoint with the bucket name, e.g.: not ``https://<your-bucket-name>.s3.eu-west-1.amazonaws.com`` but ``https://s3.eu-west-1.amazonaws.com``. Find :ref:`here <configure_custom_bucket_for_pipelines>` details for configuring custom buckets.

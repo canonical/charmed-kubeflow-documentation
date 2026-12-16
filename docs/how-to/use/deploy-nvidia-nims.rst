@@ -14,11 +14,13 @@ See :ref:`Supported versions <supported_kubeflow_versions>` for more details on 
 Requirements
 ---------------------
 
+* Run the workload commands from a terminal inside a Kubeflow notebook. They require in-cluster communication and do not work outside the notebook environment.
+
 * An active CKF deployment and access to the Kubeflow dashboard. See :ref:`Get started <get_started>` for more details.
 * A GPU compatible with the model downloaded from NGC. See `the model details <https://docs.nvidia.com/nim/large-language-models/reference/support-matrix>`_ for further information. This guide is tested using an NVIDIA A100 GPU.
 * An NVIDIA NGC API key. See `create an NVIDIA account <https://ngc.nvidia.com/signin>`_ and `create an API key <https://docs.nvidia.com/ngc/latest/ngc-user-guide.html#generating-personal-api-key>`_ for more details.
 
-.. note::
+.. important::
    When creating an API key, ensure that ``NGC Catalog`` is selected from the Services Included dropdown.
 
 -----------------------------
@@ -31,7 +33,7 @@ Install NVIDIA GPU drivers
 
 See `MicroK8s Add-on: gpu documentation <https://canonical.com/microk8s/docs/addon-gpu#p-20002-use-host-nvidia-container-runtime>`_ to install the NVIDIA drivers and verify that drivers are loaded.
 
-.. important::
+.. note::
    This step is necessary due to `this MicroK8s issue <https://github.com/canonical/microk8s-core-addons/issues/303>`_.
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -60,9 +62,6 @@ Create a :ref:`Kubeflow notebook <kubeflow_notebooks>`.
 This notebook is the workspace from which you run commands.
 
 Choose the default notebook image since you will be only using the Command Line Interface (CLI).
-
-.. note::
-   Running commands in this guide requires in-cluster communication and instructions won't work outside of the notebook environment.
 
 Connect to the notebook and start a new terminal from the launcher as shown below:
 

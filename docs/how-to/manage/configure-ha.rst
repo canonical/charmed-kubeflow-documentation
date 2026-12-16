@@ -17,13 +17,8 @@ Requirements
 ---------------------
 
 * A multi-node Kubernetes cluster.
-* `istio-pilot <https://charmhub.io/istio-pilot?channel=1.22/stable>`_ and ``istio-gateway`` 1.22 version or above.
+* `istio-pilot <https://charmhub.io/istio-pilot?channel=1.22/stable>`_ and ``istio-gateway`` 1.22 version or above. To upgrade, see the :ref:`Istio upgrade instructions <upgrade_1.8_1.9_istio>`.
 * `kubectl <https://snapcraft.io/kubectl>`_.
-
-.. note::
-
-   The Istio HA configuration is only available in version ``1.22/*`` or above. 
-   To upgrade to a higher version, see the :ref:`Istio upgrade instructions <upgrade_1.8_1.9_istio>`.
 
 ---------------------------
 Configure High Availability
@@ -32,14 +27,14 @@ Configure High Availability
 You can enable the Istio HA by setting the ``replicas`` configuration value for the ``istio-ingressgateway`` charm. 
 You can do so as follows:
 
-.. code-block:: bash
-
-   juju config istio-ingressgateway replicas=<desired number of replicas>
-
-.. note::
+.. important::
 
    The number of replicas must be less than or equal to the number of available nodes in your cluster. 
    Otherwise, the additional pods will remain in ``Pending`` status.
+
+.. code-block:: bash
+
+   juju config istio-ingressgateway replicas=<desired number of replicas>
 
 ------------------------
 Verify High Availability

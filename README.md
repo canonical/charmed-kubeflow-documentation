@@ -44,3 +44,7 @@ Check accessibility:
    make pa11y
 ```
 
+## Contribute
+
+See the [contribution guide](CONTRIBUTING.md) to report problems or propose changes.
+

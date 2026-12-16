@@ -3,9 +3,9 @@
 Integrate with Charmed Apache Spark
 ============================================
 
-.. note::
+.. warning::
 
-   This feature is experimental and therefore should not to be used in a production environment.
+   This feature is experimental. Do not use it in a production environment.
 
 This guide describes how Charmed Kubeflow (CKF) and the 
 `Charmed Apache Spark <https://canonical-charmed-spark.readthedocs-hosted.com/main/>`_ can be integrated using 
@@ -40,7 +40,7 @@ model name, replace ``kubeflow`` with that name in the commands below. If you ha
 please see :ref:`CKF getting started guide <get_started>` for more details on how to do so, or refer to
 :ref:`Deploy Kubeflow-Spark solution using Terraform <deploy_kubeflow_spark_solution_using_terraform>` section below.
 
-.. note::
+.. important::
 
    When using an existing CKF deployment, ensure that the ``metacontroller-operator`` charm is up to date with the 
    ``4.11/stable`` channel.
@@ -66,10 +66,10 @@ in the subsections below.
 Use an existing Spark Integration Hub deployment
 """""""""""""""""""""""""""""""""""""""""""""""""""
 
-.. note::
+.. important::
 
-   If you don't yet have a deployment of Spark Integration Hub charm, please follow the step
-   :ref:`Deploy a new instance of Spark Integration Hub <deploy_and_configure_spark_integration_hub>` in place of this step.
+   Follow this step only if you already have a Spark Integration Hub deployment.
+   Otherwise, follow :ref:`Deploy a new instance of Spark Integration Hub <deploy_and_configure_spark_integration_hub>`.
 
 This step assumes that there is an existing deployment of Spark Integration Hub charm from channel ``3/edge`` with 
 app name ``integration-hub`` in a separate Juju model named ``spark``.
@@ -109,11 +109,10 @@ command in the ``kubeflow`` model.
 Deploy a new instance of Spark Integration Hub
 """""""""""""""""""""""""""""""""""""""""""""""
 
-.. note::
+.. important::
 
-   If you have an existing deployment of Spark Integration Hub, follow the step 
-   :ref:`Use an existing Spark Integration Hub deployment <use_existing_spark_integration_hub>` in place of this
-   step.
+   Follow this step only if you do not already have a Spark Integration Hub deployment.
+   Otherwise, follow :ref:`Use an existing Spark Integration Hub deployment <use_existing_spark_integration_hub>`.
 
 Deploy the Spark Integration Hub charm in the ``kubeflow`` model by following the commands below.
 
@@ -267,7 +266,7 @@ To run the UAT on top of the deployment, first fetch the UAT tests from the ``ch
 
 Now run the following command to run the UAT:
 
-.. note::
+.. important::
 
    Please make sure to use the correct Charmed Apache Spark Jupyterlab image for Apache Spark version of your choice. 
    In the command below, the image for Apache Spark 3.5 is used. OCI image corresponding to other versions of Spark 

@@ -11,10 +11,6 @@ It is intended for platform operators, data scientists and ML engineers.
 CKF provides a simple, out-of-the-box way to deploy Kubeflow. 
 It sets default configurations, while still providing flexibility to configure it as you like.
 
-.. note::
-    This tutorial deploys the latest supported version of CKF. 
-    For using other versions, check :ref:`Supported versions <supported_kubeflow_versions>` for compatibility with Kubernetes and Juju.
-
 Requirements
 ------------
 
@@ -56,14 +52,16 @@ Install Terraform, Concierge, and Juju using snap:
     sudo snap install concierge --classic
     sudo snap install juju --channel 3.6/stable --classic
 
-.. note::
-    This tutorial uses Juju 3.6. 
-    For using other versions, check :ref:`Supported versions <supported_kubeflow_versions>` for compatibility with K8s.
-
 Configure the environment with Concierge
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Concierge automates the setup of Kubernetes and Juju for local development. 
+Concierge automates the setup of Kubernetes and Juju for local development.
+
+.. important::
+    The ``cidrs`` value (``10.64.140.43/32``) specifies the IP address that will be assigned to the load balancer.
+    You may need to adjust this value based on your network configuration, by changing the ``cidrs`` value under
+    the ``load-balancer`` configuration for ``k8s``.
+
 Create a configuration file named ``concierge.yaml`` with the following content:
 
 .. code-block:: yaml
@@ -97,11 +95,6 @@ This configuration sets up:
 * Juju 3.6
 * Canonical K8s 1.32 with local storage and load balancer features
 * LXD for containerization support
-
-.. warning::
-    The ``cidrs`` value (``10.64.140.43/32``) specifies the IP address that will be assigned to the load balancer. 
-    You may need to adjust this value based on your network configuration, by changing the ``cidrs`` value under
-    the ``load-balancer`` configuration for ``k8s``.
 
 Run Concierge to prepare the environment:
 
@@ -197,14 +190,13 @@ To check the IP address associated with your deployment, run the following comma
 
     kubectl get svc -n kubeflow istio-ingressgateway-workload -o jsonpath='{.status.loadBalancer.ingress[0].ip}'
 
-.. note::
-    You should see an output like this: ``10.64.140.43``, which is the IP address configured in the Concierge setup. 
-    If the output shows a different IP, use that IP for the rest of this tutorial.
+You should see an output like this: ``10.64.140.43``, which is the IP address configured in the Concierge setup.
+If the output shows a different IP, use that IP for the rest of this tutorial.
 
 To access your deployment, open a browser and visit the dashboard IP. 
 You should see the login page where you need to enter the credentials previously set up.
 
-.. note::
+.. important::
     Enter the username in the "Email Address" field.
 
 You should now see the welcome page:

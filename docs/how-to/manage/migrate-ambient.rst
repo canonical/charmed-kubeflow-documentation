@@ -7,18 +7,10 @@ This guide describes how to migrate Charmed Kubeflow (CKF) from Istio Sidecar Mo
 
 `Istio Ambient Mesh`_ is a data plane mode that provides secure communication between services without injecting sidecar proxies into application pods. 
 
-.. note::
-   Istio Ambient Mesh support is currently available only in the **1.11/edge** channel. 
-   The guide will be updated once the stable release is available.
-   This guide uses the edge risk for the migration.
-
 .. warning::
-   This migration process involves removing and redeploying several critical components. 
-   Ensure you have a backup of your deployment before proceeding. See :ref:`back_up` for more details.
-
-.. warning::
-   During the migration, your Kubeflow deployment will experience downtime as components are removed and redeployed. 
-   Plan the migration during a maintenance window.
+   This migration removes and redeploys several critical components, and your Kubeflow deployment will experience downtime while it runs.
+   It also removes Knative, because Ambient Mesh does not support serverless deployments. After the migration, KServe runs in raw deployment mode only.
+   Ensure you have a backup of your deployment before proceeding (see :ref:`back_up`), and plan the migration during a maintenance window.
 
 ---------------------
 Requirements
@@ -26,6 +18,7 @@ Requirements
 
 * A running CKF 1.11/stable deployment with sidecar-based Istio.
   If you are on an older version, first upgrade to 1.11/stable before proceeding with the migration. See :ref:`upgrade_1.10_1.11` for upgrade instructions.
+* Istio Ambient Mesh is currently available only in the **1.11/edge** channel. This guide uses the edge risk for the migration and will be updated once the stable release is available.
 * Admin access to the Kubernetes (K8s) cluster where CKF is deployed.
 * Juju admin access to the ``kubeflow`` model.
 * ``kubectl`` CLI tool installed and configured.
@@ -66,10 +59,6 @@ Remove Knative components, as serverless deployment is not supported with Ambien
    juju remove-application --no-prompt knative-serving
    juju remove-application --no-prompt knative-eventing
    juju remove-application --no-prompt knative-operator
-
-.. warning::
-   Ambient Mesh does not support serverless deployments. 
-   This is why Knative must be removed and KServe will be configured to use raw deployment mode instead.
 
 Deploy new Istio charms
 ^^^^^^^^^^^^^^^^^^^^^^^^
@@ -140,7 +129,7 @@ Upgrade the training operator, and integrate with the service mesh:
 Migrate KServe controller
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Upgrade KServe, configure it for raw deployment mode, and integrate with both the service mesh and the ingress gateway:
+Upgrade KServe, configure it for raw deployment mode (the only mode KServe supports with Ambient Mesh), and integrate it with both the service mesh and the ingress gateway:
 
 .. code-block:: bash
 
@@ -148,10 +137,6 @@ Upgrade KServe, configure it for raw deployment mode, and integrate with both th
    juju config kserve-controller deployment-mode=rawdeployment
    juju integrate kserve-controller:service-mesh istio-beacon-k8s:service-mesh
    juju integrate kserve-controller:gateway-metadata istio-ingress-k8s:gateway-metadata
-
-.. note::
-   With Ambient Mesh, KServe only supports ``rawdeployment`` mode. 
-   Serverless deployment mode is not supported, which is why Knative was removed earlier in the migration process.
 
 Migrate authentication components
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -249,7 +234,7 @@ Upgrade the profiles controller with Ambient Mesh configuration:
    juju config kubeflow-profiles service-mesh-mode=istio-ambient
    juju config kubeflow-profiles istio-gateway-service-account=istio-ingress-k8s-istio
 
-.. note::
+.. important::
    The ``service-mesh-mode`` configuration is critical for Ambient Mesh support. 
    The ``istio-gateway-service-account`` must match the service account used by the Istio ingress gateway.
 

@@ -3,9 +3,7 @@
 Charmed Kubeflow 1.10
 =====================
 
-.. note::
-
-   Release date: April 7th, 2025
+Release date: April 7th, 2025
 
 This page contains the release notes for Charmed Kubeflow (CKF) 1.10.
 

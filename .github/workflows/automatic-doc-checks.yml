@@ -7,6 +7,7 @@ on:
   pull_request:
     paths:
       - "docs/**"
+      - ".github/workflows/automatic-doc-checks.yml"
   workflow_dispatch:
 
 env:
@@ -21,6 +22,18 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  admonitions:
+    name: Admonition directives
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - name: Reject tip and hint directives
+        run: |
+          if git grep -nE '^[[:space:]]*\.\.[[:space:]]+(tip|hint)::' -- 'docs/*.rst' 'docs/**/*.rst'; then
+            echo "::error::Use step text or a note instead of tip or hint."
+            exit 1
+          fi
   checks:
     name: ${{ matrix.check.name }}
     runs-on: ubuntu-24.04

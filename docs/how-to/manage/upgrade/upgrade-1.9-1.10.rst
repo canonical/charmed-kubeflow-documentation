@@ -24,7 +24,7 @@ Before upgrading CKF, you should do the following:
 
 * Back up any important data according to your organisation's policies. For databases, MinIO bucket pipelines and ML metadata, refer to the :ref:`backup guide for further details <back_up>`. For restoring that data, refer to the :ref:`restore guide <restore>`.
 
-.. warning::
+.. danger::
     
     The backup guide above does not guarantee the backup of all Kubeflow resources, such as notebooks and profiles. 
     Make sure to take the appropriate actions to avoid accidental data loss.
@@ -81,6 +81,10 @@ It should succeed by returning 0:
 
     kubectl -n kubeflow get deploy istio-ingressgateway-workload 2> >(grep -q "NotFound" && echo $?)
 
+.. danger::
+
+    Failing to upgrade the ``istio-pilot`` charm one minor version at a time may result in the deployment being in an unrecoverable state.
+
 3. ``istio-pilot`` must be upgraded one minor version at a time. 
 
 Upgrade ``istio-pilot`` charm to all intermediate versions until getting to the desired one.
@@ -90,10 +94,6 @@ Run each of the refresh commands separately and wait until the charm goes to ``A
 
     juju refresh istio-pilot --channel 1.23/stable
     juju refresh istio-pilot --channel 1.24/stable
-
-.. warning::
-    
-    Failing to upgrade the ``istio-pilot`` charm one minor version at a time may result in the deployment being in an unrecoverable state.
 
 4. Upgrade and scale up the ``istio-ingressgateway`` application:
 

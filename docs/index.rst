@@ -18,7 +18,12 @@ Platform operators deploy and run CKF. Data scientists and ML engineers use it t
    How to </how-to/index>
    Reference </reference/index>
    Explanation </explanation/index>
-   
+
+.. toctree::
+   :hidden:
+   :titlesonly:
+
+   Contribute </contribute/index>
 
 In this documentation
 ---------------------
@@ -58,7 +63,8 @@ Charmed Kubeflow is a member of the Ubuntu family.
 It's an open-source project that welcomes community contributions, suggestions, fixes and constructive feedback.
 
 * `Read our Code of Conduct <https://ubuntu.com/community/ethos/code-of-conduct>`_.
-* `Contribute and report bugs <https://github.com/canonical/bundle-kubeflow>`_.
+* :ref:`Contribute <contribute>` and report bugs.
+* :ref:`Read the release notes <index_release_notes>`.
 * `Join the Discourse forum <https://discourse.charmhub.io/tag/kubeflow>`_.
 * `Talk to us on Matrix <https://matrix.to/#/#charmhub-mlops-kubeflow:ubuntu.com>`_.
 * `Try out some projects <https://github.com/canonical/kubeflow-examples>`_.

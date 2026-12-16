@@ -3,9 +3,7 @@
 Charmed Kubeflow 1.11
 =====================
 
-.. note::
-
-   Release date: April 13th, 2026
+Release date: April 13th, 2026
 
 This page contains the release notes for Charmed Kubeflow (CKF) 1.11.
 
