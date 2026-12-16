@@ -92,17 +92,11 @@ Create a configuration file named ``concierge.yaml`` with the following content:
         bootstrap: false
         channel: latest/stable
 
-    host:
-      snaps:
-        charmcraft:
-          channel: 4.x/stable
-
 This configuration sets up:
 
 * Juju 3.6
 * Canonical K8s 1.32 with local storage and load balancer features
 * LXD for containerization support
-* Charmcraft for charm development
 
 .. warning::
     The ``cidrs`` value (``10.64.140.43/32``) specifies the IP address that will be assigned to the load balancer. 
