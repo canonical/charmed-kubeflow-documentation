@@ -5,14 +5,8 @@ Back up
 
 This guide describes how to back up Charmed Kubeflow (CKF) control plane data and user workloads to object storage using the `Charmed Velero <https://charmhub.io/velero-operator>`_.
 
-.. warning::
+.. danger::
    These steps are expected to be followed all at once, backing up all databases, pipelines, the MinIO bucket, and the ML Metadata database simultaneously. Failing to do so may result in data loss.
-
-.. note::
-   Running Kubeflow pipelines and Katib experiments can affect the backup outcome. Please make sure all pipelines and experiments are stopped and no other processes, such as Jupyter Notebooks, are calling them.
-
-.. note::
-   Full backups with volume snapshotting are only supported on AWS and Azure Kubernetes clusters. You might opt for the File System Backup for Persistent Volume Claims, but depending on the Storage Class, it might not work. For example, MicroK8s deployments will not support full backups.
 
 ---------------------
 Requirements
@@ -22,6 +16,8 @@ Requirements
 - Juju admin access to the ``kubeflow`` model.
 - Ensure the object storage is big enough to back up the data.
 - Charmed Velero deployed and configured. Follow the `How-To <https://charmhub.io/velero-operator/docs/how-to>`_ for your cloud provider.
+- All Kubeflow pipelines and Katib experiments are stopped, and no other processes, such as Jupyter Notebooks, are calling them. Running pipelines and experiments can affect the backup outcome.
+- Full backups with volume snapshotting are only supported on AWS and Azure Kubernetes clusters. You might opt for the File System Backup for Persistent Volume Claims, but depending on the Storage Class, it might not work. For example, MicroK8s deployments will not support full backups.
 
 -----------------------------------
 Make a backup
@@ -99,13 +95,12 @@ This step avoids the ``Primary`` database from becoming unavailable during backu
 
 4. Create a backup for each database.
 
+Replace ``1`` with the unit number of the non-primary unit you found in the previous step.
+
 .. code-block:: bash
 
    juju run katib-db/1 create-backup
    juju run kfp-db/1 create-backup
-
-.. note::
-   Replace ``1`` with the unit number of the non-primary unit you found in the previous step.
 
 Please refer to the `Charmed MySQL K8s documentation <https://canonical-charmed-mysql-k8s.readthedocs-hosted.com/how-to/back-up-and-restore/>`_ for more details.
 

@@ -103,7 +103,7 @@ You can now configure your Kubeflow instance.
 
 The use of GPUs for the management instances is not recommended. In most cases, the suggested size is enough.
 
-.. warning::
+.. error::
     The system automatically checks if the required quota for the setup is allowed in your Azure tenant. If it's not, the procedure generates a message containing all the information needed to increase your quota before continuing with the setup. Please, follow those instructions.
 
 Configure now the worker pools.
@@ -128,7 +128,7 @@ This deployment allows up to four worker pools with different CPU or GPU sizes f
 
 Depending on your setup purpose, choose between vCPUs or vGPUs. vGPUs are recommended for production environments.
 
-.. warning::
+.. error::
     The system automatically checks if the required quota for the setup is allowed in your Azure tenant. If it's not, the procedure generates a message containing all the information needed to increase your quota before continuing with the setup. Please, follow those instructions.
 
 5. Once all pools are configured and the quotas are all set, click Next.

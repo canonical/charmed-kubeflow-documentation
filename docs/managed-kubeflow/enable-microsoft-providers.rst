@@ -8,9 +8,7 @@ Enable Microsoft providers
 This guide describes how to register your ``Microsoft.Capacity``, ``Microsoft.Storage``, 
 and ``Microsoft.Compute`` providers required to set up a Canonical Managed application.
 
-.. important::
-
-   If you are already on the ``Resource Providers`` page, skip to step 4.
+If you are already on the ``Resource Providers`` page, skip to step 4.
 
 1. Go to the Azure ``Subscriptions`` page by searching on the top bar:
 

@@ -66,6 +66,8 @@ For example, when using a cloud service like Azure it could look like this:
 
    juju config dex-auth issuer-url=https://my-charmed-kubeflow.uksouth.cloudapp.azure.com/dex
 
-.. warning::
+3. Update the connector configuration so that fields such as ``redirectURI`` use the new issuer URL, and pass it to ``dex-auth`` again:
 
-   After configuring it, connectors configurations must use it as Dex issuer URL all where it applies. 
+   .. code-block:: bash
+
+      juju config dex-auth connectors=@connectors.yaml

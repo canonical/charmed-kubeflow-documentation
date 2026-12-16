@@ -35,7 +35,7 @@ Deploy CKF as follows:
 
 1. Clone the repository and change directory to the Kubeflow module:
 
-.. note::
+.. important::
 
    This command checks out the default branch, which should be ``track/1.9``. If that's not the case, make sure to ``git checkout`` to that branch.
 

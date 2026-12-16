@@ -11,6 +11,8 @@ You will spin up a GKE cluster on Google Cloud, and then deploy CKF using the Ku
 Requirements
 ---------------------
 
+- Cluster machines with at least 4 cores, 32G RAM and 50G of disk. You can use the ``n1-standard-16`` machine type; ``n1-standard-8`` might be enough for testing.
+
 - Ubuntu 22.04 LTS or later.
 - Google Cloud account.
 - ``kubectl``. 
@@ -45,12 +47,6 @@ Deploy GKE cluster
 
 1. You can create a GKE cluster by specifying the machine type and disk size as follows:
 
-.. note::
-
-   CKF suggests at least 4 cores, 32G RAM and 50G of disk for the cluster machines.
-   Therefore, you can use the *n1-standard-16* machine type for your cluster. 
-   The *n1-standard-8* might be enough for testing purposes.
-
 .. code-block:: bash
 
    gcloud container clusters create --binauthz-evaluation-mode=PROJECT_SINGLETON_POLICY_ENFORCE --zone us-central1-a --machine-type n1-standard-16 --disk-size=100G test-cluster
@@ -68,7 +64,7 @@ Deploy GKE cluster
 
    /snap/juju/current/bin/juju bootstrap gke-cluster
 
-.. warning:: 
+.. note::
 
    The command ``/snap/juju/current/bin/juju`` is currently used as a workaround for a `bug <https://bugs.launchpad.net/juju/+bug/2007575>`_.
 

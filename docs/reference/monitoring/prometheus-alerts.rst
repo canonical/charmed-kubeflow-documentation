@@ -8,12 +8,11 @@ This guide presents an overview of the Charmed Kubeflow (CKF) charms that provid
 All alerts can be accessed using the Prometheus or Grafana User Interface (UI). 
 See `Prometheus alerting rules <https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/>`_ for more information.
 
-.. note::
-   The tables below provide the following information:
+The tables below provide the following information:
 
-   * Alert: alert name within the Prometheus dashboard.
-   * Description: when the alert is triggered. See `Grafana alerting <https://grafana.com/docs/grafana/latest/alerting/fundamentals/>`_ for more details.
-   * Severity: alert severity, where common values are “Warning” or “Critical”.
+* Alert: alert name within the Prometheus dashboard.
+* Description: when the alert is triggered. See `Grafana alerting <https://grafana.com/docs/grafana/latest/alerting/fundamentals/>`_ for more details.
+* Severity: alert severity, where common values are “Warning” or “Critical”.
 
 -------------------
 ``argo-controller``

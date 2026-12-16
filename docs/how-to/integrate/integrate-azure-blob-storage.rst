@@ -94,6 +94,8 @@ Create a new blob container
 
 You can create a new blob container by creating a new text file in the ``data`` directory and upload it as follows:
 
+Set the local file name in the ``local_file_name`` variable and the new container name in the ``container_name`` variable. See `Naming and Referencing Containers, Blobs, and Metadata <https://learn.microsoft.com/en-us/rest/api/storageservices/naming-and-referencing-containers--blobs--and-metadata>`_ for the rules on naming containers.
+
 .. code-block:: python
 
    local_path = "./data"
@@ -113,12 +115,6 @@ You can create a new blob container by creating a new text file in the ``data`` 
 
    with open(file=upload_file_path, mode="rb") as data:
        blob_client.upload_blob(data)
-
-Establish the local file name defining the ``local_file_name`` variable and the new container name defining the ``container_name`` variable.
-
-.. note::
-
-   See `Naming and Referencing Containers, Blobs, and Metadata <https://learn.microsoft.com/en-us/rest/api/storageservices/naming-and-referencing-containers--blobs--and-metadata>`_ for more information about naming containers.
 
 -----------------------------
 List the blobs in a container
