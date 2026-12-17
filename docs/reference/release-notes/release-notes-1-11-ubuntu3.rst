@@ -1,4 +1,4 @@
-.. _release-notes-1-11-ubuntu3:
+.. _release_notes_1.11_ubuntu3:
 
 Release notes for Charmed Kubeflow 1.11-ubuntu3
 ===============================================
@@ -14,20 +14,17 @@ The new release delivers targeted improvements and updates across Charmed Kubefl
 Key changes
 -----------
 
-- **Enhanced KServe Serving Stack:** Upgraded KServe controller with comprehensive container image updates for all serving models (`tritonserver`, `xgboost`, `torchserve`, `paddle`, `scikit-learn`, `lightgbm`) and new experimental support for LLM serving capabilities with ``kserve-llmisvc``, ``lws-controller``, and ``llm-integrator`` charms. These charms are not yet deployed as part of the Charmed Kubeflow solution, but they can be deployed manually. The `kserve-controller` charm now experimentally supports integrations with them. You can find more information about how to deploy LLMs using KServe `here <https://canonical-charmed-llm-d.readthedocs-hosted.com/latest/>`_.
+- **Enhanced KServe Serving Stack:** Upgraded KServe controller with comprehensive container image updates for all serving models (``tritonserver``, ``xgboost``, ``torchserve``, ``paddle``, ``scikit-learn``, ``lightgbm``) and new experimental support for LLM serving capabilities with ``kserve-llmisvc``, ``lws-controller``, and ``llm-integrator`` charms. These charms are not yet deployed as part of the Charmed Kubeflow solution, but they can be deployed manually. The ``kserve-controller`` charm now experimentally supports integrations with them. The `Charmed llm-d documentation <https://canonical-charmed-llm-d.readthedocs-hosted.com/latest/>`_ provides more information about how to deploy LLMs using KServe.
 
-- **Updated Kubeflow Components:** Refreshed container images for core Kubeflow components including Kubeflow Dashboard, Kubeflow Profiles, and Kubeflow Notebooks to include latest 1.11 release candidates. Fixed UI access to artifacts in non-proxy mode for MLflow.
+- **Updated Kubeflow Components:** Refreshed container images for core Kubeflow components including Kubeflow Dashboard, Kubeflow Profiles, and Kubeflow Notebooks to include latest 1.11 release candidates.
+
+- **MLflow Artifact Access:** Fixed UI access to artifacts in non-proxy mode for MLflow.
 
 - **CI/Infrastructure Hardening:** Updated data-platform-workflows to v53.0.0 across all charms for improved CI reliability and testing infrastructure. Fixed minio client image in integration tests for consistency.
 
 - **Workflow and Argo Updates:** Integrated latest versions of Argo Workflow Controller and improved integration test reliability with updated client images.
 
 Upgrade instructions
---------------------
-
-Refreshing charms (from 1.11-ubuntu2)
--------------------------------------
-
 To upgrade your charms to the ``1.11-ubuntu3`` revisions from the previous 1.11-ubuntu2 release, execute the following commands:
 
 .. code-block:: bash
@@ -70,6 +67,8 @@ To upgrade your charms to the ``1.11-ubuntu3`` revisions from the previous 1.11-
    juju refresh tensorboard-controller --channel="1.11/stable"
    juju refresh tensorboards-web-app --channel="1.11/stable"
    juju refresh training-operator --channel="1.9/stable"
+   juju refresh feast-integrator --channel="0.49/stable"
+   juju refresh feast-ui --channel="0.49/stable"
 
 Validation
 ----------
@@ -218,42 +217,34 @@ The following table lists the charm channels and revisions included in this rele
      - 1.9/stable
      - 742
 
-.. dropdown:: Detailed Changes by Component
+.. dropdown:: Detailed changes by component
 
    **KServe Component (kserve-controller 1366 => 1655)**
 
-   **New Features:**
+   - New features:
 
-   - Added KServe LLM serving stack with new charms: ``kserve-llmisvc``, ``lws-controller``, and ``llm-integrator``
-   - Added S3 credentials relation to Terraform module for easier S3 integration
-   - Added S3 credentials relation support for KServe controller
+     - Added KServe LLM serving stack with new charms: ``kserve-llmisvc``, ``lws-controller``, and ``llm-integrator``
+     - Added S3 credentials relation to Terraform module for easier S3 integration
+     - Added S3 credentials relation support for KServe controller
 
-   **Bug Fixes:**
+   - Bug fixes:
 
-   - Fixed S3 credentials relation in Terraform module (#512)
-   - Fixed `huggingface` rock integration (#524)
+     - Fixed S3 credentials relation in Terraform module (#512)
+     - Fixed ``huggingface`` rock integration (#524)
 
-   **Container Image Updates:**
+   - Container image updates:
 
-   - `tritonserver` updated to 23.05
-   - `xgbserver` updated to 0.17.0
-   - `torchserve-kfs` updated to 0.9.0
-   - `paddle-server` updated to 0.17.0
-   - `scikit-learn` server updated to 0.17.0
-   - `lightgbm` server updated to 0.17.0
-   - `storage-initializer` updated to 0.17.0
-   - `kserve-controller` updated to 0.17.0
-   - `artexplainer` updated to 0.17.0
-
-   **Documentation:**
-
-   - Added comprehensive Sphinx documentation and refreshed READMEs (#713)
+     - ``tritonserver`` updated to 23.05
+     - ``xgbserver`` updated to 0.17.0
+     - ``torchserve-kfs`` updated to 0.9.0
+     - ``paddle-server`` updated to 0.17.0
+     -
 
    **Kubeflow Dashboard Component (kubeflow-dashboard 1006 => 1031)**
 
    **Container Image Updates:**
 
-   - Central Dashboard updated to `2.0.0-rc.0`
+   - Central Dashboard updated to ``2.0.0-rc.0``
 
    **CI/Infrastructure:**
 
@@ -263,8 +254,8 @@ The following table lists the charm channels and revisions included in this rele
 
    **Container Image Updates:**
 
-   - Profile Controller updated to `2.0.0-rc.0-ambient1`
-   - KFAM (Kubeflow Access Management) updated to `2.0.0-rc.0`
+   - Profile Controller updated to ``2.0.0-rc.0-ambient1``
+   - KFAM (Kubeflow Access Management) updated to ``2.0.0-rc.0``
 
    **CI/Infrastructure:**
 
@@ -274,17 +265,17 @@ The following table lists the charm channels and revisions included in this rele
 
    **Container Image Updates:**
 
-   - Notebook Controller updated to `1.11.0-rc.1-ambient`
-   - CodeServer Python updated to `1.11.0-rc.0`
-   - Jupyter Scipy updated to `1.10.0`
-   - Jupyter TensorFlow Full updated to `1.10.0`
-   - Jupyter Web App updated to `1.11.0-rc.1`
+   - Notebook Controller updated to ``1.11.0-rc.1-ambient``
+   - CodeServer Python updated to ``1.11.0-rc.0``
+   - Jupyter Scipy updated to ``1.10.0``
+   - Jupyter TensorFlow Full updated to ``1.10.0``
+   - Jupyter Web App updated to ``1.11.0-rc.1``
 
    **Admission Webhook Component (admission-webhook 629 => 667)**
 
    **Container Image Updates:**
 
-   - Admission Webhook updated to `2.0.0-rc.0`
+   - Admission Webhook updated to ``2.0.0-rc.0``
 
    **CI/Infrastructure:**
 
@@ -300,7 +291,7 @@ The following table lists the charm channels and revisions included in this rele
    **Container Image Updates:**
 
    - Workflow Controller updated to 3.7.3
-   - `ArgoExec` updated to 3.7.3
+   - ``ArgoExec`` updated to 3.7.3
 
    **Kubeflow Volumes Component (kubeflow-volumes 652 => 679)**
 
@@ -333,7 +324,7 @@ The following table lists the charm channels and revisions included in this rele
 
    **New Features:**
 
-   - Added `ConfigMaps` interface and charm (#169)
+   - Added ``ConfigMaps`` interface and charm (#169)
    - Added manifest conflict resolution by ``(metadata.namespace, metadata.name)`` (#171)
 
    **Bug Fixes:**
@@ -349,7 +340,7 @@ The following table lists the charm channels and revisions included in this rele
 
    **CI/Infrastructure:**
 
-   - Updated CI to use `charmcraftcache` (#301)
+   - Updated CI to use ``charmcraftcache`` (#301)
    - Updated data-platform-workflows to v51.0.0
 
    **Envoy Component (envoy 576 => 583)**
@@ -394,32 +385,14 @@ The following table lists the charm channels and revisions included in this rele
 
    - No changes in this release.
 
-Important notes
----------------
-
-Component Stability
--------------------
-
-All KFP components remain at stable revisions with no changes in this release, ensuring stability for existing deployments that rely on Kubeflow Pipelines functionality.
-
-Testing Infrastructure
-----------------------
-
-This release includes improved CI/infrastructure with updated data-platform-workflows across all charms, providing better reliability for integration tests and deployment validation.
-
-LLM Serving Support
--------------------
-
-The enhanced KServe component now includes full support for Large Language Model (LLM) serving through new charms that enable seamless LLM model deployment and inference capabilities.
-
-Related Documentation
+Related documentation
 ---------------------
 
 For more information about upgrading and deploying Charmed Kubeflow, refer to the following resources:
 
-- `Upgrade from 1.10 to 1.11 <https://documentation.ubuntu.com/charmed-kubeflow/latest/how-to/manage/upgrade/upgrade-1.10-1.11/>`_
-- `General Installation <https://documentation.ubuntu.com/charmed-kubeflow/latest/how-to/install/general-installation/>`_
-- `System Architecture <https://documentation.ubuntu.com/charmed-kubeflow/latest/explanation/system-architecture/>`_
+- :ref:`Upgrade from 1.10 to 1.11 <upgrade_1.10_1.11>`
+- :ref:`General installation <general_installation>`
+- :ref:`System architecture <system_architecture>`
 
 Known issues
 ------------
