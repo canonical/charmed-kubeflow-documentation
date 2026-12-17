@@ -100,12 +100,21 @@ The following table lists the charm channels and revisions included in this rele
    * - argo-controller
      - 3.7/stable
      - 1018
+   * - data-kubeflow-integrator
+     - 1/stable
+     - 28
    * - dex-auth
      - 2.41/stable
      - 832
    * - envoy
      - 2.4/stable
      - 583
+   * - feast-ui
+     - 0.49/stable
+     - 181
+   * - feast-integrator
+     - 0.49/stable
+     - 209
    * - istio-gateway
      - 1.28/stable
      - 1638
