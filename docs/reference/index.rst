@@ -28,8 +28,3 @@ Find out how CKF leverages `Canonical Observability Stack (COS) <https://charmhu
    :maxdepth: 1
 
    Monitoring <monitoring/index>
-
-.. toctree::
-   :hidden:
-
-   Glossary <glossary>
