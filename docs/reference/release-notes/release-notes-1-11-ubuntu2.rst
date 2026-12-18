@@ -3,9 +3,7 @@
 Release notes for Charmed Kubeflow 1.11-ubuntu2
 ===============================================
 
-.. note::
-
-   Release date: September 9th, 2026
+Release date: September 9th, 2026
 
 This page contains the release notes for Charmed Kubeflow (CKF) 1.11-ubuntu2.
 

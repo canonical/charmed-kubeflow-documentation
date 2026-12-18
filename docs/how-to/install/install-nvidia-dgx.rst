@@ -80,7 +80,7 @@ Check again the GPU count to confirm it has increased:
 
    kubectl get nodes --show-labels | grep gpu.count
 
-.. note::
+.. error::
 
    If no nodes appear in the command output above, uninstall all GPU drivers from K8s nodes and reinstall MicroK8s.
 

@@ -3,8 +3,7 @@
 Charmed Kubeflow 1.9
 =====================
 
-.. note::
-   Release date: July 31st, 2024
+Release date: July 31st, 2024
 
 What's new
 ----------

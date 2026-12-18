@@ -99,9 +99,9 @@ To configure ``oidc-gatekeeper`` with the CA, follow these steps:
 Migrate from configuration to action
 ------------------------------------
 
-.. note::
+.. important::
 
-   These instructions should only run if migrating from ``istio-operators`` < 1.17 rev1197
+   Follow this section only if you are migrating from an ``istio-operators`` revision earlier than 1.17 rev1197. Otherwise, skip this section.
 
 Passing the TLS certificate and key using Juju secrets means replacing the ``ssl-*`` configuration options for the ``istio-pilot``. 
 This migration is as simple as doing:

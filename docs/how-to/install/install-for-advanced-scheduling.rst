@@ -32,6 +32,8 @@ Requirements
 
 Follow the same requirements as in the desired installation method among the other ones listed in :ref:`Install <index_install>`.
 
+- The described node-pool setup, with nodes appropriately labeled and tainted, is already in place or independently achievable. This procedure does not migrate or reschedule existing user workloads from a different node-pool setup.
+
 ---------
 Procedure
 ---------
@@ -48,10 +50,6 @@ Set up your K8s cluster while labeling and tainting your node pools in one of tw
 * Segregated Juju system and no pools for general workloads
 
 Given that Juju-system workloads do not support specifying node affinities or tolerations, they will be randomly scheduled to any untainted node pools. Follow the latter approach when you prefer to segregate Juju-system workloads to a specific node pool, and the former when you prefer to use untainted node pools also for general workloads.
-
-.. warning::
-
-  It is assumed that the described node-pool setup, with nodes appropriately labeled and tainted, is either already in place or independently achievable, without expecting the described process to handle the migration and/or rescheduling of user workloads from previous clusters and/or cluster states that may differ in terms of node pools.
 
 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 Option 1: unsegregated Juju system and pools for general workloads
@@ -101,9 +99,9 @@ For bootstrapping instructions, see `Get started with Juju <https://documentatio
 Step 3 (Optional): set up a temporary ``namespace-node-affinity-operator``
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. note::
+.. important::
 
-  This step is required only if it is desirable to have ``namespace-node-affinity-operator`` itself scheduled to Kubeflow-platform node pools instead of any untainted node pools such as Juju-system ones or (when available) general-workload ones.
+  Follow this step only if you want ``namespace-node-affinity-operator`` itself scheduled to Kubeflow-platform node pools instead of untainted node pools. Otherwise, continue with step 4.
 
 Create a temporary Juju model and deploy ``namespace-node-affinity-operator`` into such a model, using a Juju application name different from the default one of the charm. For example:
 
@@ -285,7 +283,7 @@ Step 7: tear down the former namespace-node-affinity-operator if you followed st
 
 .. important::
 
-  Follow this step only if you followed step 3.
+  Follow this step only if you followed step 3. Otherwise, continue with step 8.
 
 Delete the former ``namespace-node-affinity-operator``, that is the one deployed in the temporary Juju model, not the one in the Juju model for the Kubeflow platform. For example:
 
@@ -314,7 +312,7 @@ Deploy CKF following any installation method among :ref:`the supported ones <ind
 
   - Deploying Juju applications that operate additional platform workloads (in addition to the ones defined in ``metadata.yaml``) with charm configurations that add to such workloads node affinities as in the point above (not necessarily the same ones as the respective charms, at the user's own discretion).
 
-.. note::
+.. important::
 
   Make sure that a charm revision of ``kubeflow-profiles`` greater than or equal to ``839`` is deployed, to include the changes required for it to label user Profiles' namespaces to enable ``namespace-node-affinity-operator``.
 

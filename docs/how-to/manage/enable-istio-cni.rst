@@ -16,11 +16,7 @@ The Istio CNI plugin is a replacement of that init container that resolves the s
 Requirements
 ---------------------
 
-* A running Istio control plane deployed by ``istio-operators > 1.17/*``.
-
-.. note::
-
-   The Istio CNI plugin is only available in > ``1.17/*``. See `Upgrading istio-pilot <https://github.com/canonical/istio-operators/tree/main/charms/istio-pilot#upgrading-istio-pilot>`_ for more details.
+* A running Istio control plane deployed by ``istio-operators > 1.17/*``. See `Upgrading istio-pilot <https://github.com/canonical/istio-operators/tree/main/charms/istio-pilot#upgrading-istio-pilot>`_ for upgrade instructions.
 
 ---------------------
 Enable the plugin
@@ -31,6 +27,10 @@ You can enable the Istio CNI plugin by setting the following configuration value
 * ``cni-bin-dir``: the path where the CNI binaries, which implement the CNI specification, are located in the host system where the Kubernetes control plane is deployed.
 * ``cni-conf-dir``: the path where the CNI's conflist files (in JSON format) are located in the host system where the Kubernetes control plane is deployed.
 
+.. warning::
+
+   Before configuring these options, make sure the paths are correct and exist. Otherwise the Istio control plane installation could fail.
+
 Set both of these to enable the plugin:
 
 .. code-block:: bash
@@ -40,9 +40,6 @@ Set both of these to enable the plugin:
 .. code-block:: bash
 
    juju config istio-pilot cni-conf-dir=<path to cni conf dir in host>
-
-.. warning::
-    Before configuring these options, make sure the paths are correct and exist. Otherwise the Istio control plane installation could fail.
 
 These values vary on each K8s installation and depend on the CNI's configuration. 
 The defaults for some installations are ``/opt/cni/bin`` and ``/etc/cni/net.d`` respectively.

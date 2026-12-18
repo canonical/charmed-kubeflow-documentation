@@ -26,7 +26,7 @@ Before upgrading CKF, you should do the following:
 
 * Back up any important data according to your organisation's policies. For databases, MinIO bucket pipelines and ML metadata, refer to the :ref:`backup guide <back_up>` for further details. For restoring that data, refer to the :ref:`restore guide <restore>`.
 
-.. warning::
+.. danger::
     The backup guide above does not guarantee the backup of all Kubeflow resources, such as notebooks and profiles. 
     Make sure to take the appropriate actions to avoid accidental data loss.
 
@@ -125,11 +125,11 @@ Mlmd
 
 3. Remove the ``mlmd`` application:
 
-.. warning::
+.. danger::
     
     This wipes out the storage attached to the ``mlmd`` charm, that is, the database handled by this charm. Make sure you have performed the backup from step 1.
 
-.. note::
+.. important::
 
     You must wait for the application to disappear. It takes less than a minute.
 
@@ -151,13 +151,14 @@ Rest of PodSpec charms
 
 Juju 3.4 requires to scale down the application, refresh it, and then scale it up.
 
-.. warning::
+.. important::
 
-    If CKF is deployed on AKS, skip this section and follow instead the `Rest of PodSpec charms on AKS`_ section.
+    Follow this section only if CKF is not deployed on AKS.
+    Otherwise, follow `Rest of PodSpec charms on AKS`_.
 
 1. Scale down applications:
 
-.. note::
+.. important::
 
     You must wait for the units to disappear. It takes less than a minute.
 

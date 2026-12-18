@@ -3,8 +3,7 @@
 Charmed Kubeflow 1.8
 =====================
 
-.. note::
-   Release date: Nov 22nd, 2023
+Release date: Nov 22nd, 2023
 
 What's new
 ----------

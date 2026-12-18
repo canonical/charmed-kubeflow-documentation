@@ -134,6 +134,11 @@ Juju creates the secret and prints its unique ID. First, grant access to the ``g
 
    juju grant-secret ssh-key-secret github-profiles-automator
 
+.. important::
+
+   To use an SSH key, you need to ensure the repository URL is in the form of ``git@github.com:...`` or ``ssh://git@github.com/...``.
+   Otherwise, if it starts with ``https://github.com/...``, the charm will fail to pull the repository.
+
 Now pass the secret's ID to the charm's configuration:
 
 .. code-block:: bash
@@ -141,11 +146,6 @@ Now pass the secret's ID to the charm's configuration:
    juju config github-profiles-automator ssh-key-secret-id=<secret-id>
 
 The charm is now able to sync with private repositories that you have access to.
-
-.. warning::
-
-   To use an SSH key, you need to ensure the repository URL is in the form of ``git@github.com:...`` or ``ssh://git@github.com/...``.
-   Otherwise, if it starts with ``https://github.com/...``, the charm will fail to pull the repository.
 
 ~~~~~~~~~~~~~~~~~~~
 Run Juju actions
@@ -169,15 +169,15 @@ To list all stale profiles, run the ``list-stale-profiles`` action:
 Delete profiles
 ~~~~~~~~~~~~~~~~~~~
 
+.. danger::
+
+   This action deletes all resources belonging to the profile's namespace.
+
 To delete all ``stale`` profiles, run the ``delete-stale-profiles`` action:
 
 .. code-block:: bash
 
    juju run github-profiles-automator/0 delete-stale-profiles
-
-.. warning::
-
-   This action deletes all resources belonging to the profile's namespace.
 
 ------------------------
 Manage profiles manually

@@ -42,7 +42,9 @@ Requirements
 Create an OAuth client
 -----------------------------------
 
-Create an OAuth client in Hydra using the ``client_credentials`` grant type:
+Create an OAuth client in Hydra using the ``client_credentials`` grant type. You can use any ``name`` for the client.
+
+Decide first whether to create one client for all programmatic access or a separate client per consumer. A client is authorized individually as a profile contributor (see `Authorize the client on a profile`_), so separate clients let you grant or revoke access per consumer, and a shared client grants the same access to everyone using it.
 
 .. code-block:: bash
 
@@ -52,16 +54,7 @@ Create an OAuth client in Hydra using the ``client_credentials`` grant type:
        response-types='["token"]' \
        scope='["openid"]'
 
-.. note::
-
-   You can use any ``name`` for the client. You can either reuse a single client for all programmatic access, or create a separate client per consumer.
-   Because a client is authorized individually as a profile contributor (see `Authorize the client on a profile <#authorize-the-client-on-a-profile>`_), separate
-   clients let you grant or revoke access per consumer, whereas a shared client grants the same access to everyone using it.
-
-.. note::
-
-   The ``audience`` field is optional. Set it if you want to restrict the scope of the token. If you set it here, you must also request the token with a matching ``audience`` in the
-   `Request an access token <#request-an-access-token>`_ step. See the `create-oauth-client action <https://charmhub.io/hydra/actions#create-oauth-client>`_ for details.
+The action also takes an optional ``audience`` field, which restricts the scope of the token. If you set it, request the token with a matching ``audience`` in `Request an access token`_. See the `create-oauth-client action <https://charmhub.io/hydra/actions#create-oauth-client>`_ for details.
 
 -----------------------------------
 Export the client credentials
@@ -82,7 +75,9 @@ Authentication alone is not enough. The token's identity (the ``CLIENT_ID``) mus
 
 The ``github-profiles-automator`` charm reconciles profiles from a ``pmr.yaml`` file in the configured repository. Add the client as a contributor on the profile that owns the target resource.
 
-Edit ``pmr.yaml`` in the repository synced by ``github-profiles-automator`` so the profile lists the ``CLIENT_ID`` as a contributor:
+Edit ``pmr.yaml`` in the repository synced by ``github-profiles-automator`` so the profile lists the ``CLIENT_ID`` as a contributor. The profile ``owner.name`` maps to the Identity Platform (Kratos) username, and a machine-to-machine contributor is identified by the OAuth client's ``CLIENT_ID``. See :ref:`Manage profiles <manage_profiles>` for the full ``pmr.yaml`` format.
+
+Choose the contributor's role: ``admin``, ``edit`` or ``view``. The gateway ``AuthorizationPolicy`` that lets a client reach the component is created for any of these roles, so a ``view`` (read-only) contributor can still send inference requests. The role only changes the client's Kubernetes RBAC (``kubeflow-view`` versus ``kubeflow-edit``), that is, what it can create or modify through the Kubernetes API. Use ``view`` for consumers that should only run inferences without modifying the served models.
 
 .. code-block:: yaml
 
@@ -97,22 +92,15 @@ Edit ``pmr.yaml`` in the repository synced by ``github-profiles-automator`` so t
 
 Commit and push the change. Once ``github-profiles-automator`` syncs it, an ``AuthorizationPolicy`` is created granting the client ``edit`` access to the profile.
 
-.. note::
-
-   Contributors can have the ``admin``, ``edit`` or ``view`` role. The gateway ``AuthorizationPolicy`` that lets a client reach the component is created for any of these roles,
-   so a ``view`` (read-only) contributor can still send inference requests. The role only changes the client's Kubernetes RBAC (``kubeflow-view`` versus ``kubeflow-edit``), that is,
-   what it can create or modify through the Kubernetes API. Use ``view`` for consumers that should only run inferences without modifying the served models.
-
-.. note::
-
-   The profile ``owner.name`` maps to the Identity Platform (Kratos) username, while a machine-to-machine ``contributor`` is identified by the OAuth client's ``CLIENT_ID``.
-   See :ref:`Manage profiles <manage_profiles>` for the full ``pmr.yaml`` format.
-
 -----------------------------------
 Request an access token
 -----------------------------------
 
 First discover the token issuer and endpoint, then request the token:
+
+.. important::
+
+   The issuer hostname (for example, ``auth.kubeflow.com``) must be resolvable from the machine requesting the token, and in-cluster (through CoreDNS) so that Istio can fetch the issuer's JWKS to validate the token at the gateway. This DNS configuration is a deployment-time step covered in :ref:`Install with Canonical Identity Platform using Terraform <install_terraform_identity>`.
 
 .. code-block:: bash
 
@@ -134,10 +122,16 @@ First discover the token issuer and endpoint, then request the token:
 
    The token lifetime cannot currently be configured through the charm and defaults to 1 hour.
 
-.. note::
+If you set ``audience`` when creating the OAuth client, request the token with that same value:
 
-   The issuer hostname (for example, ``auth.kubeflow.com``) must be resolvable from the machine requesting the token, and in-cluster (through CoreDNS) so that Istio can fetch the issuer's
-   JWKS to validate the token at the gateway. This DNS configuration is a deployment-time step covered in :ref:`Install with Canonical Identity Platform using Terraform <install_terraform_identity>`.
+.. code-block:: bash
+
+   TOKEN=$(curl -sk -X POST "$TOKEN_URL" \
+       -u "$CLIENT_ID:$CLIENT_SECRET" \
+       -d "grant_type=client_credentials" \
+       -d "scope=openid" \
+       --data-urlencode "audience=<audience set on the OAuth client>" \
+       | jq -r '.access_token')
 
 -----------------------------------
 Access the component API
@@ -162,22 +156,6 @@ First, discover the machine-to-machine gateway serving the KServe domain. The ga
        | grep "api.kubeflow.com" | head -1 | cut -f1)
 
 .. TODO: Remove the following workaround once canonical/service-mesh#102 is fixed and the istio-ingress-k8s charm supports wildcard listeners natively.
-
-.. warning::
-
-   **Workaround for** `canonical/service-mesh#102 <https://github.com/canonical/service-mesh/issues/102>`_ **(KServe only).**
-   The ``istio-ingress-k8s`` charm pins each gateway listener to the exact ``external_hostname`` (``api.kubeflow.com``). KServe publishes per-service subdomain routes
-   (for example, ``sklearn-v2-iris-ml-engineering.api.kubeflow.com``), which do not attach to an exact-hostname listener and are rejected with ``NoMatchingListenerHostname``.
-   Until the charm supports wildcard listeners, patch the live ``Gateway`` so both listeners use ``*.api.kubeflow.com``:
-
-   .. code-block:: bash
-
-      kubectl -n kubeflow patch gateway "${GATEWAY}" --type=json -p='[
-        {"op": "replace", "path": "/spec/listeners/0/hostname", "value": "*.api.kubeflow.com"},
-        {"op": "replace", "path": "/spec/listeners/1/hostname", "value": "*.api.kubeflow.com"}
-      ]'
-
-   The charm reconciles the ``Gateway``, so this patch may be reverted on the next ``update-status`` or ``config-changed`` hook. Re-apply it if KServe routes stop attaching.
 
 1. Create an ``InferenceService`` in the profile namespace (``ml-engineering`` in this example):
 

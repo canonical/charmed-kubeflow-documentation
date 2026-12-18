@@ -77,7 +77,7 @@ Specifically, when a user clicks on the Notebooks page and views the list of Not
     Users could forge a request from their browser to access the Notebooks web app, attempting to retrieve Notebooks from a different namespace. 
     In such cases, if the user does not have RBAC permissions for the target namespace, the ``SubjectAccessReview`` catches this, and the Notebooks web app will return a 403 Forbidden response.
 
-.. important::
+.. note::
     All backends are ``super-privileged`` and can manipulate resources in any namespace. 
     However, they use ``SubjectAccessReviews`` to ensure they do not escalate permissions or allow users to perform actions in namespaces for which they lack authorization.
 

@@ -19,13 +19,11 @@ Configure snap
 
 Save the value of your proxy server address for reuse:
 
+Add the ``username:<password>@`` part only if the proxy server is configured with credentials, check with your network administrator.
+
 .. code-block:: bash
 
    PROXY=http://<username>:<password>@<proxy IP>:<proxy port>/
-
-.. note::
-
-   Add the ``username:<password>@`` part only if the proxy server is configured with credentials, check with your network administrator.
 
 Set the snap proxy settings:
 

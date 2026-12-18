@@ -35,7 +35,7 @@ Deploy CKF as follows:
 
 1. Clone the repository and change directory to the Kubeflow module:
 
-.. note::
+.. important::
 
    This command checks out the default branch. If you need to deploy a specific version of CKF, make sure to ``git checkout`` to that branch.
 
