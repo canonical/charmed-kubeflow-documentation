@@ -3,11 +3,11 @@
 Integrate with identity providers
 =================================
 
+This guide describes how you can authenticate in Charmed Kubeflow (CKF) via different Identity Providers (IdP) by configuring `Dex <https://charmhub.io/dex-auth>`_.
+
 .. note::
 
-   This content is intended for system admins.
-
-This guide describes how you can authenticate in Charmed Kubeflow (CKF) via different Identity Providers (IdP) by configuring `Dex <https://charmhub.io/dex-auth>`_.
+   This guide is for platform operators who run CKF.
 
 When authenticating through Dex, your identity data is stored using an external user-management system, such as a LDAP directory or a GitHub organisation. 
 Dex uses `connectors <https://dexidp.io/docs/connectors/>`_ to authenticate a user against an identity provider.
