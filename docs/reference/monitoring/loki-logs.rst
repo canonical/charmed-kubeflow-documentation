@@ -17,281 +17,133 @@ See `Visualize log data <https://grafana.com/docs/loki/latest/visualize/grafana/
 Sidecar pattern charms
 -----------------------
 
-The following subsections present CKF charms that use the sidecar pattern and can provide log information from their workloads. 
-
-~~~~~~~~~~~~~~~~~~~
-Admission-webhook
-~~~~~~~~~~~~~~~~~~~
-
-``Admission-webhook`` is a Go application that uses `k8s.io/klog <https://pkg.go.dev/k8s.io/klog>`_ for logging. 
-
-You can check its logs through the Grafana UI using the query ``{pebble_service="admission-webhook", charm="admission-webhook"}``.
-
-~~~~~~~~~~~~~~~~~~~
-Argo-controller
-~~~~~~~~~~~~~~~~~~~
-
-``Argo-controller`` is a GO application that uses `logrus <https://github.com/sirupsen/logrus>`_ for logging.
-
-You can check its logs through the Grafana UI using the query ``{pebble_service="argo-controller", charm="argo-controller"}``.
-
-See `Argo-controller logs source <https://github.com/argoproj/argo-workflows/blob/main/cmd/workflow-controller>`_ for more details.
-
-~~~~~~~~~~~~~~~~~~~
-Dex-auth
-~~~~~~~~~~~~~~~~~~~
-
-``Dex-auth`` is a GO application that uses `slog <https://pkg.go.dev/log/slog>`_ for logging.
-
-You can check its logs through the Grafana UI using the query ``{pebble_service="dex", charm="dex-auth"}``
-
-See `Dex-auth logs source <https://github.com/dexidp/dex>`_ for more details.
-
-~~~~~~~~~~~~~~~~~~~
-Envoy
-~~~~~~~~~~~~~~~~~~~
-
-``Envoy`` is a C++ application that uses standard ``spdlog`` library for logging.
-
-You can check its logs through the Grafana UI using the query ``{pebble_service="envoy", charm="envoy"}``.
-
-See `Envoy logs source <https://github.com/kubeflow/pipelines/tree/master/third_party/metadata_envoy>`_ for more details. 
-Since this is a third-party application, you will only see the configuration of `envoyproxy <https://www.envoyproxy.io/>`_.
-
-~~~~~~~~~~~~~~~~~~~
-Jupyter-controller
-~~~~~~~~~~~~~~~~~~~
-
-``Jupyter-controller`` is a GO application that uses `controller-runtime/pkg/log <https://pkg.go.dev/sigs.k8s.io/controller-runtime/pkg/log>`_ for logging.
-
-You can check its logs through the Grafana UI using the query ``{pebble_service="jupyter-controller", charm="jupyter-controller"}``.
-
-See `Jupyter-controller logs source <https://github.com/kubeflow/notebooks/tree/notebooks-v1/components/notebook-controller>`_ for more details.
-
-~~~~~~~~~~~~~~~~~~~
-Jupyter-ui
-~~~~~~~~~~~~~~~~~~~
-
-``Jupyter-ui`` is a Python application that uses the `logging <https://docs.python.org/3/library/logging.html>`_ library for logging.
-
-You can check its logs through the Grafana UI using the query ``{pebble_service="jupyter-ui", charm="jupyter-ui"}``.
-
-See `Jupyter-ui logs source <https://github.com/kubeflow/notebooks/tree/notebooks-v1/components/crud-web-apps/common>`_ for more details. 
-
-~~~~~~~~~~~~~~~~~~~
-Katib-controller
-~~~~~~~~~~~~~~~~~~~
-
-``Katib-controller`` is a GO application that uses `controller-runtime/pkg/log <https://pkg.go.dev/sigs.k8s.io/controller-runtime/pkg/log>`_ for logging.
-
-You can check its logs through the Grafana UI using the query ``{pebble_service="katib-controller", charm="katib-controller"}``.
-
-See `Katib-controller logs source <https://github.com/kubeflow/katib/tree/master/cmd/katib-controller/v1beta1>`_ for more details.
-
-~~~~~~~~~~~~~~~~~~~
-Katib-db-manager
-~~~~~~~~~~~~~~~~~~~
-
-``Katib-db-manager`` is a Go application that uses `k8s.io/klog <https://pkg.go.dev/k8s.io/klog>`_ for logging.
-
-You can check its logs  through the Grafana UI using the query ``{pebble_service="katib-db-manager", charm="katib-db-manager"}``.
-
-See `Katib-db-manager logs source <https://github.com/kubeflow/katib/tree/master/cmd/db-manager/v1beta1>`_ for more details.
-
-~~~~~~~~~~~~~~~~~~~
-Katib-ui
-~~~~~~~~~~~~~~~~~~~
-
-``Katib-ui`` is a Go application that uses `log <https://pkg.go.dev/log>`_ library for logging.
-
-You can check its logs through the Grafana UI using the query ``{pebble_service="katib-ui", charm="katib-ui"}``.
-
-See `Katib-ui logs source <https://github.com/kubeflow/katib/tree/master/cmd/ui>`_ for more details.
-
-~~~~~~~~~~~~~~~~~~~
-Kfp-api
-~~~~~~~~~~~~~~~~~~~
-
-``Kfp-api`` is a GO application that uses `logrus <https://github.com/sirupsen/logrus>`_ for logging.
-
-You can check its logs through the Grafana UI using the query ``{pebble_service="apiserver", charm="kfp-api"}``.
-
-See `Kfp-api logs source <https://github.com/kubeflow/pipelines/tree/master/backend/src/apiserver>`_ for more details.
-
-~~~~~~~~~~~~~~~~~~~
-Kfp-metadata-writer
-~~~~~~~~~~~~~~~~~~~
-
-``Kfp-metadata-writer`` is a Python application that uses ``print`` for logging.
-
-You can check its logs through the Grafana UI using the query ``{pebble_service="kfp-metadata-writer", charm="kfp-metadata-writer"}``.
-
-See `Kfp-metadata-writer logs source <https://github.com/kubeflow/pipelines/tree/master/backend/metadata_writer>`_ for more details.
-
-~~~~~~~~~~~~~~~~~~~
-Kfp-persistence
-~~~~~~~~~~~~~~~~~~~
-
-``Kfp-persistence`` is a GO application that uses `logrus <https://github.com/sirupsen/logrus>`_ for logging.
-
-You can check its logs through the Grafana UI using the query ``{pebble_service="persistenceagent", charm="kfp-persistence"}``.
-
-See `Kfp-persistence logs source <https://github.com/kubeflow/pipelines/blob/master/backend/src/agent/persistence>`_ for more details.
-
-~~~~~~~~~~~~~~~~~~~~~~
-Kfp-profile-controller
-~~~~~~~~~~~~~~~~~~~~~~
-
-``Kfp-profile-controller`` is a GO application that uses `controller-runtime <https://pkg.go.dev/sigs.k8s.io/controller-runtime>`_ for logging.
-
-You can check its logs through the Grafana UI using the query ``{pebble_service="kfp-profile-controller", charm="kfp-profile-controller"}``.
-
-~~~~~~~~~~~~~~~~~~~
-Kfp-schedwf
-~~~~~~~~~~~~~~~~~~~
-
-``Kfp-schedwf`` is a GO application that uses `logrus <https://github.com/sirupsen/logrus>`_ for logging.
-
-You can check its logs through the Grafana UI using the query ``{pebble_service="controller", charm="kfp-schedwf"}``.
-
-See `Kfp-schedwf logs source <https://github.com/kubeflow/pipelines/tree/master/backend/src/crd/controller/scheduledworkflow>`_ for more details.
-
-~~~~~~~~~~~~~~~~~~~
-Kfp-ui
-~~~~~~~~~~~~~~~~~~~
-
-``Kfp-ui`` is a TypeScript application that uses ``console.log`` for logging.
-
-You can check its logs through the Grafana UI using the query ``{pebble_service="ml-pipeline-ui", charm="kfp-ui"}``.
-
-See `Kfp-ui logs source <https://github.com/kubeflow/pipelines/tree/master/frontend/server>`_ for more details.
-
-~~~~~~~~~~~~~~~~~~~
-Kfp-viewer
-~~~~~~~~~~~~~~~~~~~
-
-``Kfp-viewer`` is a Go application that uses `glog <https://pkg.go.dev/github.com/golang/glog>`_ for logging.
-
-You can check its logs through the Grafana UI using the query ``{pebble_service="controller", charm="kfp-viewer"}``.
-
-See `Kfp-viewer logs source <https://github.com/kubeflow/pipelines/tree/master/backend/src/crd/controller/viewer>`_ for more details.
-
-~~~~~~~~~~~~~~~~~~~
-Kfp-viz
-~~~~~~~~~~~~~~~~~~~
-
-``Kfp-viz`` is a Python application that uses the `Tornado <https://www.tornadoweb.org/en/stable/index.html>`_ framework for logging.
-
-You can check its logs through the Grafana UI using the query ``{pebble_service="vis-server", charm="kfp-viz"}``.
-
-See `Kfp-viz logs source <https://github.com/kubeflow/pipelines/tree/master/backend/src/apiserver/visualization>`_ for more details.
-
-~~~~~~~~~~~~~~~~~~~
-Knative-operator
-~~~~~~~~~~~~~~~~~~~
-
-``Knative-operator`` comes with two workloads containers and both are a GO application that uses `go-kit/log <https://pkg.go.dev/github.com/go-kit/log>`_ for logging.
-
-You can check its logs through the Grafana UI using the query ``{pebble_service="knative-operator", charm="knative-operator"}`` and ``{pebble_service="knative-operator-webhook", charm="knative-operator"}``.
-
-See `Knative-operator logs source <https://github.com/knative/operator>`_ for more details.
-
-~~~~~~~~~~~~~~~~~~~
-Kserve-controller
-~~~~~~~~~~~~~~~~~~~
-
-``Kserve-controller`` is a Go application that uses `k8s.io/klog <https://pkg.go.dev/k8s.io/klog>`_ for logging. 
-This app also uses `kube-rbac-proxy <https://github.com/brancz/kube-rbac-proxy>`_.
-
-You can check its logs through the Grafana UI using the query ``{pebble_service="kserve-controller", charm="kserve-controller"}`` and ``{pebble_service="kube-rbac-proxy", charm="kserve-controller"}``
-
-See `Kserve-controller logs source <https://github.com/knative/operator>`_ for more details.
-
-~~~~~~~~~~~~~~~~~~~
-Kubeflow-dashboard
-~~~~~~~~~~~~~~~~~~~
-
-``Kubeflow-dashboard`` is a TypeScript application that uses ``console.log`` for logging.
-
-You can check its logs through the Grafana UI using the query ``{pebble_service="kubeflow-dashboard", charm="kubeflow-dashboard"}``.
-
-~~~~~~~~~~~~~~~~~~~
-Kubeflow-profiles
-~~~~~~~~~~~~~~~~~~~
-
-``Kubeflow-profiles`` is a GO application that uses `logrus <https://github.com/sirupsen/logrus>`_ for logging.
-
-You can check its logs through the Grafana UI using the query ``{pebble_service="kubeflow-kfam", charm="kubeflow-profiles"}``.
-
-~~~~~~~~~~~~~~~~~~~
-Kubeflow-volumes
-~~~~~~~~~~~~~~~~~~~
-
-``Kubeflow-volumes`` is a Python application that uses the `logging <https://docs.python.org/3/library/logging.html>`_ library for logging.
-
-You can check its logs through the Grafana UI using the query ``{pebble_service="kubeflow-volumes", charm="kubeflow-volumes"}``.
-
-See `Kubeflow-volumes logs source <https://github.com/kubeflow/notebooks/tree/notebooks-v1/components/crud-web-apps/volumes>`_ for more details.
-
-~~~~~~~~~~~~~~~~~~~
-Mlmd
-~~~~~~~~~~~~~~~~~~~
-
-``Mlmd`` is a C++ application that uses the `google/glog <https://github.com/google/glog>`_ library for logging.
-
-You can check its logs through the Grafana UI using the query ``{pebble_service="mlmd", charm="mlmd"}``.
-
-See `Mlmd logs source <https://github.com/google/ml-metadata/tree/master/ml_metadata>`_ for more details.
-
-~~~~~~~~~~~~~~~~~~~
-Oidc-gatekeeper
-~~~~~~~~~~~~~~~~~~~
-
-``Oidc-gatekeeper`` is a GO application that uses `logrus <https://github.com/sirupsen/logrus>`_ for logging.
-
-You can check its logs through the Grafana UI using the query ``{pebble_service="oidc-authservice", charm="oidc-gatekeeper"}``.
-
-See `Oidc-gatekeeper logs source <https://github.com/arrikto/oidc-authservice/blob/master>`_ for more details.
-
-~~~~~~~~~~~~~~~~~~~~~~~~
-Pvcviewer-operator
-~~~~~~~~~~~~~~~~~~~~~~~~
-
-``Pvcviewer-operator`` is a GO application that uses `controller-runtime/pkg/log <https://pkg.go.dev/sigs.k8s.io/controller-runtime/pkg/log>`_ for logging.
-
-You can check its logs through the Grafana UI using the query ``{pebble_service="pvcviewer-operator", charm="pvcviewer-operator"}``.
-
-See `Pvcviewer-operator logs source <https://github.com/kubeflow/notebooks/tree/notebooks-v1/components/pvcviewer-controller>`_ for more details.
-
-~~~~~~~~~~~~~~~~
-Seldon-core
-~~~~~~~~~~~~~~~~
-
-``Seldon-core`` is a GO application that uses `controller-runtime/pkg/log <https://pkg.go.dev/sigs.k8s.io/controller-runtime/pkg/log>`_ for logging.
-
-You can check its logs through the Grafana UI using the query  ``{pebble_service="seldon-core", charm="seldon-core"}``.
-
-See `Seldon-core logs source <https://github.com/SeldonIO/seldon-core/tree/master/operator>`_ for more details.
-
-~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Tensorboard-controller
-~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-``Tensorboard-controller`` is a GO application that uses `controller-runtime/pkg/log <https://pkg.go.dev/sigs.k8s.io/controller-runtime/pkg/log>`_ for logging.
-
-You can check its logs through the Grafana UI using the query  ``{pebble_service="pvcviewer-operator", charm="pvcviewer-operator"}``.
-
-See `Tensorboard-controller logs source <https://github.com/kubeflow/notebooks/tree/notebooks-v1/components/tensorboard-controller>`_ for more details.
-
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Tensorboards-web-app
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-``Tensorboards-web-app`` is a Python application that uses the `logging <https://docs.python.org/3/library/logging.html>`_ library for logging.
-
-You can check its logs through the Grafana UI using the query ``{pebble_service="tensorboards-web-app", charm="tensorboards-web-app"}``.
-
-See `Tensorboards-web-app logs source <https://github.com/kubeflow/notebooks/tree/notebooks-v1/components/crud-web-apps/tensorboards>`_ for more details. 
+The following CKF charms use the sidecar pattern and can provide log information from their workloads.
+Select a charm's logs in the Grafana UI by its ``charm`` and ``pebble_service`` labels:
+
+.. code-block:: text
+
+   {pebble_service="<service>", charm="<charm name>"}
+
+.. list-table::
+   :header-rows: 1
+   :widths: 23 23 27 27
+
+   * - Charm
+     - Pebble service
+     - Logging
+     - Source
+   * - ``admission-webhook``
+     - ``admission-webhook``
+     - Go, `k8s.io/klog <https://pkg.go.dev/k8s.io/klog>`_
+     - Not listed
+   * - ``argo-controller``
+     - ``argo-controller``
+     - Go, `logrus <https://github.com/sirupsen/logrus>`_
+     - `workflow-controller <https://github.com/argoproj/argo-workflows/blob/main/cmd/workflow-controller>`_
+   * - ``dex-auth``
+     - ``dex``
+     - Go, `slog <https://pkg.go.dev/log/slog>`_
+     - `Dex <https://github.com/dexidp/dex>`_
+   * - ``envoy``
+     - ``envoy``
+     - C++, standard ``spdlog`` library
+     - `Envoy configuration <https://github.com/kubeflow/pipelines/tree/2.4.1/third_party/metadata_envoy>`_ for the third-party `envoyproxy <https://www.envoyproxy.io/>`_ application.
+   * - ``jupyter-controller``
+     - ``jupyter-controller``
+     - Go, `controller-runtime/pkg/log <https://pkg.go.dev/sigs.k8s.io/controller-runtime/pkg/log>`_
+     - `notebook-controller <https://github.com/kubeflow/notebooks/tree/notebooks-v1/components/notebook-controller>`_
+   * - ``jupyter-ui``
+     - ``jupyter-ui``
+     - Python, `logging <https://docs.python.org/3/library/logging.html>`_
+     - `Jupyter UI <https://github.com/kubeflow/notebooks/tree/notebooks-v1/components/crud-web-apps/common>`_
+   * - ``katib-controller``
+     - ``katib-controller``
+     - Go, `controller-runtime/pkg/log <https://pkg.go.dev/sigs.k8s.io/controller-runtime/pkg/log>`_
+     - `Katib controller <https://github.com/kubeflow/katib/tree/master/cmd/katib-controller/v1beta1>`_
+   * - ``katib-db-manager``
+     - ``katib-db-manager``
+     - Go, `k8s.io/klog <https://pkg.go.dev/k8s.io/klog>`_
+     - `Katib DB manager <https://github.com/kubeflow/katib/tree/master/cmd/db-manager/v1beta1>`_
+   * - ``katib-ui``
+     - ``katib-ui``
+     - Go, `log <https://pkg.go.dev/log>`_
+     - `Katib UI <https://github.com/kubeflow/katib/tree/master/cmd/ui>`_
+   * - ``kfp-api``
+     - ``apiserver``
+     - Go, `logrus <https://github.com/sirupsen/logrus>`_
+     - `apiserver <https://github.com/kubeflow/pipelines/tree/master/backend/src/apiserver>`_
+   * - ``kfp-metadata-writer``
+     - ``kfp-metadata-writer``
+     - Python, ``print``
+     - `metadata writer <https://github.com/kubeflow/pipelines/tree/2.4.1/backend/metadata_writer>`_
+   * - ``kfp-persistence``
+     - ``persistenceagent``
+     - Go, `logrus <https://github.com/sirupsen/logrus>`_
+     - `persistence agent <https://github.com/kubeflow/pipelines/blob/master/backend/src/agent/persistence>`_
+   * - ``kfp-profile-controller``
+     - ``kfp-profile-controller``
+     - Go, `controller-runtime <https://pkg.go.dev/sigs.k8s.io/controller-runtime>`_
+     - Not listed
+   * - ``kfp-schedwf``
+     - ``controller``
+     - Go, `logrus <https://github.com/sirupsen/logrus>`_
+     - `scheduled workflow controller <https://github.com/kubeflow/pipelines/tree/master/backend/src/crd/controller/scheduledworkflow>`_
+   * - ``kfp-ui``
+     - ``ml-pipeline-ui``
+     - TypeScript, ``console.log``
+     - `KFP UI <https://github.com/kubeflow/pipelines/tree/master/frontend/server>`_
+   * - ``kfp-viewer``
+     - ``controller``
+     - Go, `glog <https://pkg.go.dev/github.com/golang/glog>`_
+     - `viewer controller <https://github.com/kubeflow/pipelines/tree/master/backend/src/crd/controller/viewer>`_
+   * - ``kfp-viz``
+     - ``vis-server``
+     - Python, `Tornado <https://www.tornadoweb.org/en/stable/index.html>`_
+     - `visualization server <https://github.com/kubeflow/pipelines/tree/2.4.1/backend/src/apiserver/visualization>`_
+   * - ``knative-operator``
+     - ``knative-operator``, ``knative-operator-webhook``
+     - Go, `go-kit/log <https://pkg.go.dev/github.com/go-kit/log>`_ (both containers)
+     - `Knative operator <https://github.com/knative/operator>`_
+   * - ``kserve-controller``
+     - ``kserve-controller``
+     - Go, `k8s.io/klog <https://pkg.go.dev/k8s.io/klog>`_
+     - `KServe controller <https://github.com/kserve/kserve/tree/master/cmd/manager>`_
+   * - ``kubeflow-dashboard``
+     - ``kubeflow-dashboard``
+     - TypeScript, ``console.log``
+     - Not listed
+   * - ``kubeflow-profiles``
+     - ``kubeflow-kfam``
+     - Go, `logrus <https://github.com/sirupsen/logrus>`_
+     - Not listed
+   * - ``kubeflow-volumes``
+     - ``kubeflow-volumes``
+     - Python, `logging <https://docs.python.org/3/library/logging.html>`_
+     - `volumes UI <https://github.com/kubeflow/notebooks/tree/notebooks-v1/components/crud-web-apps/volumes>`_
+   * - ``mlmd``
+     - ``mlmd``
+     - C++, `google/glog <https://github.com/google/glog>`_
+     - `ML Metadata <https://github.com/google/ml-metadata/tree/master/ml_metadata>`_
+   * - ``oidc-gatekeeper``
+     - ``oidc-authservice``
+     - Go, `logrus <https://github.com/sirupsen/logrus>`_
+     - `OIDC authservice <https://github.com/arrikto/oidc-authservice/blob/master>`_
+   * - ``pvcviewer-operator``
+     - ``pvcviewer-operator``
+     - Go, `controller-runtime/pkg/log <https://pkg.go.dev/sigs.k8s.io/controller-runtime/pkg/log>`_
+     - `PVC viewer controller <https://github.com/kubeflow/notebooks/tree/notebooks-v1/components/pvcviewer-controller>`_
+   * - ``seldon-core``
+     - ``seldon-core``
+     - Go, `controller-runtime/pkg/log <https://pkg.go.dev/sigs.k8s.io/controller-runtime/pkg/log>`_
+     - `Seldon Core operator <https://github.com/SeldonIO/seldon-core/tree/master/operator>`_
+   * - ``tensorboard-controller``
+     - ``tensorboard-controller``
+     - Go, `controller-runtime/pkg/log <https://pkg.go.dev/sigs.k8s.io/controller-runtime/pkg/log>`_
+     - `TensorBoard controller <https://github.com/kubeflow/notebooks/tree/notebooks-v1/components/tensorboard-controller>`_
+   * - ``tensorboards-web-app``
+     - ``tensorboards-web-app``
+     - Python, `logging <https://docs.python.org/3/library/logging.html>`_
+     - `TensorBoards web app <https://github.com/kubeflow/notebooks/tree/notebooks-v1/components/crud-web-apps/tensorboards>`_
 
 --------------------------
 Non sidecar pattern charms
