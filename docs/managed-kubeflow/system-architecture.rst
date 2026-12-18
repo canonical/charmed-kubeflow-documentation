@@ -22,6 +22,7 @@ The deployment provisions a flat virtual network (VNet) that hosts two main subn
 See the following diagram for more details:
 
 .. figure:: /_static/managed_kf_system_arch.jpg
+   :alt: Azure resource topology connecting a Juju controller, virtual machines and Kubernetes service to a virtual network.
    :align: center
    :width: 80%
   

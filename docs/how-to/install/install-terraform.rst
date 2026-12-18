@@ -21,7 +21,7 @@ Bootstrap Juju
 
 CKF is deployed to Kubernetes with Juju. 
 Before deployment, Juju must be bootstrapped to the K8s cluster. 
-See `Get started with Juju <https://documentation.ubuntu.com/juju/latest/tutorial/>` for more details.
+See `Get started with Juju <https://documentation.ubuntu.com/juju/latest/tutorial/>`_ for more details.
 
 .. note::
 
@@ -80,7 +80,8 @@ See `CKF Terraform solution <https://github.com/canonical/charmed-kubeflow-solut
 
 5. Once the deployment is completed, you should see the Terraform solution module's outputs:
 
-.. code-block:: bash
+.. code-block:: text
+   :class: no-copybutton
 
    Outputs:
 

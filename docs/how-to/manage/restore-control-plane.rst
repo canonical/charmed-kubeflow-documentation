@@ -88,7 +88,7 @@ After each restore, you need to re-attach the recreated storage for ``minio`` an
 
 The restore is now complete. Open the dashboard to see the backed-up data.
 
-Please refer to the `Charmed Velero documentation <https://charmhub.io/velero-operator>` for more details.
+Please refer to the `Charmed Velero documentation <https://charmhub.io/velero-operator>`_ for more details.
 
 -----------------------------------
 Restore CKF databases

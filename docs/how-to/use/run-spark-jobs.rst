@@ -53,6 +53,7 @@ To verify that Spark jobs can indeed be run from inside the notebook environment
 You should see an output similar to the following lines:
 
 .. code-block:: text
+   :class: no-copybutton
 
     Squared values: [1, 4, 9, 16, 25]
 
@@ -155,5 +156,6 @@ the run to complete, which usually takes a couple of minutes. Once the run is co
 the result similar to the following somewhere in its logs:
 
 .. code-block:: text
+   :class: no-copybutton
 
     Word counts: [('is', 2), ('fast', 1), ('simple', 1), ('works', 1), ('spark', 3)]

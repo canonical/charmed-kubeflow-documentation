@@ -73,6 +73,7 @@ What tools do you get with the deployment?
 Your deployment is made up of Charmed Kubeflow and Charmed MLflow:
 
 .. image:: https://lh7-rt.googleusercontent.com/docsz/AD_4nXfEVULlcLqEJpNN2LxLz1SBFA9tK_DiR_gtsMrXkYuJBNW97uGboVx0NJCqTlYxLhAN9gohtdCKL2oCeBxr63X6fUZUl2BkbFp8PrneMOBT2Lw3EatZSxKll714woy1BCO48Bdp_Q?key=BHCZxQMTEo6n6w4x2fqyLQ
+   :alt: Managed Kubeflow deployment comprising Charmed Kubeflow and Charmed MLflow.
 
 For customised deployments, such as different flavors of the provided applications or integrations with other open source tooling, please `contact our sales department <https://ubuntu.com/managed>`_.
 
@@ -96,6 +97,7 @@ Go to the `Canonical Support Portal <https://support-portal.canonical.com/>`_.
 Once you're signed in with your Ubuntu One account, click on the ``New Ticket`` button on the portal's homepage:
 
 .. image:: https://lh7-rt.googleusercontent.com/docsz/AD_4nXdZlS-g1fzcqmp-Isw0Mn6W7jPjngjOoseLCNazWqPSCJ1FZiBMTV3ylWsRKb_iPv7Dq1nItNP5HmcNpeP2xmLmqI4oSprAdr9Ou2dwau-Nisc13fnBV6ymcLDmE_z55wYVL-14ri8tljG7kgeHLZ1W7XEs?key=BHCZxQMTEo6n6w4x2fqyLQ
+   :alt: Canonical Support Portal homepage with the New Ticket button.
 
 Follow the steps in the pop-up window to submit your ticket.
 

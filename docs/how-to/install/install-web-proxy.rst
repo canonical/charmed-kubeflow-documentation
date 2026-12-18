@@ -251,6 +251,7 @@ You should now be able to see ``Add proxy settings`` when creating a new noteboo
 Always select that option.
 
 .. image:: https://assets.ubuntu.com/v1/49809832-web-proxy-ckf.png
+   :alt: Notebook configuration dropdown showing the Add proxy settings option.
 
 ~~~~~~~~~~~~~~~~~~~
 Katib

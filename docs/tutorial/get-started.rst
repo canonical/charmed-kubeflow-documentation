@@ -135,10 +135,10 @@ Deploy CKF
 
 .. note::
 
-    Older versions of MicroK8s were setting low `inotify` limits, that did not comply
-    with Kubeflow needs. Please make sure that `fs.inotify.max_user_instances` is larger than `1024` and
-    `fs.inotify.max_user_watches` is larger than `655360`. To change these values use `sysctl`
-    commands, e.g. `sudo sysctl <key>=<value>`.
+    Older versions of MicroK8s were setting low ``inotify`` limits, that did not comply
+    with Kubeflow needs. Please make sure that ``fs.inotify.max_user_instances`` is larger than ``1024`` and
+    ``fs.inotify.max_user_watches`` is larger than ``655360``. To change these values use ``sysctl``
+    commands, e.g. ``sudo sysctl <key>=<value>``.
 
 To deploy CKF with Juju, run the following command:
 
@@ -151,7 +151,8 @@ To deploy CKF with Juju, run the following command:
 
 Once the deployment is completed, you get a message like the following:
 
-.. code::bash
+.. code-block:: text
+   :class: no-copybutton
 
     Deploy of bundle completed.
 
@@ -173,7 +174,8 @@ Use the ``watch`` option to continuously track their status:
 
 You should expect an output like this:
 
-.. code-block:: bash
+.. code-block:: text
+   :class: no-copybutton
 
     Model 	Controller  Cloud/Region  	Version  SLA      	Timestamp
     kubeflow  uk8sx   	my-k8s/localhost  3.6.4	unsupported  16:12:02Z
@@ -231,15 +233,18 @@ You should see the login page where you need to enter the credentials previously
 You should now see the welcome page:
 
 .. image:: https://assets.ubuntu.com/v1/d6ce2408-Screenshot+from+2022-01-18+16-25-57.png
+   :alt: Kubeflow welcome page prompting the user to set up a namespace.
 
 Get started by clicking on ``Start Setup``. 
 Next, create a namespace for keeping all files and settings within a single location: 
 
 .. image:: https://assets.ubuntu.com/v1/24efd474-Screenshot+from+2022-01-18+16-31-06.png
+   :alt: Kubeflow setup page with a namespace name entered.
 
 Click on ``Finish`` to display the dashboard: 
 
 .. image:: https://assets.ubuntu.com/v1/74a2c053-screen.png
+   :alt: Kubeflow central dashboard after namespace setup.
 
 Next steps
 ----------

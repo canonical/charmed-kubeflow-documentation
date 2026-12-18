@@ -61,6 +61,7 @@ Specifically, when a user clicks on the Notebooks page and views the list of Not
 3. Once authenticated, a ``kubeflow-userid`` header is added to the request.
 
 .. image:: https://assets.ubuntu.com/v1/f7543cfc-authorisation_ckf1.png
+   :alt: Istio gateway authenticating a user through an identity provider before forwarding a request.
     
 4. The request is forwarded to the Notebooks web app backend inside the cluster.
 5. The backend receives a request indicating that a certain user, defined in the ``kubeflow-userid`` header, wants to list Notebooks in the ``ml-engineers`` namespace.
@@ -68,6 +69,7 @@ Specifically, when a user clicks on the Notebooks page and views the list of Not
 7. If authorized, the backend performs a list request to K8s for the Notebooks in the ``ml-engineers`` namespace and returns the result.
 
 .. image:: https://assets.ubuntu.com/v1/925be83f-authorisation_ckf2.png
+   :alt: Web app checking the user's Kubernetes permissions before acting on a request.
   
 .. note::
     Users could forge a request from their browser to access the Notebooks web app, attempting to retrieve Notebooks from a different namespace. 

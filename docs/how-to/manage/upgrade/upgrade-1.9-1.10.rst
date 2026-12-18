@@ -9,7 +9,7 @@ Upgrading the solution by more than one minor version to another is not supporte
 .. warning::
     
     CKF 1.10 is compatible with Charmed MLflow 2.15.
-    If you have Charmed MLflow 2.1 deployed, `upgrade it to 2.15 <https://documentation.ubuntu.com/charmed-mlflow/how-to/manage/upgrade/migrate-v21-v215/>`_ before upgrading CKF.
+    If you have Charmed MLflow 2.1 deployed, you should upgrade it to 2.15 by following `this upgrade guide <https://canonical.com/mlops/mlflow/docs/2.22/how-to/manage/upgrade/migrate-v21-v215/>`_ before upgrading Charmed Kubeflow.
 
 ---------------------
 Before the upgrade
@@ -66,7 +66,7 @@ To upgrade charms, you should follow the steps below in the proposed order.
 Istio
 ~~~~~~~~~~~~~~~~~~~
 
-The current stable version of CKF requires Istio 1.24, please follow the instructions below to upgrade the ``istio-pilot`` and ``istio-gateway`` charms to that version:
+The current stable version of CKF requires Istio 1.24. Follow the instructions below to upgrade the ``istio-pilot`` and ``istio-gateway`` charms to that version. The ``istio-gateway`` charm is deployed as the ``istio-ingressgateway`` application.
 
 1. Scale down the ``istio-ingressgateway`` application to 0:
 
@@ -95,7 +95,7 @@ Run each of the refresh commands separately and wait until the charm goes to ``A
     
     Failing to upgrade the ``istio-pilot`` charm one minor version at a time may result in the deployment being in an unrecoverable state.
 
-4. Upgrade and scale up ``istio-ingressgateway`` charm:
+4. Upgrade and scale up the ``istio-ingressgateway`` application:
 
 .. code-block:: bash
 

@@ -80,7 +80,8 @@ For example, by running:
 
 You get the following output:
 
-.. code-block:: bash
+.. code-block:: text
+   :class: no-copybutton
 
    NAME       	URL                                             	READY   PREV   LATEST   PREVROLLEDOUTREVISION   LATESTREADYREVISION                	AGE
    <name>   http://<name>.<namespace>.<LoadBalancer IP.DNS>     	True       	100  

@@ -38,6 +38,7 @@ html
 hyperparameters
 io
 ingressgateway
+inodes
 istio
 Istio
 initContainer

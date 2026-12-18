@@ -9,8 +9,8 @@ This guide describes how to configure Charmed Kubeflow (CKF) to run all user-gen
 Requirements
 ---------------------
 
-* A Charmed Kubeflow deployment with version `1.10` or later.
-* Revision `765` or later of the `kubeflow-profiles` charm. You can view the currently used revision with:
+* A Charmed Kubeflow deployment with version ``1.10`` or later.
+* Revision ``765`` or later of the ``kubeflow-profiles`` charm. You can view the currently used revision with:
 
 .. code-block:: bash
 				
@@ -32,25 +32,25 @@ CKF security policies are based on the `Kubernetes Pod Security Standards <https
 
 .. note::
 
-   The `restricted` policy is currently not supported in Charmed Kubeflow.
+   The ``restricted`` policy is currently not supported in Charmed Kubeflow.
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Configure `baseline` policy
+Configure baseline policy
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Configure the security policy in `kubeflow-profiles` to `baseline` by running:
+Configure the security policy in ``kubeflow-profiles`` to ``baseline`` by running:
 
 .. code-block:: bash
 
     juju config kubeflow-profiles security-policy=baseline
 
-The deployment should now be configured to enforce the `baseline` pod security standards policy in all user-generated workloads. To learn more about the allowed permissions in the `baseline` policy, refer to the `Kubernetes documentation <https://kubernetes.io/docs/concepts/security/pod-security-standards/#baseline>`_.
+The deployment should now be configured to enforce the ``baseline`` pod security standards policy in all user-generated workloads. To learn more about the allowed permissions in the ``baseline`` policy, refer to the `Kubernetes documentation <https://kubernetes.io/docs/concepts/security/pod-security-standards/#baseline>`_.
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Configure `privileged` policy
+Configure privileged policy
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-If you don't want to enforce a more restrictive policy, you can set the security policy in `kubeflow-profiles` to `privileged`:
+If you don't want to enforce a more restrictive policy, you can set the security policy in ``kubeflow-profiles`` to ``privileged``:
 
 .. code-block:: bash
 
