@@ -77,13 +77,16 @@ Check if the AKS cluster has been added to ``kubeconfig`` as follows:
 
 If you don't see it there, use the following command to add it:
 
+.. important::
+
+   If your Azure account can't get the cluster's admin credentials, run the command without ``--admin``.
+
 .. code-block:: bash
 
-   az aks get-credentials --resource-group myResourceGroup --name myAKSCluster --admin
-
-.. note::
-
-   You may need to remove ``--admin`` from the command above, depending on the type of ``kubeconfig`` that you have access to.
+   az aks get-credentials \
+       --resource-group myResourceGroup \
+       --name myAKSCluster \
+       --admin
 
 Now check your access to the cluster as follows:
 
@@ -93,7 +96,8 @@ Now check your access to the cluster as follows:
 
 You should expect an output like the following:
 
-.. code-block:: bash
+.. code-block:: text
+   :class: no-copybutton
 
    NAME                                STATUS   ROLES   AGE     VERSION
    aks-nodepool1-18441560-vmss000000   Ready    agent   1m20s   v1.29.4

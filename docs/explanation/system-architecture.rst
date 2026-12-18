@@ -40,6 +40,7 @@ Charmed Kubeflow is a cloud-native application that integrates several component
 * The *storage and database* layer comprises MySQL and `MinIO <https://charmhub.io/minio>`_, used as the main storage and S3 storage solutions respectively. They are commonly used for storing logs, artefacts, and workload definitions.
 
 .. image:: https://assets.ubuntu.com/v1/141d8b49-arch_overview.png
+   :alt: Charmed Kubeflow components above authentication, service mesh, storage and Kubernetes infrastructure layers.
 
 The main components of CKF can be split into:
 
@@ -68,6 +69,7 @@ The main features of the central dashboard include:
 The following diagram shows the dashboard overall operation and how it interacts with web and authentication applications:
 
 .. image:: https://assets.ubuntu.com/v1/21e3cff3-dashboard.png
+   :alt: Central dashboard and web applications connected to authentication and Kubernetes resources.
 
 From the diagram above:
 
@@ -85,6 +87,7 @@ A profile can be created by the deployment administrator via the central dashboa
 The deployment administrator can define the owner, contributors, and resource quotas.
 
 .. image:: https://assets.ubuntu.com/v1/e6ade25f-profiles.png
+   :alt: Profiles controller managing namespace resources and access for profile owners and contributors.
 
 From the diagram above:
 
@@ -105,6 +108,7 @@ Pipelines
 The pipelines component enables the development and deployment of portable and scalable ML workloads.
 
 .. image:: https://assets.ubuntu.com/v1/f21cceac-pipelines.png
+   :alt: Pipelines web app and controller using Argo workflows, metadata, artifact storage and a database.
 
 From the diagram above:
 
@@ -135,6 +139,7 @@ In CKF, AutoML is achieved using `Katib <https://www.kubeflow.org/docs/component
 early stopping, and neural architecture search. The Training operator is used for executing model training jobs.
 
 .. image:: https://assets.ubuntu.com/v1/fd699aae-automl.png
+   :alt: Katib experiment controller coordinating trials, training jobs, metrics storage and the web app.
 
 From the diagram above:
 
@@ -156,6 +161,7 @@ With Kubeflow notebooks, users can create development environments directly in t
 where they can be shared with multiple users, if allowed.
 
 .. image:: https://assets.ubuntu.com/v1/97795a66-notebooks.png
+   :alt: Notebook controller and web app managing notebook servers and persistent storage.
 
 From the diagram above:
 
@@ -174,6 +180,7 @@ Model server
 A model server enables ML engineers to host models and make them accessible over a network. In Charmed Kubeflow, this is done using KServe.
 
 .. image:: https://assets.ubuntu.com/v1/a22aef42-kserve.png
+   :alt: KServe controller managing an InferenceService with transformer and predictor pods.
 
 From the diagram above:
 
@@ -189,6 +196,7 @@ Serverless model service
 When configured in “serverless mode”, KServe leverages the serverless capabilities of Knative. In this mode, components like Istio are leveraged for traffic management.
 
 .. image:: https://assets.ubuntu.com/v1/7c044f39-serverless.png
+   :alt: Inference requests passing through Istio and Knative to a KServe transformer and predictor.
 
 From the diagram above:
 
@@ -220,6 +228,7 @@ Charmed MLflow
 CKF integrates with `Charmed MLflow <https://charmhub.io/mlflow>`_ for experiment tracking and as a model registry.
 
 .. image:: https://assets.ubuntu.com/v1/7ad21148-cmlflow.png
+   :alt: Resource dispatcher providing MLflow credentials and storage configuration to user profiles.
 
 From the diagram above:
 
@@ -232,8 +241,9 @@ From the diagram above:
 The Charmed MLflow is also integrated with the central dashboard and served behind the Charmed Kubeflow ingress:
 
 .. image:: https://assets.ubuntu.com/v1/10c60686-ckf_cmlflow.png
+   :alt: Charmed MLflow exposed through the Charmed Kubeflow dashboard and ingress.
 
-See `Charmed MLflow documentation <https://documentation.ubuntu.com/charmed-mlflow/>`_ for more details.
+See `Charmed MLflow documentation <https://canonical.com/mlops/mlflow/docs/latest/>`_ for more details.
 
 Charmed Feast
 ~~~~~~~~~~~~~
@@ -241,6 +251,7 @@ Charmed Feast
 CKF integrates with `Charmed Feast <https://documentation.ubuntu.com/charmed-feast/>`_ to provide a feature store for managing and serving machine learning features across training and inference workflows.
 
 .. image:: https://assets.ubuntu.com/v1/424d1fb0-cfeast_integration.png
+   :alt: Resource dispatcher providing Feast credentials and feature store configuration to user profiles.
 
 From the diagram above:
 
@@ -253,6 +264,7 @@ With this integration, users can run Feast commands directly from their Notebook
 Charmed Feast is also integrated with the central dashboard and served behind the Charmed Kubeflow ingress:
 
 .. image:: https://assets.ubuntu.com/v1/b955d792-cfeast_dashboard.png
+   :alt: Charmed Feast exposed through the Charmed Kubeflow dashboard and ingress.
 
 See `Charmed Feast documentation <https://documentation.ubuntu.com/charmed-feast/>`_ for more details.
 
@@ -262,6 +274,7 @@ Canonical Observability Stack
 To monitor, alert, and visualize failures and metrics, the Charmed Kubeflow components are individually integrated with `Canonical Observability Stack (COS) <https://documentation.ubuntu.com/observability/>`_.
 
 .. image:: https://assets.ubuntu.com/v1/51a9b92a-cos.png
+   :alt: Charmed Kubeflow components providing metrics and logs to the Canonical Observability Stack.
 
 Due to this integration, each CKF component:
 
@@ -280,6 +293,7 @@ It is a modular architecture that can be adjusted depending on the use case and 
 The solution offers up to ten years of software maintenance break-fix support on selected releases and managed services. 
 
 .. image:: https://assets.ubuntu.com/v1/30f795d5-mlops.png
+   :alt: Charmed Kubeflow, MLflow and observability components in the Canonical MLOps portfolio.
 
 From the diagram above:
 

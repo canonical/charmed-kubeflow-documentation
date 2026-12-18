@@ -36,6 +36,7 @@ Leave the default notebook image, since you will only use the Command Line Inter
 Connect to the notebook, and start a new terminal from the launcher:
 
 .. image:: https://assets.ubuntu.com/v1/bb2dac9a-notebook-screenshot.png
+   :alt: JupyterLab launcher with the option to open a terminal.
 
 Use this terminal session to run the commands in the following sections.
 
@@ -184,7 +185,8 @@ It can take up to few minutes. Check its status with:
 
 You should see an output similar to this:
 
-.. code-block:: bash
+.. code-block:: text
+   :class: no-copybutton
 
    NAME      URL                                           READY   AGE
    bert-v2   http://bert-v2.default.10.64.140.43.nip.io   True    71s
@@ -221,6 +223,7 @@ Make a request to this URL:
 
 The response contains the prediction output:
 
-.. code-block:: bash
+.. code-block:: text
+   :class: no-copybutton
 
    {"predictions": "John F. Kennedy", "prob": 77.91851169430718}

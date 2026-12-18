@@ -67,6 +67,7 @@ Without these settings, such workloads will default to the system node pool, whi
 As a result, workloads without the correct configuration may remain in a pending state indefinitely.
 
 .. image:: https://lh7-rt.googleusercontent.com/docsz/AD_4nXc86CuLTHkqAXLXd6uJkZVCw1vYQSJP7svM7pEcLZwRHGjgqMVnYLReuTTOQR3YgiDGTYREOASZ_jBOFVpWziLumjZ_hOqeow9U-WZPZUyHFDRYTMu3GUzPNMX-EIEP8k5dshX4Nw?key=VDlSMFpcrq3z3bKXaVGgJg
+   :alt: Scheduling workloads on the system and worker node pools using affinities and tolerations.
 
 For more details on how workload Pods can be configured, see the following guides:
 

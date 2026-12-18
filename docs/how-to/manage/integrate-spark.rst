@@ -286,7 +286,8 @@ This will run the tests to verify that Spark is enabled in both Kubeflow Noteboo
 takes around five minutes to complete and you should see some lines similar to the following lines at the end of the output,
 if the test was successful.
 
-.. code-block:: bash
+.. code-block:: text
+   :class: no-copybutton
 
    spark-remote: OK (223.32=setup[0.07]+cmd[1.15,222.10] seconds)
    congratulations :) (223.35 seconds)
