@@ -110,6 +110,7 @@ sitemap_excludes = [
     "404/",
     "genindex/",
     "search/",
+    "reference/glossary/",
 ]
 
 ################################

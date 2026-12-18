@@ -17,6 +17,7 @@ Modify the suggested notebook images
 The Notebook creation page includes dropdown lists of suggested container images for notebook servers:
 
 .. image:: https://assets.ubuntu.com/v1/be2edbc1-kubeflow-notebook-creation-page1.png
+   :alt: New Notebook page with dropdowns for suggested container images.
 
 By default, these include standard images built by Canonical or the Kubeflow project and are grouped into Jupyterlab, VisualStudio Code, and RStudio images. 
 As an administrator, you can modify these lists.
@@ -99,6 +100,7 @@ Charmed Kubeflow (CKF) exposes this configuration to administrators through the 
 Users see these in the dropdown menus:
 
 .. image:: https://assets.ubuntu.com/v1/93b629ca-kubeflow-notebook-creation-page2.png
+   :alt: New Notebook page with GPU vendor and number dropdowns.
 
 To set the list for available GPU resources, run:
 
@@ -137,6 +139,7 @@ CKF exposes this configuration to administrators through the following items:
 Users see these options from the dropdown menu:
 
 .. image:: https://assets.ubuntu.com/v1/547dcab2-kubeflow-notebook-creation-page3.png
+   :alt: New Notebook page showing the affinity options dropdown.
 
 To change these settings, for example, if your cluster has east and west availability zones defined by node labels and you want users to be able to choose them, 
 you have to modify the default configuration by creating a new ``YAML`` file and passing it to Juju.
@@ -195,6 +198,7 @@ CKF exposes this configuration to administrators through the following items:
 Users see these options from the dropdown menu:
 
 .. image:: https://assets.ubuntu.com/v1/9b32edf3-kubeflow-notebook-creation-page4.png
+   :alt: New Notebook page showing the toleration options dropdown.
 
 To change the tolerations options for your cluster, you have to modify the default configuration by creating a new ``YAML`` file and passing it to Juju.
 
@@ -249,6 +253,7 @@ CKF exposes this configuration to administrators through the following items:
 Users see these options in the dropdown menu:
 
 .. image:: https://assets.ubuntu.com/v1/899cb7a9-kubeflow-notebook-creation-page5.png
+   :alt: New Notebook page showing the PodDefault configurations dropdown.
 
 To change this default configuration, use the ``juju config`` command:
 

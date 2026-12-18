@@ -39,6 +39,7 @@ hyperparameters
 Initialize
 io
 ingressgateway
+inodes
 istio
 Istio
 initContainer
@@ -61,6 +62,7 @@ kubeflownotebookswg
 lang
 LaTeX
 latexmk
+LLM
 metacontroller
 Metacontroller
 minio
@@ -404,3 +406,20 @@ authorize
 Velero
 UIDs
 PVs
+artexplainer
+charmcraftcache
+CodeServer
+ConfigMaps
+huggingface
+initializer
+kfs
+lightgbm
+paddle
+rc
+READMEs
+scikit
+torchserve
+tritonserver
+xgbserver
+xgboost
+ArgoExec

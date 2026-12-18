@@ -46,7 +46,7 @@ Now restart the snap service:
 Configure Juju
 ~~~~~~~~~~~~~~~~~~~
 
-Configure Juju with the proxy settings. Beside the `http_proxy` and `https_proxy`, it is also important to set the `no_proxy` environment variable to make sure that requests within Kubernetes and among the various K8s services are not sent through the proxy. 
+Configure Juju with the proxy settings. Beside the ``http_proxy`` and ``https_proxy``, it is also important to set the ``no_proxy`` environment variable to make sure that requests within Kubernetes and among the various K8s services are not sent through the proxy.
 
 .. code-block:: bash
 
@@ -93,7 +93,7 @@ Create a Juju controller in your cluster and set the proxy model default values.
     --model-default juju-no-proxy=$no_proxy
 
 
-When using a controller that has already been bootstrapped, the proxy settings can also be set afterwards using `juju model-config`, e.g.
+When using a controller that has already been bootstrapped, the proxy settings can also be set afterwards using ``juju model-config``, e.g.
 
 .. code-block:: bash
 
@@ -123,13 +123,13 @@ If you are re-using an existing model, make sure the ``kubeflow`` model has your
 
    juju model-config
 
-You should see the proxy settings in the ``juju-http-proxy``, ``juju-https-proxy`` and ``juju-no-proxy`` variables. If these are not set, proceed to set them to their correct values using the `juju model-config <key>=<value>` command, as shown above. 
+You should see the proxy settings in the ``juju-http-proxy``, ``juju-https-proxy`` and ``juju-no-proxy`` variables. If these are not set, proceed to set them to their correct values using the ``juju model-config <key>=<value>`` command, as shown above.
 
 --------------------------------------
 Use Kubeflow components behind a proxy
 --------------------------------------
 
-The following sections provides information on how to set and manage the proxy values for the various kind of Kubeflow user workloads. However, note that how to set the proxy values may depend on the specific type of user workload and on their requirement to reach external resources. In particular, some python libraries may not handle the `no_proxy` environment variable correctly or they may not work with IP ranges. In this specific cases, we recommend you to disable proxy to ensure that internal requests are not sent and blocked by the proxy.  
+The following sections provides information on how to set and manage the proxy values for the various kind of Kubeflow user workloads. However, note that how to set the proxy values may depend on the specific type of user workload and on their requirement to reach external resources. In particular, some python libraries may not handle the ``no_proxy`` environment variable correctly or they may not work with IP ranges. In this specific cases, we recommend you to disable proxy to ensure that internal requests are not sent and blocked by the proxy.
 
 ~~~~~~~~~~~~~~~~~~~
 Notebooks
@@ -169,6 +169,7 @@ You should now be able to see ``Add proxy settings`` when creating a new noteboo
 Always select that option.
 
 .. image:: https://assets.ubuntu.com/v1/49809832-web-proxy-ckf.png
+   :alt: Notebook configuration dropdown showing the Add proxy settings option.
 
 ~~~~~~~~~~~~~~~~~~~
 Katib

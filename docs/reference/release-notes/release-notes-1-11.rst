@@ -67,8 +67,8 @@ Features
 Bug fixes
 ---------
 
-* Fixed an issue in `argo` charm alert rules causing an alert to be always fired in transient conditions (`#310 <https://github.com/canonical/argo-operators/pull/310>`_)
-* Fixed an issue in `kserve` charm preventing its graceful removal (`#414 <https://github.com/canonical/kserve-operators/pull/414>`_)
+* Fixed an issue in ``argo`` charm alert rules causing an alert to be always fired in transient conditions (`#310 <https://github.com/canonical/argo-operators/pull/310>`_)
+* Fixed an issue in ``kserve`` charm preventing its graceful removal (`#414 <https://github.com/canonical/kserve-operators/pull/414>`_)
 
 Deprecated
 ----------

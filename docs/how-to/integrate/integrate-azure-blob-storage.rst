@@ -3,10 +3,7 @@
 Integrate with Azure Blob Storage
 =================================
 
-This guide describes how to install Charmed Kubeflow (CKF) using `Terraform <https://www.terraform.io/>`_.
-
-You can do so by using any `CNCF certified <https://www.cncf.io/training/certification/software-conformance/#logos>`_ Kubernetes (K8s) cluster 
-and deploying Kubeflow using the Terraform, `Kubernetes <https://kubernetes.io/>`_ and `Juju`_ Command Line Interfaces (CLIs).
+This guide describes how to use the Azure SDK for Python in a Charmed Kubeflow (CKF) notebook to work with Azure Blob Storage.
 
 ---------------------
 Requirements

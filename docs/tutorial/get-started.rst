@@ -92,22 +92,16 @@ Create a configuration file named ``concierge.yaml`` with the following content:
         bootstrap: false
         channel: latest/stable
 
-    host:
-      snaps:
-        charmcraft:
-          channel: 3.x/stable
-
 This configuration sets up:
 
 * Juju 3.6
 * Canonical K8s 1.32 with local storage and load balancer features
 * LXD for containerization support
-* Charmcraft for charm development
 
 .. warning::
     The ``cidrs`` value (``10.64.140.43/32``) specifies the IP address that will be assigned to the load balancer. 
     You may need to adjust this value based on your network configuration, by changing the ``cidrs`` value under
-    the ``load-balancer`` configuration for `k8s`.
+    the ``load-balancer`` configuration for ``k8s``.
 
 Run Concierge to prepare the environment:
 
@@ -216,15 +210,18 @@ You should see the login page where you need to enter the credentials previously
 You should now see the welcome page:
 
 .. image:: https://assets.ubuntu.com/v1/d6ce2408-Screenshot+from+2022-01-18+16-25-57.png
+   :alt: Kubeflow welcome page prompting the user to set up a namespace.
 
 Get started by clicking on ``Start Setup``. 
 Next, create a namespace for keeping all files and settings within a single location: 
 
 .. image:: https://assets.ubuntu.com/v1/24efd474-Screenshot+from+2022-01-18+16-31-06.png
+   :alt: Kubeflow setup page with a namespace name entered.
 
 Click on ``Finish`` to display the dashboard: 
 
 .. image:: https://assets.ubuntu.com/v1/74a2c053-screen.png
+   :alt: Kubeflow central dashboard after namespace setup.
 
 Next steps
 ----------

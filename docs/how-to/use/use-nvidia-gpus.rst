@@ -27,7 +27,7 @@ When `creating a Notebook <https://www.kubeflow.org/docs/components/notebooks/qu
 select the number of GPUs and ``NVIDIA`` as the GPU vendor. 
 The GPUs number depends both on the cluster setup and your code demands.
 
-If your Notebook uses a `Tensorflow <https://www.tensorflow.org/>`\-based image with `CUDA <https://developer.nvidia.com/cuda-toolkit>`, 
+If your Notebook uses a `TensorFlow <https://www.tensorflow.org/>`_\-based image with `CUDA <https://developer.nvidia.com/cuda-toolkit>`_,
 use the following code to confirm the notebooks have access to a GPU:
 
 .. code-block:: python
@@ -52,7 +52,7 @@ See the detailed steps below.
 
    A GPU can be used by one `Pod <https://kubernetes.io/docs/concepts/workloads/pods/>`_ at a time. 
    Thus, a Pipeline can schedule Pods on a GPU only when available. 
-   For advanced GPU sharing practices on Kubernetes, see `NVIDIA Multi-Instance GPU <https://www.nvidia.com/en-us/technologies/multi-instance-gpu/>`.
+   For advanced GPU sharing practices on Kubernetes, see `NVIDIA Multi-Instance GPU <https://www.nvidia.com/en-us/technologies/multi-instance-gpu/>`_.
 
 1. Open a notebook with your Pipeline. If you don't have one, use the following code as an example. It creates a Pipeline with a single `component <https://www.kubeflow.org/docs/components/pipelines/concepts/component/>`_ that checks GPU access:
 
@@ -163,7 +163,7 @@ Within a notebook
 
    A GPU can be used by one `Pod <https://kubernetes.io/docs/concepts/workloads/pods/>`_ at a time. 
    Thus, an ISVC Pod can be scheduled on a GPU only when available. 
-   For advanced GPU sharing practices on Kubernetes, see `NVIDIA Multi-Instance GPU <https://www.nvidia.com/en-us/technologies/multi-instance-gpu/>`.
+   For advanced GPU sharing practices on Kubernetes, see `NVIDIA Multi-Instance GPU <https://www.nvidia.com/en-us/technologies/multi-instance-gpu/>`_.
 
 1. Open a notebook with your ``InferenceService``. If you don't have one, use `this notebook <https://github.com/canonical/charmed-kubeflow-uats/blob/main/tests/notebooks/cpu/kserve/kserve-integration.ipynb>`_.
 

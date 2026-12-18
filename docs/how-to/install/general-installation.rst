@@ -25,18 +25,18 @@ CKF is deployed to Kubernetes with `Juju`_.
 Before deployment, Juju must be bootstrapped to the K8s cluster. 
 For bootstrapping instructions, see `Get started with Juju <https://documentation.ubuntu.com/juju/latest/tutorial/>`_.
 
--------------------------------
-Create the ``kubeflow`` model
--------------------------------
+-------------------
+Create a Juju model
+-------------------
+
+The commands below use ``kubeflow`` as an example model name. If you choose a different name, use it in
+the subsequent commands.
 
 To create a Juju model for CKF, run:
 
 .. code-block:: bash
 
    juju add-model kubeflow
-
-.. note::
-   The model name must be ``kubeflow``.
 
 See `Juju OLM | add-model <https://documentation.ubuntu.com/juju/3.6/howto/manage-models/#add-a-model>`_ for more details.
 
@@ -79,15 +79,15 @@ To access it, you must:
 Configure Dex
 ~~~~~~~~~~~~~~~~
 
+.. note::
+   To use an external Identity Provider, see :ref:`Integrate with identity providers <integrate_identity_providers>` for more details.
+
 To configure Dex's built-in connector, set credentials by configuring ``dex-auth`` with a username and a password:
 
 .. code-block:: bash
 
    juju config dex-auth static-username=<new username>
    juju config dex-auth static-password=<new password>
-
-.. note::
-   To use an external Identity Provider, see :ref:`Integrate with identity providers <integrate_identity_providers>` for more details.
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Find the dashboard IP address
@@ -108,8 +108,8 @@ See `Istio Gateway configurations <https://charmhub.io/istio-gateway/configurati
 .. note::
    If DNS is required, use the resolvable address from ``istio-ingressgateway``.
 
-.. tip::
-   To access the dashboard remotely, you can obtain the IP over SSH and a SOCKS proxy. 
+.. note::
+   To access the dashboard remotely, you can use SSH and a SOCKS proxy.
    See `How to set up SSH <https://discourse.charmhub.io/t/how-to-setup-ssh-vm-access-with-port-forwarding/10872>`_ for more details.
 
 ~~~~~~~~
