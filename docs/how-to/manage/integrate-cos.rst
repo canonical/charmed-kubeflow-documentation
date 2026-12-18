@@ -24,8 +24,8 @@ Requirements
 Integrate with COS
 ---------------------
 
-As per `COS best practices <https://charmhub.io/topics/canonical-observability-stack/reference/best-practices#juju-compatibility>`_, 
-this guide assumes that COS and CKF are deployed each using their own controllers. 
+Following the `COS deployment isolation guidance <https://canonical.com/observability/docs/track-3.1/reference/topology/#deploy-in-isolation>`_,
+this guide assumes that COS and CKF are deployed each using their own controllers.
 This means that after the deployment, there is a ``kubeflow`` and a ``cos`` model. 
 These have associated the ``kf-controller`` and ``cos-controller`` controllers, respectively. 
 These are the default names for the controllers. Users can set any other name during the controller bootstrapping.
@@ -132,9 +132,9 @@ Connect Grafana agent to endpoints
 
 The Grafana agent can provide metrics, alerts, dashboards and logs to the COS via these three relation endpoints:
 
-* `send-remote-write <https://charmhub.io/grafana-agent-k8s/integrations#send-remote-write>`_
-* `grafana-dashboards-provider <https://charmhub.io/grafana-agent-k8s/integrations#grafana-dashboards-provider>`_
-* `logging-provider <https://charmhub.io/grafana-agent-k8s/integrations#logging-provider>`_
+* `send-remote-write <https://charmhub.io/grafana-agent-k8s/integrations>`_
+* `grafana-dashboards-provider <https://charmhub.io/grafana-agent-k8s/integrations>`_
+* `logging-provider <https://charmhub.io/grafana-agent-k8s/integrations>`_
 
 You can tell the Grafana agent to provide those by consuming those offers as follows:
 

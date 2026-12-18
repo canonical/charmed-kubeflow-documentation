@@ -4,7 +4,7 @@ Deploy NVIDIA NIMs
 ==================
 
 This guide describes how to deploy `NVIDIA Inference Microservices (NIMs) <https://developer.nvidia.com/nim>`_ on Charmed Kubeflow (CKF) 
-and serve a model with `KServe <https://kserve.github.io/website/0.13/>`_, a component of CKF. 
+and serve a model with `KServe <https://kserve.github.io/archive/0.15/>`_, a component of CKF.
 A NIM is a containerized inference microservice for running LLMs, distributed from `NVIDIA container registry (NGC) <https://www.nvidia.com/en-us/gpu-cloud/>`_.
 
 The guide uses Kubeflow v1.9, Kubernetes v1.29, and Juju v3.4. 

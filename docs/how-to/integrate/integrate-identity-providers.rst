@@ -14,8 +14,8 @@ Dex uses `connectors <https://dexidp.io/docs/connectors/>`_ to authenticate a us
 
 You can integrate the supported IdPs with ``dex-auth`` charm following these steps:
 
-1. `Add a connector <#add-a-connector-1>`_.
-2. `Configure Dex issuer URL <#configure-dex-issuer-url-2>`_.
+1. `Add a connector`_.
+2. `Configure Dex issuer URL`_.
 
 ---------------------
 Add a connector

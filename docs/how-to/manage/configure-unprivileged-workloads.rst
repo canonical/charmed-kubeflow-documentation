@@ -3,7 +3,7 @@
 Configure user workloads to run unprivileged
 ============================================
 
-This guide describes how to configure Charmed Kubeflow (CKF) to run all user-generated workloads without elevated permissions. This is accomplished by configuring the `Pod Security Standards <https://kubernetes.io/docs/concepts/security/pod-security-standards/)>`_ for different levels of privileges for workloads running on namespaces associated with Kubeflow Profiles.
+This guide describes how to configure Charmed Kubeflow (CKF) to run all user-generated workloads without elevated permissions. This is accomplished by configuring the `Pod Security Standards <https://kubernetes.io/docs/concepts/security/pod-security-standards/>`_ for different levels of privileges for workloads running on namespaces associated with Kubeflow Profiles.
 
 ---------------------
 Requirements
@@ -12,8 +12,9 @@ Requirements
 * A Charmed Kubeflow deployment with version ``1.10`` or later.
 * Revision ``765`` or later of the ``kubeflow-profiles`` charm. You can view the currently used revision with:
 
-.. code-block:: bash
-				
+  .. code-block:: bash
+
+     sudo apt update
      sudo apt install -y jq
      juju status kubeflow-profiles --format=json | jq '.applications["kubeflow-profiles"]["charm-rev"]'
 

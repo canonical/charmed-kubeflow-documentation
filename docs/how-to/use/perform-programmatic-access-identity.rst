@@ -19,11 +19,11 @@ This guide uses a `KServe <https://kserve.github.io/website/>`_ ``InferenceServi
 
 To do so, follow these steps:
 
-1. `Create an OAuth client <#create-an-oauth-client>`_.
-2. `Export the client credentials <#export-the-client-credentials>`_.
-3. `Authorize the client on a profile <#authorize-the-client-on-a-profile>`_.
-4. `Request an access token <#request-an-access-token>`_.
-5. `Access the component API <#access-the-component-api>`_.
+1. `Create an OAuth client`_.
+2. `Export the client credentials`_.
+3. `Authorize the client on a profile`_.
+4. `Request an access token`_.
+5. `Access the component API`_.
 
 -----------------------------------
 Requirements
