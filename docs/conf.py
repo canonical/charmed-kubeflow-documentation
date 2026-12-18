@@ -201,6 +201,7 @@ extensions = [
     "ulwazi",
     "myst_parser",
     "sphinx_design",
+    "sphinx_glossary_popovers",
     "sphinx_rerediraffe",
     "sphinxcontrib.jquery",
     "sphinxext.opengraph",
@@ -215,6 +216,8 @@ extensions = [
     "sphinx.ext.intersphinx",
     "sphinx_sitemap",
 ]
+
+glossary_popovers_doc = "reference/glossary"
 
 # Excludes files or directories from processing
 exclude_patterns = [

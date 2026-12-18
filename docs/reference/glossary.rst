@@ -1,4 +1,5 @@
 :no-search:
+:orphan:
 
 Glossary
 ========
