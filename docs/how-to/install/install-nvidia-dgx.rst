@@ -17,7 +17,7 @@ Requirements
 Install MicroK8s
 ---------------------
 
-Install `MicroK8s <https://microk8s.io/>`_ and enable required add-ons as follows:
+Install `MicroK8s`_ and enable required add-ons as follows:
 
 .. code-block:: bash
 

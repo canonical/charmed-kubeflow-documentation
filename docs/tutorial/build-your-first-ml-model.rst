@@ -167,7 +167,7 @@ Deploy the ML model
 ~~~~~~~~~~~~~~~~~~~
 
 After the model has been trained, you can create a KServe inference service to enable scalable and performant model inference using HTTP requests. 
-See `KServe documentation <https://kserve.github.io/website/0.13/get_started/first_isvc/>`_ for more details. 
+See `KServe documentation <https://kserve.github.io/website/docs/getting-started/predictive-first-isvc>`_ for more details.
 
 Write a component that creates a KServe inference service and returns its URL as follows:
 

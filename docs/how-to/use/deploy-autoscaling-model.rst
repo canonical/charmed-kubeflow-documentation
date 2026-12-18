@@ -3,7 +3,7 @@
 Deploy Autoscaling model serving
 ================================
 
-The Autoscaling model serving solution offers the ability to deploy `KServe <https://kserve.github.io/website/0.13/>`_, `Knative <https://knative.dev/>`_, 
+The Autoscaling model serving solution offers the ability to deploy `KServe <https://kserve.github.io/archive/0.14/>`_, `Knative <https://knative.dev/>`_,
 and `Istio <https://istio.io/>`_ charms on their own to serve Machine Learning (ML) models that can be accessed through ingress.
 
 ---------------------

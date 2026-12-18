@@ -13,12 +13,12 @@
 .. _How to connect your Read the Docs account to your Git provider: https://docs.readthedocs.com/platform/stable/guides/connecting-git-account.html
 .. _How to manually configure a Git repository integration: https://docs.readthedocs.io/en/stable/guides/setup/git-repo-manual.html
 .. _How to publish documentation on Read the Docs: https://library.canonical.com/documentation/publish-on-read-the-docs
-.. _Juju: https://juju.is/
+.. _Juju: https://canonical.com/juju
 .. _Kubernetes: https://kubernetes.io/
 .. _Level AA conformance: https://www.w3.org/WAI/WCAG2AA-Conformance
 .. _list tables: https://docutils.sourceforge.io/docs/ref/rst/directives.html#list-table
 .. _manual import: https://readthedocs.com/dashboard/import/manual/
-.. _MicroK8s: https://microk8s.io/
+.. _MicroK8s: https://canonical.com/microk8s
 .. _MLflow: https://mlflow.org/
 .. _Markdown: https://commonmark.org/
 .. _MyST: https://myst-parser.readthedocs.io/

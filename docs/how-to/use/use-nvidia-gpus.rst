@@ -127,7 +127,7 @@ This sets the required `step's Pod limit <https://kubernetes.io/docs/tasks/manag
 Inference with a KServe ISVC on a GPU
 -------------------------------------
 
-KServe `inference services <https://kserve.github.io/website/master/get_started/first_isvc/>`_ (ISVC) can schedule their `Pods <https://kubernetes.io/docs/concepts/workloads/pods/>`_ on a GPU. 
+KServe `inference services <https://kserve.github.io/website/docs/getting-started/predictive-first-isvc>`_ (ISVC) can schedule their `Pods <https://kubernetes.io/docs/concepts/workloads/pods/>`_ on a GPU.
 To ensure the ISVC Pod is using a GPU, add the ``nvidia.com/gpu: 1`` `limit <https://kubernetes.io/docs/tasks/manage-gpus/scheduling-gpus/>`_ to the ISVC's definition.
 
 You can do so by using the `kubectl Command Line Interface (CLI) <https://kubernetes.io/docs/reference/kubectl/>`_ or within a notebook.
