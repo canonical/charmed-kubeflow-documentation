@@ -11,7 +11,7 @@ Most charms can be upgraded simply with ``juju refresh``, however certain compon
 
 .. warning::
     
-    CKF 1.9 is compatible with Charmed MLflow 2.15. If you have Charmed MLflow 2.1 deployed, you should upgrade it to 2.15 by following `this upgrade guide <https://documentation.ubuntu.com/charmed-mlflow/how-to/manage/upgrade/migrate-v21-v215/>`_ before upgrading Charmed Kubeflow.
+    CKF 1.9 is compatible with Charmed MLflow 2.15. If you have Charmed MLflow 2.1 deployed, you should upgrade it to 2.15 by following `this upgrade guide <https://canonical.com/mlops/mlflow/docs/2.22/how-to/manage/upgrade/migrate-v21-v215/>`_ before upgrading Charmed Kubeflow.
 
 ---------------------
 Before the upgrade
@@ -143,7 +143,7 @@ Mlmd
 
     juju deploy mlmd --channel ckf-1.9/stable --trust
 
-5. `Restore ML metadata <https://github.com/canonical/mlmd-operator/blob/track/ckf-1.9/README.md#upgrade>` for MLMD > 1.14 and CKF 1.9.
+5. `Restore ML metadata <https://github.com/canonical/mlmd-operator/blob/track/ckf-1.9/README.md#upgrade>`_ for MLMD > 1.14 and CKF 1.9.
 
 ^^^^^^^^^^^^^^^^^^^^^^^
 Rest of PodSpec charms

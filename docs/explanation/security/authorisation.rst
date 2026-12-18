@@ -1,13 +1,13 @@
 .. _authorisation:
 
-Authorisation
+Authorization
 =============
 
-This guide describes how authorisation works in Charmed Kubeflow (CKF).
+This guide describes how authorization works in Charmed Kubeflow (CKF).
 
-Authorisation is provided through the integration between Kubeflow and `Kubernetes (K8s) role-based access control (RBAC) <https://kubernetes.io/docs/reference/access-authn-authz/rbac/>`_, as well as `Istio Authorization Policy <https://istio.io/latest/docs/reference/config/security/authorization-policy/>`_.
+Authorization is provided through the integration between Kubeflow and `Kubernetes (K8s) role-based access control (RBAC) <https://kubernetes.io/docs/reference/access-authn-authz/rbac/>`_, as well as `Istio Authorization Policy <https://istio.io/latest/docs/reference/config/security/authorization-policy/>`_.
 
-Kubeflow's authorisation is designed to allow users to access resources within their own namespaces, 
+Kubeflow's authorization is designed to allow users to access resources within their own namespaces,
 either via the Kubernetes API (using `kubectl <https://kubernetes.io/docs/reference/kubectl/>`_) or through network requests (``GET dashboard.io/pipeline`` or in-cluster requests to other user namespace resources).
 
 Components
@@ -35,10 +35,12 @@ When a new profile is created, each resource gets the following:
 See `Profile resources <https://www.kubeflow.org/docs/components/central-dash/profiles/#profile-resources>`_ for more details. 
 Refer to :ref:`Manage profiles <manage_profiles>` to learn how to administer profiles in CKF.
 
-Authorisation flows
+.. _authorisation-flows:
+
+Authorization flows
 -------------------
 
-There are two main use cases for authorisation flows.
+There are two main use cases for authorization flows.
 
 Managing resources via the UI
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -61,6 +63,7 @@ Specifically, when a user clicks on the Notebooks page and views the list of Not
 3. Once authenticated, a ``kubeflow-userid`` header is added to the request.
 
 .. image:: https://assets.ubuntu.com/v1/f7543cfc-authorisation_ckf1.png
+   :alt: Istio gateway authenticating a user through an identity provider before forwarding a request.
     
 4. The request is forwarded to the Notebooks web app backend inside the cluster.
 5. The backend receives a request indicating that a certain user, defined in the ``kubeflow-userid`` header, wants to list Notebooks in the ``ml-engineers`` namespace.
@@ -68,6 +71,7 @@ Specifically, when a user clicks on the Notebooks page and views the list of Not
 7. If authorized, the backend performs a list request to K8s for the Notebooks in the ``ml-engineers`` namespace and returns the result.
 
 .. image:: https://assets.ubuntu.com/v1/925be83f-authorisation_ckf2.png
+   :alt: Web app checking the user's Kubernetes permissions before acting on a request.
   
 .. note::
     Users could forge a request from their browser to access the Notebooks web app, attempting to retrieve Notebooks from a different namespace. 

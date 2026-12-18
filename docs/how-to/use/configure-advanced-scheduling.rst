@@ -3,13 +3,72 @@
 Configure workloads for advanced node-pool scheduling
 =====================================================
 
-The following guides illustrate how to schedule workflows targeting specific node pools, both in general and when Charmed Kubeflow is set up for the most advanced scheduling capabilities as possible.
+This guide shows how to schedule Notebooks, Pipeline steps, distributed training jobs and InferenceServices on specific node pools in Charmed Kubeflow (CKF).
+If CKF was installed using :ref:`the guide for advanced node-pool scheduling <install_allowing_for_advanced_node_pool_scheduling>`, the setup can provide:
+
+- Mutual segregation of Kubernetes control-plane, CKF-platform and user workload node pools, with optional segregation of Juju-system workloads.
+- A configurable default node pool for each Profile's workloads.
+- Scheduling individual workloads on different user node pools.
+- Scheduling CKF-platform workloads on different node pools, including pools with different CPU architectures.
+
+The first section explains how to schedule Profile workloads with this setup.
+For any CKF deployment, use the second section to configure scheduling on specific nodes.
+
+.. _configure_most_advanced_scheduling_possible:
+.. _configure-workloads-for-the-most-advanced-node-pool-scheduling-possible:
+
+-------------------------------------------------
+With the most advanced node-pool scheduling setup
+-------------------------------------------------
+
+The following guide shows how to schedule workloads to available, preconfigured node pools as selectively as possible.
+
+.. warning::
+
+  While Notebooks created from the Dashboard can rely on PodDefaults to add labels to disable ``namespace-node-affinity-operator``, in order to target a different node pool than the Profile's default one, `the API to create Kubeflow Notebooks programmatically does not allow for that <https://www.kubeflow.org/docs/components/notebooks/api-reference/notebook-v1/#kubeflow.org/v1.NotebookTemplateSpec>`__.
+
+.. note::
+
+  This guide does not support migrating or rescheduling Profile workloads. A practical workaround may be to delete and recreate workloads using whichever method best suits your needs.
+
+~~~~~~~~~~~~
+Requirements
+~~~~~~~~~~~~
+
+Charmed Kubeflow installed using the specific :ref:`Install with advanced node-pool scheduling <install_allowing_for_advanced_node_pool_scheduling>` guide. If Charmed Kubeflow was not installed with such additional precautions, refer to :ref:`scheduling workloads on any CKF deployment <configure_general_advanced_scheduling>` for alternative scheduling guidelines.
+
+~~~~~~~~~
+Procedure
+~~~~~~~~~
+
+Workloads can either be scheduled to their respective Profiles' default node pools, which is the default behaviour, or deployed to other arbitrary node pools.
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Deploy workloads to their respective Profiles' default node pools
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Create workloads without extra precautions, since by default they will already be injected with affinities — and tolerations, when segregating Juju-system components — for their Profile's default node pool.
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++
+Deploy workloads to some other, arbitrary node pools
+++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Ensure the specific workloads are defined with:
+
+- The (set of) label(s) configured for disabling ``namespace-node-affinity-operator`` for the Profile — for instance, following the example set in :ref:`Install with advanced node-pool scheduling <install_allowing_for_advanced_node_pool_scheduling>`, the label ``exclude-me-from-namespace-node-affinity-operator="true"``
+
+- Node affinity (of type ``requiredDuringSchedulingIgnoredDuringExecution`` and not ``preferredDuringSchedulingIgnoredDuringExecution``) matching the label of the target node pool
+
+- Tolerations matching the taint of the target node pool
+
+For more information on configuring node affinity and tolerations to specific workloads, see :ref:`scheduling workloads on any CKF deployment <configure_general_advanced_scheduling>` below.
 
 .. _configure_general_advanced_scheduling:
+.. _configure-workloads-for-general-advanced-node-pool-scheduling:
 
--------------------------------------------------------------
-Configure workloads for general advanced node-pool scheduling
--------------------------------------------------------------
+---------------------
+On any CKF deployment
+---------------------
 
 This guide describes how to configure different Charmed Kubeflow (CKF) workloads, such as Notebooks, Pipeline steps, and distributed jobs, 
 to align with specific :ref:`scheduling patterns <workload_scheduling_patterns>` that might be required.
@@ -165,51 +224,3 @@ See the example below for more details:
             - key: "sku"
             operator: "Exists"
             effect: "NoSchedule"
-
-.. _configure_most_advanced_scheduling_possible:
-
------------------------------------------------------------------------
-Configure workloads for the most advanced node-pool scheduling possible
------------------------------------------------------------------------
-
-The following guide shows how to schedule workloads to available, preconfigured node pools as selectively as possible.
-
-.. warning::
-
-  While Notebooks created from the Dashboard can rely on PodDefaults to add labels to disable `namespace-node-affinity-operator`, in order to target a different node pool than the Profile's default one, `the API to create Kubeflow Notebooks programmatically does not allow for that <https://www.kubeflow.org/docs/components/notebooks/api-reference/notebook-v1/#kubeflow.org/v1.NotebookTemplateSpec>`__.
-
-.. note::
-
-  This guide does not support migrating or rescheduling Profile workloads. A practical workaround may be to delete and recreate workloads using whichever method best suits your needs.
-
-~~~~~~~~~~~~
-Requirements
-~~~~~~~~~~~~
-
-Charmed Kubeflow installed using the specific :ref:`Install allowing for advanced node-pool scheduling <install_allowing_for_advanced_node_pool_scheduling>` guide. If Charmed Kubeflow was not installed with such additional precautions, refer to :ref:`configure workloads for general advanced node-pool scheduling <configure_general_advanced_scheduling>` for alternative, more general scheduling guidelines.
-
-~~~~~~~~~
-Procedure
-~~~~~~~~~
-
-Workloads can either be scheduled to their respective Profiles' default node pools, which is the default behaviour, or deployed to other arbitrary node pools.
-
-+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-Deploy workloads to their respective Profiles' default node pools
-+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-
-Create workloads without extra precautions, since by default they will already be injected with affinities — and tolerations, when segregating Juju-system components — for their Profile's default node pool.
-
-++++++++++++++++++++++++++++++++++++++++++++++++++++
-Deploy workloads to some other, arbitrary node pools
-++++++++++++++++++++++++++++++++++++++++++++++++++++
-
-Ensure the specific workloads are defined with:
-
-- The (set of) label(s) configured for disabling `namespace-node-affinity-operator` for the Profile — for instance, following the example set in :ref:`Install allowing for advanced node-pool scheduling <install_allowing_for_advanced_node_pool_scheduling>`, the label `exclude-me-from-namespace-node-affinity-operator=”true”`
-
-- Node affinity (of type ``requiredDuringSchedulingIgnoredDuringExecution`` and not ```preferredDuringSchedulingIgnoredDuringExecution``) matching the label of the target node pool
-
-- Tolerations matching the taint of the target node pool
-
-For more information on configuring node affinity and tolerations to specific workloads, see :ref:`configure workloads for general advanced node-pool scheduling <configure_general_advanced_scheduling>` above.

@@ -7,12 +7,12 @@ The following guides cover common tasks and use cases for using Charmed Kubeflow
 
 .. note:: This content is intended for end users.
 
-Configure workflow scheduling:
+Schedule workloads on specific node pools:
 
 .. toctree::
     :maxdepth: 1
 
-    Configure advanced workflow scheduling <configure-advanced-scheduling>
+    Schedule workloads on specific node pools <configure-advanced-scheduling>
 
 Learn how to customize the link configuration of the Kubeflow Central Dashboard:
 

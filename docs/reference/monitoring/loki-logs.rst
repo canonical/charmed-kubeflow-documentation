@@ -337,7 +337,9 @@ The Loki URL can be obtained as follows:
 
   juju show-unit grafana-agent-k8s/0 -m cos-controller:cos --endpoint logging-consumer | yq '.[]."relation-info".[]."related-units".[].data.endpoint | fromjson | .url'
 
-The Juju model name is always ``kubeflow`` in this use case. You can obtain the Juju model uuid as follows:
+The examples below assume that CKF is deployed in a Juju model named ``kubeflow``. If your model has a different
+name, replace ``kubeflow`` with that name in the command and configuration examples. You can obtain the Juju model
+uuid as follows:
 
 .. code-block:: bash
 

@@ -41,6 +41,7 @@ This results in your link(s) being included on the dashboard.
 See the bottom of the left-hand sidebar:
 
 .. image:: https://assets.ubuntu.com/v1/f637eab8-link%20config1.png
+   :alt: Kubeflow dashboard sidebar showing an added external link.
 
 ---------------------
 Add to existing links
@@ -69,6 +70,7 @@ Now push the new settings back to Juju with:
    juju config kubeflow-dashboard additional-documentation-links=@links_to_edit.yaml
 
 .. image:: https://assets.ubuntu.com/v1/dfd990b6-link%20config2.png
+   :alt: Kubeflow dashboard documentation panel showing two added tutorial links.
 
 -----------------------------
 Customise the link order
@@ -93,6 +95,7 @@ For example, setting the following:
 Would change the previous dashboard to:
 
 .. image:: https://assets.ubuntu.com/v1/b737d26f-link%20config3.png
+   :alt: Kubeflow dashboard documentation panel with the tutorial links reordered first.
 
 
 

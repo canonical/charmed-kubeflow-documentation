@@ -213,7 +213,8 @@ First, discover the machine-to-machine gateway serving the KServe domain. The ga
 
 The ``READY`` column should show ``True``:
 
-.. code-block:: none
+.. code-block:: text
+   :class: no-copybutton
 
    NAME              URL                                                       READY
    sklearn-v2-iris   http://sklearn-v2-iris-ml-engineering.api.kubeflow.com    True
@@ -237,7 +238,8 @@ The ``READY`` column should show ``True``:
 
 A successful request returns a prediction:
 
-.. code-block:: none
+.. code-block:: text
+   :class: no-copybutton
 
    {"predictions":[1,1]}
 

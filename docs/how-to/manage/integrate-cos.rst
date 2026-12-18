@@ -65,7 +65,8 @@ You can get their related URLs by running the following code:
 
 You should see something like this:
 
-.. code-block:: bash
+.. code-block:: text
+   :class: no-copybutton
 
    "http://10.64.140.43/cos-grafana"
    "http://10.64.140.43/cos-prometheus-0"
@@ -84,11 +85,17 @@ For example, "prometheus", from within the Grafana agent:
 
    juju exec --unit grafana-agent-k8s/0 -m kf-controller:kubeflow 'curl -s <URL>'
 
-If successful, you will get an OK response, similar to this one:
+For example:
 
 .. code-block:: bash
 
    juju exec --unit grafana-agent-k8s/0 -m kf-controller:kubeflow 'curl -s http://10.64.140.43/cos-prometheus-0/api/v1/status/runtimeinfo'
+
+If successful, you will get an OK response, similar to this one:
+
+.. code-block:: text
+   :class: no-copybutton
+
    {"status":"success","data":{"startTime":"2024-07-24T16:28:30.48462767Z","CWD":"/","reloadConfigSuccess":true,"lastConfigTime":"2024-07-24T16:28:30Z","corruptionCount":0,"goroutineCount":56,"GOMAXPROCS":16,"GOMEMLIMIT":9223372036854775807,"GOGC":"","GODEBUG":"","storageRetention":"15d or 819MiB204KiB819B"}}
 
 ~~~~~~~~~~~~~~~~~~~~~
@@ -284,6 +291,7 @@ For example, you can check the ``argo-controller`` logs using this query:
 It returns all the charm-related metrics:
 
 .. image:: https://assets.ubuntu.com/v1/87a6a16b-prometheus_metrics.png
+   :alt: Grafana panel displaying Argo workflow count metrics returned by a query.
 
 To view all the metrics available from Prometheus, use the metrics explorer by clicking on the round icon next to ``Execute`` in that query form.
 
@@ -296,6 +304,7 @@ Prometheus alerts
 Navigate to the Prometheus URL and click on ``Alerting`` under the left-hand side navigation bar. This shows all available alerts.
 
 .. image:: https://assets.ubuntu.com/v1/08b0c10d-prometheus_alerts.png
+   :alt: Grafana navigation menu opened on the Alert rules page.
 
 You can filter from ``Active``, ``Pending`` and ``Firing`` alerts using the available checkboxes.
 
@@ -320,6 +329,7 @@ Using ``admin`` as the username, log in with the password returned.
 See the available dashboards by clicking on ``Dashboards`` in the sidebar menu:
 
 .. image:: https://assets.ubuntu.com/v1/b8f3ec4d-grafana_dashboards.png
+   :alt: Grafana navigation menu opened on the Dashboards page.
 
 See :ref:`Grafana dashboards <grafana_dashboards>` for more information.
 
@@ -332,6 +342,7 @@ Loki does not provide a UI. You can use the Grafana UI for checking Loki logs.
 Navigate to the Grafana URL and click on ``Explore``, where you can navigate through all collected logs by selecting Loki as source.
 
 .. image:: https://assets.ubuntu.com/v1/c4eb2044-loki_logs.png
+   :alt: Grafana Explore with Loki selected and a Kubeflow Juju model label filter.
 
 See `Visualize log data <https://grafana.com/docs/loki/latest/visualize/grafana/>`_ for more details on navigating Grafana Loki.
 

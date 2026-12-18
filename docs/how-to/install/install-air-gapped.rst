@@ -236,11 +236,8 @@ The extraction process might look like this:
 1. The main archive is extracted to retrieve all the sub-tarballs: ``tar -xzvf images.tar.gz``. Inside this extracted archive will be ``jupyter-web-app.tar``.
 2. ``docker load < jupyter-web-app.tar`` - this will pull the image from the tarball into Docker.
 3. The image pulled will have the default name assigned to it in production: ``docker.io/kubeflownotebookswg/jupyter-web-app:v1.8.0``. Note that this image name implies that it lives in the ``docker.io`` public registry.
-4. A new name is given to the image to specify its new home in our air-gapped registry: ``docker tag docker.io/kubeflownotebookswg/jupyter-web-app:v1.8.0 air-gapped.registry.com/kubeflownotebookswg/jupyter-web-app:v1.8.0``. 
-
-.. note::
-   At this point there should be two names for the same image, in the Docker cache, as can be seen with ``docker image ls``.
-
+4. A new name is given to the image to specify its new home in our air-gapped registry: ``docker tag docker.io/kubeflownotebookswg/jupyter-web-app:v1.8.0 air-gapped.registry.com/kubeflownotebookswg/jupyter-web-app:v1.8.0``.
+   Run ``docker image ls`` to check: the image now has two names in the Docker cache.
 5. The image is pushed to the air-gapped registry with ``docker push air-gapped.registry.com/kubeflownotebookswg/jupyter-web-app:v1.8.0``.
 
 A similar process would then be followed for all images. 
