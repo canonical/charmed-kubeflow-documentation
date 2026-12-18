@@ -6,7 +6,7 @@ Manage
 The following guides cover common tasks to manage Charmed Kubeflow (CKF).
 
 .. note:: 
-    This content is intended for system admins.
+    These guides are for platform operators who run CKF after it is deployed.
 
 Learn basic operations to interact with CKF after installation:
 

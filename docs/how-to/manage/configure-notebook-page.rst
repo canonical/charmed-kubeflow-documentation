@@ -3,12 +3,13 @@
 Configure Kubeflow Notebook creation page
 =========================================
 
-This guide describes how to configure the Kubeflow Notebook creation page. 
-This involves customising certain options available to users through the ``New Notebook`` User Interface (UI), such as suggested container images or GPU configurations.
+This guide describes how to configure the Kubeflow Notebook creation page.
 
 .. note::
 
-   This guide is intended for administrators.
+   This guide is for platform operators who run CKF.
+
+This involves customising certain options available to users through the ``New Notebook`` User Interface (UI), such as suggested container images or GPU configurations.
 
 ------------------------------------
 Modify the suggested notebook images

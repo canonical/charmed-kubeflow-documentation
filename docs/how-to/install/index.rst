@@ -5,6 +5,10 @@ Install
 
 The following guides describe how to install Charmed Kubeflow (CKF).
 
+.. note::
+
+   These guides are for platform operators who deploy CKF on a Kubernetes cluster.
+
 Learn about installing CKF on any Kubernetes: 
 
 .. toctree::
