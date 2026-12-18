@@ -35,10 +35,10 @@ Minimum requirements for this guide are:
 Integrate Spark with an existing CKF deployment
 -------------------------------------------------
 
-This section of the guide assumes that you already have a CKF deployment in a Juju model named ``kubeflow`` in your 
-Juju cloud. If not, please see :ref:`CKF getting started guide <get_started>` for more details on how to do so, or 
-refer to :ref:`Deploy Kubeflow-Spark solution using Terraform <deploy_kubeflow_spark_solution_using_terraform>` 
-section below.
+The examples in this section use a Juju model named ``kubeflow``. If your CKF deployment uses a different
+model name, replace ``kubeflow`` with that name in the commands below. If you have not deployed CKF,
+please see :ref:`CKF getting started guide <get_started>` for more details on how to do so, or refer to
+:ref:`Deploy Kubeflow-Spark solution using Terraform <deploy_kubeflow_spark_solution_using_terraform>` section below.
 
 .. note::
 
@@ -283,7 +283,8 @@ This will run the tests to verify that Spark is enabled in both Kubeflow Noteboo
 takes around five minutes to complete and you should see some lines similar to the following lines at the end of the output,
 if the test was successful.
 
-.. code-block:: bash
+.. code-block:: text
+   :class: no-copybutton
 
    spark-remote: OK (223.32=setup[0.07]+cmd[1.15,222.10] seconds)
    congratulations :) (223.35 seconds)

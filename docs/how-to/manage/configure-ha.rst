@@ -53,7 +53,8 @@ Once the ``istio-ingressgateway`` charm is configured, you can verify it's runni
 
 For example, consider your cluster consists of two or more nodes. If you set the ``replicas`` config to ``2``, you should see 2 running pods:
 
-.. code-block:: bash
+.. code-block:: text
+   :class: no-copybutton
 
    NAME                                                 READY   STATUS    RESTARTS   AGE   IP             NODE
    istio-ingressgateway-workload-86d4dd6dff-84g6l       1/1     Running   0          6m    10.1.58.136    node1

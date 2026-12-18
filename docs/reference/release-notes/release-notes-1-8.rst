@@ -37,7 +37,7 @@ Enhancements
 * ``istio-pilot`` integration with TLS certificates interface for TLS termination. This also allows users to use certificates provider charms to secure the connection (see `README.md <https://github.com/canonical/istio-operators/tree/main/charms/istio-pilot#enable-tls-ingress-gateway-for-a-single-host>`_). `#338 <https://github.com/canonical/istio-operators/pull/338>`_
 * ``argo-controller`` now uses the ``emissary`` executor by default. `#122 <https://github.com/canonical/argo-operators/pull/122>`_
 * ``dex-auth`` has a newer charm configuration for disabling static password. `#153 <https://github.com/canonical/dex-auth-operator/pull/153>`_
-* ``jupyter-ui`` backend mode change to `production`. `#271 <https://github.com/canonical/notebook-operators/pull/271>`_
+* ``jupyter-ui`` backend mode change to ``production``. `#271 <https://github.com/canonical/notebook-operators/pull/271>`_
 
 Deprecated
 ----------

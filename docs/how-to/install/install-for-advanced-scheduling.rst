@@ -1,13 +1,14 @@
 .. _install_allowing_for_advanced_node_pool_scheduling:
+.. _install-allowing-for-advanced-node-pool-scheduling:
 
-Install allowing for advanced node-pool scheduling
-==================================================
+Install with advanced node-pool scheduling
+==========================================
 
 .. note::
 
   This guide can be combined with other installation methods described in :ref:`Install <index_install>`. In such a case, it is recommended to go through both this guide and the chosen installation method first, to then understand how to interleave the steps of this guide to the ones of the chosen installation method, which may also contain its own specific cluster-setup and deployment instructions.
 
-This guide describes how to set up your K8s cluster and how to install Charmed Kubeflow (CKF) to allow for the most advanced node-pool scheduling possible, so that:
+This guide describes how to set up your K8s cluster and how to install Charmed Kubeflow (CKF) to enable the most advanced node-pool scheduling capabilities, so that:
 
 - each Kubeflow Profile has a configurable node pool where respective user workloads will be scheduled to by default
 
@@ -62,7 +63,7 @@ Label and taint node pools this way:
 
 - For the node pool(s) of the Kubeflow platform:
 
-  - When not scheduling different CKF-platform workloads to different node pools: add one specific label and one specific taint that do not conflict with any default ones. An example could be `platform=kubeflow` for the label and ``platform=kubeflow:NoSchedule`` for the taint.
+  - When not scheduling different CKF-platform workloads to different node pools: add one specific label and one specific taint that do not conflict with any default ones. An example could be ``platform=kubeflow`` for the label and ``platform=kubeflow:NoSchedule`` for the taint.
 
   - When scheduling different CKF-platform workloads to different node pools: add one specific, different label for each such node pool and one same, specific taint for all such node pools, with all labels and taints not conflicting with any default ones. An example could be ``kubeflow-platform-arch=i`` for the label and ``platform=kubeflow:NoSchedule`` for the taint of a node pool and ``kubeflow-platform-arch=j`` for the label and ``platform=kubeflow:NoSchedule`` for the taint of another node pool.
 
@@ -97,14 +98,14 @@ Step 2: set up your Juju controller
 For bootstrapping instructions, see `Get started with Juju <https://documentation.ubuntu.com/juju/latest/tutorial/>`_. No additional, specific precautions are required.
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Step 3 (Optional): set up a temporary `namespace-node-affinity-operator`
+Step 3 (Optional): set up a temporary ``namespace-node-affinity-operator``
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. note::
 
-  This step is required only if it is desirable to have `namespace-node-affinity-operator` itself scheduled to Kubeflow-platform node pools instead of any untainted node pools such as Juju-system ones or (when available) general-workload ones.
+  This step is required only if it is desirable to have ``namespace-node-affinity-operator`` itself scheduled to Kubeflow-platform node pools instead of any untainted node pools such as Juju-system ones or (when available) general-workload ones.
 
-Create a temporary Juju model and deploy `namespace-node-affinity-operator` into such a model, using a Juju application name different from the default one of the charm. For example:
+Create a temporary Juju model and deploy ``namespace-node-affinity-operator`` into such a model, using a Juju application name different from the default one of the charm. For example:
 
   .. code-block:: bash
 
@@ -114,7 +115,7 @@ Create a temporary Juju model and deploy `namespace-node-affinity-operator` into
     juju deploy --trust --channel 2.2/stable namespace-node-affinity temp-namespace-node-affinity
     juju wait-for application temp-namespace-node-affinity
 
-Then, configure `namespace-node-affinity-operator` to inject workloads scheduled in the (not-yet-created) namespace of the Kubeflow platform with:
+Then, configure ``namespace-node-affinity-operator`` to inject workloads scheduled in the (not-yet-created) namespace of the Kubeflow platform with:
 
 - When not scheduling different CKF-platform workloads to different node pools: both node affinity and tolerations, respectively matching the label and the taint of the Kubeflow-platform node pool. An example may be:
 
@@ -169,7 +170,7 @@ No additional, specific precautions required. For instance:
 Step 5: label the Kubeflow-platform model's namespace(s)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Label with `namespace-node-affinity=enabled` the namespace of the Juju model for the Kubeflow platform. In case Knative is to be deployed, also label the namespaces of Knative, `knative-eventing` and `knative-serving`, in the same way, after manually creating them. For example:
+Label with ``namespace-node-affinity=enabled`` the namespace of the Juju model for the Kubeflow platform. In case Knative is to be deployed, also label the namespaces of Knative, ``knative-eventing`` and ``knative-serving``, in the same way, after manually creating them. For example:
 
 .. code-block:: bash
 
@@ -182,10 +183,10 @@ Label with `namespace-node-affinity=enabled` the namespace of the Juju model for
   kubectl label namespaces knative-serving namespace-node-affinity=enabled
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Step 6: set up `namespace-node-affinity-operator`
+Step 6: set up namespace-node-affinity-operator
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Deploy (the primary instance of) `namespace-node-affinity-operator` into (a different model,) the model for the Kubeflow platform. If you deployed a temporary instance of the same operator following step 3 above, use a different Juju application name, despite being on different Juju models, to avoid conflicts among the underlying K8s resources. Then, configure it using the same configurations as for the former operator in step 3. In case Knative is to be deployed, replicate the same configurations of the standard Kubeflow-platform namespace for the namespaces of Knative. An example of such configurations may be:
+Deploy (the primary instance of) ``namespace-node-affinity-operator`` into (a different model,) the model for the Kubeflow platform. If you deployed a temporary instance of the same operator following step 3 above, use a different Juju application name, despite being on different Juju models, to avoid conflicts among the underlying K8s resources. Then, configure it using the same configurations as for the former operator in step 3. In case Knative is to be deployed, replicate the same configurations of the standard Kubeflow-platform namespace for the namespaces of Knative. An example of such configurations may be:
 
 - When not scheduling different CKF-platform workloads to different node pools:
 
@@ -278,15 +279,15 @@ Deploy (the primary instance of) `namespace-node-affinity-operator` into (a diff
     )
     juju config namespace-node-affinity settings_yaml="$namespace_node_affinity_settings"
 
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Step 7 (Optional): tear down the former `namespace-node-affinity-operator`
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Step 7: tear down the former namespace-node-affinity-operator if you followed step 3
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. note::
+.. important::
 
-  This step is required if and only if step 3 above was followed.
+  Follow this step only if you followed step 3.
 
-Delete the former `namespace-node-affinity-operator`, that is the one deployed in the temporary Juju model, not the one in the Juju model for the Kubeflow platform. For example:
+Delete the former ``namespace-node-affinity-operator``, that is the one deployed in the temporary Juju model, not the one in the Juju model for the Kubeflow platform. For example:
 
 .. code-block:: bash
 
@@ -311,23 +312,23 @@ Deploy CKF following any installation method among :ref:`the supported ones <ind
 
   - Deploying Juju applications with `Juju constraints' tags <https://documentation.ubuntu.com/juju/3.6/reference/constraint/#tags>`__ defining specific node affinities as exemplified `in here <https://discourse.charmhub.io/t/pod-priority-and-affinity-in-juju-charms/4091>`__, one for each application to target the desired node pool (with the respective node label(s)) among the Kubeflow-platform ones. Here is an example: ``--constraints="tags=node.kubeflow-platform-arch=j"``.
 
-  - Deploying Juju applications that operate additional platform workloads (in addition to the ones defined in `metadata.yaml`) with charm configurations that add to such workloads node affinities as in the point above (not necessarily the same ones as the respective charms, at the user's own discretion).
+  - Deploying Juju applications that operate additional platform workloads (in addition to the ones defined in ``metadata.yaml``) with charm configurations that add to such workloads node affinities as in the point above (not necessarily the same ones as the respective charms, at the user's own discretion).
 
 .. note::
 
-  Make sure that a charm revision of `kubeflow-profiles` greater than or equal to `839` is deployed, to include the changes required for it to label user Profiles' namespaces to enable `namespace-node-affinity-operator`.
+  Make sure that a charm revision of ``kubeflow-profiles`` greater than or equal to ``839`` is deployed, to include the changes required for it to label user Profiles' namespaces to enable ``namespace-node-affinity-operator``.
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Step 9: (re)configure your Kubeflow Profiles' default node pools
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-For each Profile's namespace, add configurations to allow for some label(s) to disable the default injection by `namespace-node-affinity-operator`, to also be able to schedule specific workflows to different node pools than the default one — i.e. the “Customization” objective in Abstract. An example of such a label could be ``exclude-me-from-namespace-node-affinity-operator=”true”``.
+For each Profile's namespace, add configurations to allow for some label(s) to disable the default injection by ``namespace-node-affinity-operator``, to also be able to schedule specific workflows to different node pools than the default one — i.e. the “Customization” objective in Abstract. An example of such a label could be ``exclude-me-from-namespace-node-affinity-operator="true"``.
 
 .. note::
 
   Profiles whose namespaces are not configured with exclusion labels will not be able to override the default node-pool scheduling, therefore opting out of such a feature.
 
-Moreover, among the configurations of `namespace-node-affinity-operator`, add new configuration sections for (not-yet-created) Profiles' namespaces so that Profiles' workloads are scheduled to respective default node pools, in particular:
+Moreover, among the configurations of ``namespace-node-affinity-operator``, add new configuration sections for (not-yet-created) Profiles' namespaces so that Profiles' workloads are scheduled to respective default node pools, in particular:
 * node affinity matching labels of default node pools
 * tolerations matching taints of default node pools, only when segregating Juju-system workloads
 
@@ -341,7 +342,7 @@ See the following examples.
 Option 1: unsegregated Juju system and pools for general workloads
 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-An example to set overall configurations, where both Profiles `profile-i` and `profile-j` have the node pool labeled with ``kubeflow-default-node-pool=a`` as their default one and Profile `profile-k` has the node pool labeled with ``kubeflow-default-node-pool=b`` as its default one, may be:
+An example to set overall configurations, where both Profiles ``profile-i`` and ``profile-j`` have the node pool labeled with ``kubeflow-default-node-pool=a`` as their default one and Profile ``profile-k`` has the node pool labeled with ``kubeflow-default-node-pool=b`` as its default one, may be:
 
 .. raw:: html
 
@@ -433,7 +434,7 @@ An example to set overall configurations, where both Profiles `profile-i` and `p
 Option 2: segregated Juju system and no pools for general workloads
 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-An example to set overall configurations, where both Profiles `profile-i` and `profile-j` have the node pool labeled with ``kubeflow-default-node-pool=a`` and tainted with ``kubeflow-default-node-pool=a:NoSchedule`` as their default one and Profile `profile-k` has the node pool labeled with ``kubeflow-default-node-pool=b`` and tainted with ``kubeflow-default-node-pool=b:NoSchedule`` as its default one, may be:
+An example to set overall configurations, where both Profiles ``profile-i`` and ``profile-j`` have the node pool labeled with ``kubeflow-default-node-pool=a`` and tainted with ``kubeflow-default-node-pool=a:NoSchedule`` as their default one and Profile ``profile-k`` has the node pool labeled with ``kubeflow-default-node-pool=b`` and tainted with ``kubeflow-default-node-pool=b:NoSchedule`` as its default one, may be:
 
 .. raw:: html
 
@@ -566,4 +567,4 @@ For instance, coherently with the examples used above, such Profiles could be cr
 What's next
 -----------
 
-You can finally deploy some (other) Profiles' workloads by following :ref:`configure workloads for the most advanced node-pool scheduling possible <configure_most_advanced_scheduling_possible>`.
+You can finally deploy some (other) Profiles' workloads by following :ref:`scheduling workloads with the most advanced node-pool setup <configure_most_advanced_scheduling_possible>`.

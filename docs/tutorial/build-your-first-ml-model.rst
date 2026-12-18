@@ -19,7 +19,7 @@ Requirements
 ------------
 
 * Charmed Kubeflow (CKF) has been deployed on your machine. See :ref:`Get started <get_started>` for more details.
-* MLflow has been deployed and connected with Kubeflow. See `this tutorial <https://documentation.ubuntu.com/charmed-mlflow/tutorial/mlflow-kubeflow/>`_ for more details.
+* MLflow has been deployed and connected with Kubeflow. See `this tutorial <https://canonical.com/mlops/mlflow/docs/latest/tutorial/mlflow-kubeflow/>`_ for more details.
 
 
 .. _kubeflow_notebooks:
@@ -27,13 +27,15 @@ Requirements
 Kubeflow notebooks
 ------------------
 
-From the sidebar of the Kubeflow central dashboard, go to `Notebooks` and click on `New Notebook`. Enter a name for your notebook, and select the ``charmedkubeflow/jupyter-scipy:1.10.0-0be57a5`` image:
+From the sidebar of the Kubeflow central dashboard, go to :guilabel:`Notebooks` and click on :guilabel:`New Notebook`. Enter a name for your notebook, and select the ``charmedkubeflow/jupyter-scipy:1.10.0-0be57a5`` image:
 
 .. image:: https://assets.ubuntu.com/v1/898c31df-screenshot_from_2026_02_25_13_06_58.png
+   :alt: New Notebook form with a name and the SciPy notebook image selected.
 
 From ``Advanced Options``, go to ``Configurations`` and allow access to Kubeflow Pipelines, `MinIO <https://min.io/>`_, and MLflow from the dropdown menu:
 
 .. image:: https://assets.ubuntu.com/v1/44319046-allow-access.png
+   :alt: Notebook configuration options granting access to Pipelines, MinIO and MLflow.
 
 This ensures the correct credentials are injected into the JupyterLab environment, simplifying the interaction with MLflow and MinIO.
 
@@ -43,6 +45,7 @@ Wait until the server status is ``Running``, indicated by a green check mark, an
 From the JupyterLab interface, create a new Python3 Jupyter Notebook:
 
 .. image:: https://assets.ubuntu.com/v1/2d3fe39c-create-jupyter-notebook.png
+   :alt: JupyterLab launcher with the Python 3 notebook option.
 
 Now install the Python packages required for the remaining of the tutorial:
 
@@ -277,6 +280,7 @@ You can check the run information by clicking on ``Run Details`` from the cell's
 You can also check the graph view of the compiled pipeline and related components:
 
 .. image:: https://assets.ubuntu.com/v1/e139fee5-run-details.png
+   :alt: Kubeflow Pipelines run details showing the pipeline graph and components.
 
 Next, write and execute a function that continuously checks whether the run has finished and was successful:
 
@@ -308,10 +312,12 @@ To view the MLflow tracking User Interface (UI), select ``MLflow`` from the Kube
 you can see information about each experiment, including used dataset, hyperparameters and model metrics: 
 
 .. image:: https://assets.ubuntu.com/v1/30dc857b-mlflow-experiments.png
+   :alt: MLflow model metrics view showing training error and score charts.
 
 Within ``Models``, you can see information related to registered models, including description, tags and version: 
 
 .. image:: https://assets.ubuntu.com/v1/746f02ba-mlflow-models.png
+   :alt: MLflow registered model details showing description, tags and versions.
 
 KServe
 ------

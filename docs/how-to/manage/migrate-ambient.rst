@@ -176,7 +176,7 @@ Upgrade the Envoy proxy and integrate with the service mesh:
 .. code-block:: bash
 
    juju refresh envoy --channel 2.4/edge
-   juju integrate envoy:service-mesh istio-beacon-k8s
+   juju integrate envoy:service-mesh istio-beacon-k8s:service-mesh
    juju integrate envoy:istio-ingress-route istio-ingress-k8s:istio-ingress-route
 
 Migrate Jupyter components

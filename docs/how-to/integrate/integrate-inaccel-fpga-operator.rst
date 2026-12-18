@@ -98,6 +98,7 @@ You can use the Katib User Interface (UI) to submit experiments and monitor resu
 The Katib home page looks like this:
 
 .. image:: https://assets.ubuntu.com/v1/f209a2b3-acces_katib_UI.png
+   :alt: Katib home page with the option to create an experiment.
 
 You can set port-forwarding for the Katib UI service:
 
@@ -130,22 +131,27 @@ Click on ``NEW EXPERIMENT`` on the Katib home page with the following options:
 1. Metadata. The experiment name, for example, ``xgb-svhn-fpga``.
 
 .. image:: https://assets.ubuntu.com/v1/a999e941-exp1.png
+   :alt: Katib experiment form showing the experiment metadata and name.
 
 2. Trial thresholds. Use ``parallel trials`` to limit the number of hyperparameter sets that Katib should train in parallel.
 
 .. image:: https://assets.ubuntu.com/v1/9d6a3e5e-exp2.png
+   :alt: Katib experiment form showing trial threshold settings.
 
 3. Objective. The metric that you want to optimize. Use ``Additional metrics`` to monitor how the hyperparameters work with the model.
 
 .. image:: https://assets.ubuntu.com/v1/83be19ac-exp3.png
+   :alt: Katib experiment form showing the objective and additional metrics.
 
 4. Hyperparameters. The range of potential values for the parameters that you want to optimize. In this section, you define the name and the distribution of every hyperparameter. For example, you may provide a minimum and maximum value or a list of allowed values for each hyperparameter. Katib generates hyperparameter combinations in the range.
 
 .. image:: https://assets.ubuntu.com/v1/bb49286b-exp4.png
+   :alt: Katib experiment form showing hyperparameter ranges and distributions.
 
 5. Trial template. You have to package your ML training code into a Docker image. Your training container can receive hyperparameters as command-line arguments or as environment variables.
 
 .. image:: https://assets.ubuntu.com/v1/81cee022-exp5.png
+   :alt: Katib experiment form showing the training container trial template.
 
 Here's a ``YAML`` file example for a FPGA-accelerated trial job:
 
@@ -216,10 +222,12 @@ Check the results
    * FPGA-accelerated:
 
    .. image:: https://assets.ubuntu.com/v1/fc5d1923-results1.jpeg
+      :alt: Katib validation accuracy and training time results for FPGA-accelerated trials.
 
    * CPU-only:
 
    .. image:: https://assets.ubuntu.com/v1/4b2bd231-results2.jpeg
+      :alt: Katib validation accuracy and training time results for CPU-only trials.
 
 Comparing the FPGA-accelerated experiment with the equivalent CPU-only one, you will notice that the accuracy of the best model is similar in both implementations.
 However, the performance of the 8-core Intel Xeon CPU of the AWS F1 instance is significantly (~6 times) worse than its single (1) Xilinx VU9P FPGA for this use case.

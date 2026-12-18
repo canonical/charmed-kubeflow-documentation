@@ -60,6 +60,7 @@ Labels
 ~~~~~~~~~~~~~~~~~~~
 
 Labels identify the VM(s) that belong to a certain pool. It is recommended to add at least one label to better identify your VMs later on.
+For example, add the label ``a-custom-key.io/my-key`` with the value ``a-custom-value`` to match the workload examples below.
 
 Click on ``Add`` on the bottom left side of the page once your spot node pool is configured.
 
@@ -302,7 +303,7 @@ For instance, if you have access to the ``yaml`` representation of a workload, y
 
    spec:
      nodeSelector:
-       my-key.io/key: "value"
+       a-custom-key.io/my-key: a-custom-value
      terminationGracePeriodSeconds: 25
 
 2. Configure the processes to finalise gracefully by modifying the code. 

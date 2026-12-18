@@ -77,7 +77,8 @@ See `CKF Terraform solution <https://github.com/canonical/charmed-kubeflow-solut
 
 5. Once the deployment is completed, you should see the Terraform solution module's outputs:
 
-.. code-block:: bash
+.. code-block:: text
+   :class: no-copybutton
 
    Outputs:
 

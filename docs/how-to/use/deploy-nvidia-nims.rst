@@ -67,6 +67,7 @@ Choose the default notebook image since you will be only using the Command Line 
 Connect to the notebook and start a new terminal from the launcher as shown below:
 
 .. image:: https://assets.ubuntu.com/v1/bb2dac9a-notebook-screenshot.png
+   :alt: JupyterLab launcher with the option to open a terminal.
 
 Use this terminal session to run the commands in the next sections.
 

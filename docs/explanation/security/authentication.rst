@@ -25,13 +25,15 @@ Authentication in CKF leverages three components:
 These three components participate in the OIDC flow:
 
 .. image:: https://assets.ubuntu.com/v1/877377c4-auth_ckf1.png
+   :alt: OpenID Connect authentication flow between the user, ingress, OIDC client and identity provider.
 
 Some important aspects to highlight:
 
 1. The Istio Gateway is configured by an `EnvoyFilter <https://istio.io/latest/docs/reference/config/networking/envoy-filter/>`_, which enforces authentication by forwarding every request made to the Gateway to an AuthService (``oidc-gatekeeper``).
 
 .. image:: https://assets.ubuntu.com/v1/223b4c41-auth_ckf2.png
-    :align: center
+   :alt: Istio gateway forwarding requests to AuthService for authentication.
+   :align: center
 
 2. The `EnvoyFilter template <https://github.com/canonical/istio-operators/blob/main/charms/istio-pilot/src/manifests/auth_filter.yaml.j2>`_ is rendered and applied by ``istio-pilot`` when integrated with ``oidc-gatekeeper`` via the ``ingress-auth`` interface where the latter provides the following data:
    
@@ -56,7 +58,7 @@ Some important aspects to highlight:
 4. Dex has a built-in connector that allows the creation of static users. In CKF, this is used for easy access to the dashboard and in development and testing scenarios.
 
 .. note::
-    Programmatic access with the ingress and ``AuthService`` can be configured. See `this guide <perform-inference>` for more details.
+    Programmatic access with the ingress and ``AuthService`` can be configured. See :ref:`Perform inference on ISVCs using access tokens <perform_inference_isvc_tokens>` for more details.
 
 CKF ingress
 -----------
@@ -64,9 +66,10 @@ CKF ingress
 The following diagram showcases the CKF ingress flow:
 
 .. note::
-    This flow does not consider authentication and `authorisation <authorisation>`.
+    This flow does not consider authentication and :ref:`authorisation <authorisation>`.
 
 .. image:: https://assets.ubuntu.com/v1/2a3c01a6-auth_ckf3.png
+   :alt: Charmed Kubeflow ingress routing external requests to services in the cluster.
  
 1. A user request from outside the cluster is sent, targeting ``component-a``.
 2. The request is first intercepted by a ``LoadBalancer``, only if set up, or the ``Service`` that is right at the edge of the `Istio Service Mesh <https://istio.io/latest/about/service-mesh/>`_

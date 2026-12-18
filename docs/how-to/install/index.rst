@@ -37,4 +37,4 @@ Explore other installation use cases:
     Install on NVIDIA DGX <install-nvidia-dgx>
     Install using Terraform <install-terraform>
     Install with Canonical Identity Platform using Terraform <install-terraform-identity>
-    Install for advanced node-pool scheduling <install-for-advanced-scheduling>
+    Install with advanced node-pool scheduling <install-for-advanced-scheduling>
