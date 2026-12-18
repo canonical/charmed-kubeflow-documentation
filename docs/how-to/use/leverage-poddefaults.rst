@@ -15,7 +15,7 @@ Apply PodDefaults to Pods
 
 PodDefaults configure Pods via the `PodDefaults Admission Controller <https://charmhub.io/admission-webhook>`_.
 
-.. note::
+.. important::
 
    For attaching a PodDefault to a Pod, the Pod to be configured must have a label that matches the PodDefault's spec, specifically the ``spec.selector.matchLabels`` field.
 

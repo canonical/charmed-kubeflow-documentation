@@ -5,14 +5,8 @@ Restore
 
 This guide describes how to restore Charmed Kubeflow (CKF) control plane data and user workloads from the object storage using the `Charmed Velero <https://charmhub.io/velero-operator>`_.
 
-.. warning::
+.. danger::
    These steps are expected to be followed simultaneously, restoring all databases, pipelines, the MinIO bucket, and the ML Metadata database. Failing to do so may result in data loss.
-
-.. note::
-   Running Kubeflow pipelines and Katib experiments can affect the restoration outcome. Please make sure all pipelines and experiments are stopped and no other processes, such as Jupyter Notebooks, are calling them.
-
-.. note::
-   Full backups with volume snapshotting are only supported on AWS and Azure Kubernetes Clusters. You might opt for the File System Backup for Persistent Volume Claims, but depending on the Storage Class, it might not work.
 
 ---------------------
 Requirements
@@ -22,6 +16,8 @@ Requirements
 - Juju admin access to the ``kubeflow`` model.
 - Charmed Velero was deployed and configured with the object storage where the backups were stored.
 - ``katib-db`` and ``kfp-db`` applications were backed up to S3-compatible storage.
+- All Kubeflow pipelines and Katib experiments are stopped, and no other processes, such as Jupyter Notebooks, are calling them. Running pipelines and experiments can affect the restoration outcome.
+- Full backups with volume snapshotting are only supported on AWS and Azure Kubernetes clusters. You might opt for the File System Backup for Persistent Volume Claims, but depending on the Storage Class, it might not work.
 
 ---------------------
 List backups
@@ -50,6 +46,9 @@ Prepare for restore
 
 Prepare CKF for the restore. The ID of a storage for each application can be retrieved by running ``juju storage``:
 
+.. danger::
+    Removing the storage from the ``minio`` and ``mlmd`` charms may result in data loss. Make sure nothing important is stored in the databases. This can be safely done on the clean `CKF install <https://documentation.ubuntu.com/charmed-kubeflow/tutorial/get-started/>`_.
+
 .. code-block:: bash
 
     juju scale-application minio 0
@@ -57,24 +56,21 @@ Prepare CKF for the restore. The ID of a storage for each application can be ret
     juju remove-storage mlmd-data/<id>
     juju remove-storage minio-data/<id>
 
-.. warning::
-    Removing the storage from the ``minio`` and ``mlmd`` charms may result in data loss. Make sure nothing important is stored in the databases. This can be safely done on the clean `CKF install <https://documentation.ubuntu.com/charmed-kubeflow/tutorial/get-started/>`_.
-
 ----------------------
 Make a restore
 ----------------------
 
 Switch to the Charmed Velero model and initiate restores using the backup UIDs from the previous steps:
 
-.. code-block::bash
+.. important::
+    Make sure the following order of execution is preserved.
+
+.. code-block:: bash
 
     juju run velero-operator/0 restore backup-uid=<minio>
     juju run velero-operator/0 restore backup-uid=<mlmd>
     juju run velero-operator/0 restore backup-uid=<profiles>
     juju run velero-operator/0 restore backup-uid=<user-workloads>
-
-.. note::
-    Make sure the following order of execution is preserved.
 
 After each restore, you need to re-attach the recreated storage for ``minio`` and ``mlmd`` charms by getting the names of the restored PVs using ``kubectl get pv``:
 

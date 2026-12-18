@@ -51,7 +51,7 @@ You can now deploy the cluster as follows:
 
    The deployment may take up to 20 minutes.
 
-.. warning::
+.. caution::
 
    The deployment incurs charges for every hour the cluster is running.
 
@@ -65,7 +65,7 @@ Check the access to the cluster as follows:
 
    kubectl get nodes
 
-.. note::
+.. error::
 
    See `Creating a kubeconfig file <https://docs.aws.amazon.com/eks/latest/userguide/create-kubeconfig.html>`_ in case the command above does not return the expected node output.
 
@@ -92,7 +92,6 @@ Set up Juju
    /snap/juju/current/bin/juju bootstrap eks eks-controller
 
 .. note::
-   :class: caution
 
    The command ``/snap/juju/current/bin/juju`` is currently used as a workaround for a `bug <https://bugs.launchpad.net/juju/+bug/2007575>`_.
 
@@ -110,7 +109,7 @@ Clean up resources
 
 See `Delete a cluster <https://docs.aws.amazon.com/eks/latest/userguide/delete-cluster.html>`_ for information about removing the EKS cluster and related resources.
 
-.. warning::
+.. caution::
 
    The procedure above does not always delete the volumes that have been created during the cluster deployment. In that case, you can `delete them manually <https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-deleting-volume.html>`_.
 

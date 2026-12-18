@@ -11,10 +11,6 @@ It is intended for platform operators, data scientists and ML engineers.
 CKF provides a simple, out-of-the-box way to deploy Kubeflow. 
 It sets default configurations, while still providing flexibility to configure it as you like.
 
-.. note::
-    This tutorial deploys the latest supported version of CKF. 
-    For using other versions, check :ref:`Supported versions <supported_kubeflow_versions>` for compatibility with Kubernetes and Juju.
-
 Requirements
 ------------
 
@@ -31,12 +27,6 @@ CKF relies on:
  
 Install MicroK8s
 ~~~~~~~~~~~~~~~~~
-
-.. note::
-    This tutorial deploys the latest version of K8s supported in CKF. 
-    For using other versions, check :ref:`Supported versions <supported_kubeflow_versions>` for compatibility with Juju. 
-    If you have already installed MicroK8s, you may skip some steps within this section. 
-
 
 MicroK8s can be installed using `snap`_ as follows:
 
@@ -82,12 +72,6 @@ To confirm that all add-ons are successfully enabled, check the MicroK8s status 
 Install Juju
 ~~~~~~~~~~~~
 
-.. note::
-    This tutorial uses Juju 3.6. 
-    For using other versions, check :ref:`Supported versions <supported_kubeflow_versions>` for compatibility with K8s. 
-    If you have already installed Juju, you may skip some steps within this section. 
-
-
 Juju can be installed using snap as follows:
 
 .. code-block:: bash
@@ -123,17 +107,18 @@ Next, deploy a Juju controller to your MicroK8s cluster:
 The Juju controller is used to deploy and control the Kubeflow components.
 You now need to create a Kubeflow model for the Juju controller as follows:
 
+.. important::
+
+    Name the model ``kubeflow``. CKF requires this model name.
+
 .. code-block:: bash
 
     juju add-model kubeflow
 
-.. note::
-    The model name must be ``kubeflow``.
-
 Deploy CKF
 ----------
 
-.. note::
+.. important::
 
     Older versions of MicroK8s were setting low ``inotify`` limits, that did not comply
     with Kubeflow needs. Please make sure that ``fs.inotify.max_user_instances`` is larger than ``1024`` and
@@ -220,14 +205,13 @@ To check the IP address associated with your deployment, run the following comma
 
     microk8s kubectl -n kubeflow get svc istio-ingressgateway-workload -o jsonpath='{.status.loadBalancer.ingress[0].ip}'
 
-.. note::
-    You should see an output like this: ``10.64.140.43``, which is the default IP address used in the MicroK8s configuration. 
-    If the output shows a different IP, use that IP for the rest of this tutorial.
+You should see an output like this: ``10.64.140.43``, which is the default IP address used in the MicroK8s configuration.
+If the output shows a different IP, use that IP for the rest of this tutorial.
 
 To access your deployment, open a browser and visit the dashboard IP. 
 You should see the login page where you need to enter the credentials previously set up.
 
-.. note::
+.. important::
     Enter the username in the "Email Address" field.
 
 You should now see the welcome page:

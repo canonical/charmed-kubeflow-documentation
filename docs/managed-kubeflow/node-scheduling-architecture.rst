@@ -32,7 +32,7 @@ They are used to schedule workload Pods, such as Notebooks, Pipeline steps, Infe
 
 Every worker pool provides Taints, allowing workload Pods that are explicitly configured to be scheduled on them.
 
-.. note::
+.. caution::
 
    If a workload Pod is not configured with the appropriate Tolerations and Affinities, it could be scheduled on the system node pool.
 

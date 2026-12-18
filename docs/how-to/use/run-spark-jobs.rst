@@ -3,9 +3,9 @@
 Run Spark jobs
 =====================
 
-.. note::
+.. warning::
 
-   This feature is experimental and therefore should not to be used in a production environment.
+   This feature is experimental. Do not use it in a production environment.
 
 This guide describes how to run Spark jobs from inside Kubeflow Notebooks and in Kubeflow Pipeline steps.
 
@@ -87,7 +87,7 @@ installed in the Notebook's environment to be able to define and configure Kubef
 If you don't have a notebook that runs Spark jobs already, use the following code as an example. 
 It creates a Pipeline with a single component that runs a trivial Spark job. 
 
-.. note::
+.. important::
 
    Please make sure to use the correct Charmed Apache Spark image for Apache Spark version of your choice. 
    In the code below (see ``CHARMED_SPARK_OCI_IMAGE``), the image for Apache Spark 3.5 is used. 

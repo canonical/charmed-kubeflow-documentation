@@ -44,6 +44,10 @@ Configure images list
 The ``jupyter-images``, ``vscode-images``, and ``rstudio-images`` configurations are YAML lists including image names. 
 You can modify the default configuration by loading a new ``YAML`` file.
 
+.. important::
+
+   All image names must be available from where your notebook image deploys.
+
 For example, define a file named ``images.yaml`` with the following contents:
 
 .. code-block:: bash
@@ -51,10 +55,6 @@ For example, define a file named ``images.yaml`` with the following contents:
    - kubeflownotebookswg/jupyter-pytorch-full:v1.9.0
    - kubeflownotebookswg/jupyter-tensorflow-full:v1.9.0
    - bitnami/jupyter-base-notebook:4.1.5
-
-.. note::
-
-   All image names must be available from where your notebook image deploys.
 
 Now, pass this configuration file to Juju by running:
 
@@ -105,13 +105,13 @@ Users see these in the dropdown menus:
 
 To set the list for available GPU resources, run:
 
+.. caution::
+
+   The following command overwrites the previous configuration, so specify all fields.
+
 .. code-block:: bash
 
    juju config jupyter-ui gpu-vendors='[{"limitsKey": "intel.com/gpu", "uiName": "Intel"}, {"limitsKey": "nvidia.com/gpu", "uiName": "NVIDIA"}, {"limitsKey": "amd.com/gpu", "uiName": "AMD"}]'
-
-.. note::
-
-   The command above overwrites the previous configuration, so all fields have to be specified.
 
 For example, you can set the default notebook to use two NVIDIA GPUs as follows:
 

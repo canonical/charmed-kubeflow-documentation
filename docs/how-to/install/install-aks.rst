@@ -12,21 +12,18 @@ Then, you will interact with the cluster and deploy CKF using `kubectl <https://
 Requirements
 ---------------------
 
+* Azure CLI configured with the `authentication permissions required <https://learn.microsoft.com/en-us/azure/aks/concepts-identity#azure-rbac-to-authorize-access-to-the-aks-resource>`_ for AKS and the ``Managed Application Contributor Role``.
+
 * Local machine with Ubuntu 22.04 or later.
 * An `Azure account <https://azure.microsoft.com/en-us/free>`_.
 * `Azure CLI <https://learn.microsoft.com/en-us/cli/azure/install-azure-cli-linux?pivots=apt>`_.
 * ``kubectl``. 
 
-.. important:: Make sure the Azure CLI has the following configuration:  
-    
-   - `Authentication permissions required <https://learn.microsoft.com/en-us/azure/aks/concepts-identity#azure-rbac-to-authorize-access-to-the-aks-resource>`_ for AKS.
-   - ``Managed Application Contributor Role`` added.
-
 ---------------------
 Deploy AKS cluster
 ---------------------
 
-.. note::
+.. caution::
     The deployment incurs charges for every hour the cluster is running.
 
 First, create a resource group to deploy the cluster:

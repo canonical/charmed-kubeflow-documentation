@@ -3,11 +3,8 @@
 Grafana dashboards
 ==================
 
-This guide presents the `Grafana <https://grafana.com>`_ dashboards provided by Charmed Kubeflow (CKF). 
-See `Grafana dashboards <https://grafana.com/docs/grafana/latest/dashboards/>`_ for more details.
-
-.. note::
-   All Grafana dashboards provided by CKF use the ``ckf`` tag.
+This guide presents the `Grafana <https://grafana.com>`_ dashboards provided by Charmed Kubeflow (CKF). All of them carry the ``ckf`` tag, so you can filter the dashboard list in Grafana by that tag to find them.
+See `Grafana's documentation on dashboards <https://grafana.com/docs/grafana/latest/dashboards/>`_ for more details.
 
 ---------------------
 Generic dashboards

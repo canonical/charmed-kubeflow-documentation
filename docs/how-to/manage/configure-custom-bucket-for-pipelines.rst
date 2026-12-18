@@ -55,16 +55,22 @@ KFP Profile Controller
 
 Update the `default pipeline root <https://www.kubeflow.org/docs/components/pipelines/concepts/pipeline-root>`__ for pipeline Runs across all Profiles, which includes the schema for, the name of and the path to the bucket, via its ``default_pipeline_root`` `configuration option <https://charmhub.io/kfp-profile-controller/configurations>`__, e.g.:
 
+.. important::
+
+  In Charmed Kubeflow, Pipelines can only be configured with the MinIO schema (``minio://``).
+
 .. code-block:: bash
 
   juju config kfp-profile-controller default_pipeline_root=minio://${BUCKET_NAME}/v2/artifacts
 
-.. note::
+This automatically creates a ``ConfigMap`` named ``kfp-launcher`` in each Profile.
 
-  In Charmed Kubeflow, Pipelines can only be configured with the MinIO schema.
+.. important::
 
-This automatically creates a ``ConfigMap`` named ``kfp-launcher`` in each Profile
+  If a Profile already has a ``ConfigMap`` named ``kfp-launcher``, delete it after you apply the configuration change, so that it is recreated with the updated default pipeline root:
 
-.. note::
+  .. code-block:: bash
 
-  For this configuration change to take effect, existing ``ConfigMaps`` — if any — named ``kfp-launcher`` in the namespace of each Profile of interest have to be manually deleted after the configuration change is applied, so that they are automatically recreated with the updated default pipeline root. Refer to `this issue <https://github.com/canonical/metacontroller-operator/issues/193>`__ for details.
+    kubectl delete configmap kfp-launcher -n <profile-namespace>
+
+  Refer to `this issue <https://github.com/canonical/metacontroller-operator/issues/193>`__ for details.
